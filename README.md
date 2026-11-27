@@ -24,7 +24,7 @@ Social platforms need an absolute image URL. After changing it, check the previe
 index.html                 All page content and SEO metadata (title, description, canonical, Open Graph, Twitter Card, JSON-LD Person)
 css/styles.css             Design tokens (colours, type), components and responsive layouts
 css/fonts.css              Self-hosted @font-face rules
-js/main.js                 Mobile menu, project filters, light/dark theme toggle, scroll reveal, footer year
+js/main.js                 Mobile menu, project filters, light/dark theme toggle, scroll reveal, animation lazy-load/pause, footer year
 favicon.svg                Site icon
 assets/og-image.png        1200×630 social preview image (Open Graph / Twitter Card)
 assets/cv/                 Downloadable CV (PDF) used by every "Download CV" button
@@ -87,6 +87,17 @@ After deploying, optionally add the live URL to `index.html` with `<link rel="ca
 - **Text:** edit the matching section in `index.html`. Each section is marked with a comment (`<!-- 3. Professional experience -->` and so on).
 - **Colours:** change the variables at the top of `css/styles.css` (`--blue #2873B9`, `--deep #1A4D80`, `--sky #6CAFE1`, `--alt #F5F8FB`, `--ink #263238`).
 - **Logos:** the two employer logos share one CSS height (`.logos img`). Their files have identical relative margins, so they always render at the same visual height. If you replace a logo, trim its blank margin the same way.
+
+## Animated technology layer
+
+The hero shows a line-art technology scene around the payment-terminal receipt. It includes a contactless card and phone with NFC waves, a QA shield with an animated check, a test checklist, bug scanning, a Kanban board, a roadmap, analytics bars, and cloud/API nodes. They're linked by integration lines that carry moving data packets. Faint node networks appear in the hero text corners and in the AzkaPay and Contact bands.
+
+- Pure inline SVG and CSS keyframes, animating only transform, opacity and stroke-dashoffset. No libraries, video or extra requests.
+- Density adapts to screen size: 9 tiles on desktop, 6 on tablet, and a compact 3-tile strip on mobile.
+- The band networks load only as you scroll near them, and every animated area pauses while off-screen.
+- `prefers-reduced-motion` shows a static composition with no movement.
+- The layer sits below all text and controls (`pointer-events: none`), so it never blocks clicks or navigation.
+- Markup lives in the `.hero-art .fx` block and `<template id="netTpl">` in `index.html`, the styles in the "Animated technology layer" section of `css/styles.css`, and the logic in the "Technology animation layer" block of `js/main.js`.
 
 ## Theme
 

@@ -64,6 +64,24 @@
   darkQuery.addEventListener('change', paintThemeBtn);
   paintThemeBtn();
 
+  // ----- Technology animation layer -----
+  // Bands get their network only when they come near the viewport (lazy), and every
+  // animated area pauses while off-screen so it costs nothing when not visible.
+  const tpl = document.getElementById('netTpl');
+  const fxAreas = [document.querySelector('.hero'), document.getElementById('azkapay'), document.getElementById('contact')].filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const fxObserver = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        const el = en.target;
+        if (en.isIntersecting && el !== fxAreas[0] && !el.querySelector('.net-band') && tpl && !reduce) {
+          el.prepend(tpl.content.cloneNode(true));
+        }
+        el.classList.toggle('fx-off', !en.isIntersecting);
+      });
+    }, { rootMargin: '200px 0px' });
+    fxAreas.forEach((el) => fxObserver.observe(el));
+  }
+
   // ----- Footer year -----
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = String(new Date().getFullYear());
