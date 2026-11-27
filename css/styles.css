@@ -140,20 +140,20 @@ p{margin:0}
 .log .res b{color:var(--pass);font-weight:600}
 .log .as::before{content:"✓ ";color:var(--pass)}
 
-/* choreography: one 10s cycle shared by every part of the scene */
-.play .card{animation:card 10s cubic-bezier(.45,0,.2,1) infinite}
-.play .st-ready{animation:st-ready 10s infinite}
-.play .st-proc{animation:st-proc 10s infinite}
-.play .st-ok{animation:st-ok 10s infinite}
-.play .bar{animation:bar 10s infinite}
-.play .wave{animation:wave 10s infinite}
+/* choreography: one 12s cycle shared by every part of the scene */
+.play .card{animation:card 12s cubic-bezier(.45,0,.2,1) infinite}
+.play .st-ready{animation:st-ready 12s infinite}
+.play .st-proc{animation:st-proc 12s infinite}
+.play .st-ok{animation:st-ok 12s infinite}
+.play .bar{animation:bar 12s infinite}
+.play .wave{animation:wave 12s infinite}
 .play .wave.w2{animation-name:wave2}.play .wave.w3{animation-name:wave3}
-.play .paper-g{animation:paper 10s cubic-bezier(.3,.7,.2,1) infinite}
-.play .ok-m{stroke-dasharray:30;animation:okdraw 10s infinite}
-.play .log p{animation-duration:10s;animation-iteration-count:infinite}
+.play .paper-g{animation:paper 12s cubic-bezier(.3,.7,.2,1) infinite}
+.play .ok-m{stroke-dasharray:30;animation:okdraw 12s infinite}
+.play .log p{animation-duration:12s;animation-iteration-count:infinite}
 .play .log p:nth-of-type(1){animation-name:l1}.play .log p:nth-of-type(2){animation-name:l2}
 .play .log p:nth-of-type(3){animation-name:l3}.play .log p:nth-of-type(4){animation-name:l4}.play .log p:nth-of-type(5){animation-name:l5}
-@keyframes card{0%,8%{transform:translate(0,0) rotate(-8deg)}22%,40%{transform:translate(-44%,16%) rotate(-2deg)}52%,100%{transform:translate(0,0) rotate(-8deg)}}
+@keyframes card{0%{transform:translate(0,0) rotate(-8deg)}5%{transform:translate(0,-5px) rotate(-7deg)}10%{transform:translate(0,0) rotate(-8deg)}22%{transform:translate(-44%,16%) rotate(-2deg)}25%{transform:translate(-44%,18%) rotate(-2deg)}40%{transform:translate(-44%,16%) rotate(-2deg)}54%,100%{transform:translate(0,0) rotate(-8deg)}}
 @keyframes st-ready{0%,26%{opacity:1}29%,94%{opacity:0}97%,100%{opacity:1}}
 @keyframes st-proc{0%,27%{opacity:0}30%,46%{opacity:1}49%,100%{opacity:0}}
 @keyframes st-ok{0%,47%{opacity:0}50%,92%{opacity:1}96%,100%{opacity:0}}
@@ -238,18 +238,16 @@ p{margin:0}
 .cats button[aria-selected=true] .arr{opacity:1;transform:none}
 .cats button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .panels{align-self:stretch;display:grid}
-.panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(26px,3.4vw,48px);min-height:360px}
+.panel{position:relative;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:32px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(26px,3.4vw,48px);min-height:360px}
 .panel[hidden]{display:none}
 .panel .k{font:500 12.5px var(--mono);color:var(--accent-ink)}
 .panel h3{margin:14px 0 16px;font:600 clamp(30px,3.2vw,46px)/1 var(--display);font-stretch:78%;letter-spacing:-.005em}
 .panel p{color:var(--ink2);font-size:17px}
-.panel svg{width:100%;height:auto;max-height:260px}
+.panel svg{width:100%;height:auto;max-height:320px}
 .ill{fill:none;stroke:var(--ink2);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .ill .a{stroke:var(--accent)}
 .ill .f{fill:var(--accent);stroke:none}
 .ill .t{font:500 9px var(--mono);fill:var(--ink3);stroke:none}
-.panel.enter{animation:panel-in .5s cubic-bezier(.2,.7,.2,1)}
-.panel.enter .ill path,.panel.enter .ill rect,.panel.enter .ill circle,.panel.enter .ill line,.panel.enter .ill polyline{stroke-dasharray:600;animation:draw 1.4s ease-out both}
 @keyframes panel-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
 @media(max-width:900px){
@@ -385,14 +383,237 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:var(--ink2);text-decoration:none}
 footer a:hover{color:var(--ink)}
 
-/* ---------- Entrances ---------- */
-.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
-.js [data-reveal].in{opacity:1;transform:none}
-.js .hero [data-reveal]{transition-duration:1s}
 
+/* ==========================================================================
+   Motion layer v3 — purposeful entrances, demos and micro-interactions
+   Easing: --ease-out for entrances, --ease-io for in-place changes.
+   ========================================================================== */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1)}
+
+/* ---------- Scroll reveal system (directional variants) ---------- */
+.js [data-reveal]{opacity:0;transform:translate3d(0,22px,0);transition:opacity .9s var(--ease-out),transform 1.1s var(--ease-out),clip-path 1.1s var(--ease-out);transition-delay:calc(var(--i,0) * 90ms);will-change:transform,opacity}
+.js [data-reveal=left]{transform:translate3d(-28px,0,0)}
+.js [data-reveal=right]{transform:translate3d(28px,0,0)}
+.js [data-reveal=fade]{transform:none}
+.js [data-reveal=scale]{transform:scale(.97)}
+.js [data-reveal].in{opacity:1;transform:none}
+@media(max-width:900px){.js [data-reveal=left],.js [data-reveal=right]{transform:translate3d(0,22px,0)}}
+html{overflow-x:clip}
+/* mask reveal: the element stays unclipped (so it can be observed); its inner span is masked */
+.js [data-reveal=mask]{opacity:1;transform:none}
+.js [data-reveal=mask] .mk{display:inline-block;transform:translate3d(0,22%,0);clip-path:inset(0 0 100% 0);transition:transform 1.1s var(--ease-out),clip-path 1.1s var(--ease-out);transition-delay:calc(var(--i,0) * 90ms)}
+.js [data-reveal=mask].in .mk{transform:none;clip-path:inset(-12% -3% -18% -3%)}
+
+/* hero heading: each line rises from behind a mask, staggered */
+.lines .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.lines .ln>span{display:inline-block}
+.js .lines .ln>span{transform:translate3d(0,108%,0);transition:transform 1.2s var(--ease-out);transition-delay:calc(var(--i) * 120ms + 150ms)}
+.js .lines.in .ln>span{transform:none}
+.js .hero [data-reveal]{transition-duration:1s,1.2s,1.2s}
+
+/* parallax targets get their offset from JS (transform on a wrapper-free property) */
+[data-parallax]{translate:0 var(--py,0px)}
+
+/* ---------- Hero POS: richer sequence ---------- */
+.pos .stat{font-size:9.5px}
+.pos .ok-t{fill:#7BE0A1}
+.pos .land{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.play .land{animation:land 12s var(--ease-out) infinite}
+@keyframes land{0%,19%{opacity:0;transform:scale(.7)}23%{opacity:.7;transform:scale(1)}30%,100%{opacity:0;transform:scale(1.25)}}
+.pos .sheen{transform:translateX(0)}
+.play .sheen{animation:sheen 12s var(--ease-io) infinite}
+@keyframes sheen{0%,49%{transform:translateX(0)}62%,100%{transform:translateX(330px)}}
+.play .log{animation:logpulse 12s infinite}
+@keyframes logpulse{0%,29%,100%{border-color:var(--line)}31%,36%{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}50%,56%{border-color:color-mix(in srgb,var(--pass) 45%,var(--line))}60%{border-color:var(--line)}}
+@media(hover:hover) and (pointer:fine){.scene{transition:transform .6s var(--ease-out)}}
+
+/* ---------- Project showcase: indicator, transitions, animated flows ---------- */
+.cats{position:relative}
+.cats .ind{position:absolute;left:0;top:0;width:2px;height:var(--h,60px);background:var(--accent);transform:translateY(var(--y,0px));transition:transform .5s var(--ease-out),height .5s var(--ease-out);pointer-events:none;list-style:none}
+.cats button[aria-selected=true]{box-shadow:none}
+.cats button{transition:padding .45s var(--ease-out),color .3s,background-color .3s}
+.cats button:hover:not([aria-selected=true]){padding-left:8px}
+.cats button:hover .arr{opacity:.5;transform:none}
+.panel{transition:border-color .35s,box-shadow .35s}
+.panel:hover{border-color:var(--line2);box-shadow:0 18px 40px rgb(0 0 0 / .18)}
+.panel.leave{animation:panel-out .22s var(--ease-io) forwards}
+.panel.enter{animation:panel-in2 .6s var(--ease-out)}
+@keyframes panel-out{to{opacity:0;transform:translateY(-8px) scale(.985)}}
+@keyframes panel-in2{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.panel.enter .flow>*{animation:node-in .7s var(--ease-out) both}
+.panel.enter .flow>*:nth-child(n+4){animation-delay:.08s}.panel.enter .flow>*:nth-child(n+8){animation-delay:.16s}
+@keyframes node-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.cats .ind{display:none}}
+
+.flow text{stroke:none}
+.flow .nd rect{fill:var(--raised);stroke:var(--line2);stroke-width:1}
+.flow .nd .lb,.flow .lb{font:600 11px var(--body);fill:var(--ink)}
+.flow .sm{font:500 10.5px var(--mono);fill:var(--ink2)}
+.flow .num{font:600 12px var(--mono);fill:var(--ink)}
+.flow .cap{font:500 10px var(--mono);fill:var(--ink3)}
+.flow .tx{font:500 12px var(--body);fill:var(--ink)}
+.flow .scr{fill:var(--bg2);stroke:var(--line)}
+.flow .dl,.flow .nd-c{fill:none;stroke:var(--ink2);stroke-width:1.2}
+.flow .nd-a{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
+.flow .nd-a2{fill:none;stroke:var(--accent);stroke-width:1.4}
+.flow .sep{stroke:var(--line2)}
+.flow .pend{fill:none;stroke:var(--line2);stroke-width:1.4}
+.flow .okc{fill:color-mix(in srgb,var(--pass) 18%,transparent);stroke:var(--pass);stroke-width:1.3}
+.flow .okm{fill:none;stroke:var(--pass);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.flow .okt{font:600 12px var(--body);fill:var(--pass)}
+.flow .wr{fill:none;stroke:var(--line2);stroke-width:1.4;stroke-dasharray:2 4}
+.flow .pk{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:10 110;stroke-dashoffset:110;opacity:0}
+.flow .util{font:600 11px var(--mono);fill:var(--accent-ink)}
+.flow .sdkbox rect{stroke:var(--accent);stroke-opacity:.6}
+.flow .chip{fill:#C9B27C;stroke:none}
+.flow .azk{fill:#1A6B96;stroke:none}
+.flow .phone rect:first-child{fill:var(--raised);stroke:var(--line2)}
+.flow .azk-t{font:700 11px var(--body);fill:#fff}
+.flow .paybtn{fill:#1A6B96}
+.flow .pbt{font:600 10px var(--body);fill:#fff}
+.flow .tap{stroke:var(--accent);stroke-width:2;stroke-linecap:round;fill:none}
+.flow .st{opacity:0}
+.flow .st0{opacity:1}
+/* one 7s cycle per flow: packet slots 1-3 and the states they reveal */
+.run .panel:not([hidden]) .pk1{animation:pk1 7s var(--ease-io) infinite}
+.run .panel:not([hidden]) .pk2{animation:pk2 7s var(--ease-io) infinite}
+.run .panel:not([hidden]) .pk3{animation:pk3 7s var(--ease-io) infinite}
+.run .panel:not([hidden]) .st0{animation:st0 7s infinite}
+.run .panel:not([hidden]) .st1{animation:st1 7s infinite}
+.run .panel:not([hidden]) .st2,.run .panel:not([hidden]) .st2b{animation:st2 7s infinite}
+.run .panel:not([hidden]) .st3{animation:st3 7s infinite}
+.run .panel:not([hidden]) .spin path{transform-box:fill-box;transform-origin:center;animation:spin 1s linear infinite}
+.run .panel:not([hidden]) .st2b{animation-name:st2b}
+@keyframes pk1{0%,5%{stroke-dashoffset:110;opacity:0}7%{opacity:1}24%{stroke-dashoffset:0;opacity:1}26%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pk2{0%,30%{stroke-dashoffset:110;opacity:0}32%{opacity:1}49%{stroke-dashoffset:0;opacity:1}51%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pk3{0%,55%{stroke-dashoffset:110;opacity:0}57%{opacity:1}74%{stroke-dashoffset:0;opacity:1}76%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes st0{0%,24%{opacity:1}27%,95%{opacity:0}98%,100%{opacity:1}}
+@keyframes st1{0%,24%{opacity:0}28%,93%{opacity:1}97%,100%{opacity:0}}
+@keyframes st2{0%,49%{opacity:0}53%,93%{opacity:1}97%,100%{opacity:0}}
+@keyframes st2b{0%,49%{opacity:0}53%,73%{opacity:1}76%,100%{opacity:0}}
+@keyframes st3{0%,74%{opacity:0}78%,93%{opacity:1}97%,100%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* static frame (reduced motion / no JS): final states shown */
+.flow .st1,.flow .st2,.flow .st3{opacity:1}.flow .st0,.flow .st2b{opacity:0}
+.run .flow .st1,.run .flow .st2,.run .flow .st3{opacity:0}
+.run .flow .st0{opacity:1}
+/* SDK utility labels cycle instead of stacking */
+.flow .util{opacity:0}.flow .util.st3{opacity:1}
+.run .panel:not([hidden]) .util.st1{animation:u1 7s infinite}.run .panel:not([hidden]) .util.st2{animation:u2 7s infinite}.run .panel:not([hidden]) .util.st3{animation:u3 7s infinite}
+@keyframes u1{0%,4%{opacity:0}8%,28%{opacity:1}32%,100%{opacity:0}}
+@keyframes u2{0%,32%{opacity:0}36%,56%{opacity:1}60%,100%{opacity:0}}
+@keyframes u3{0%,60%{opacity:0}64%,92%{opacity:1}96%,100%{opacity:0}}
+
+/* ---------- How I work: demos ---------- */
+.work-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:end;margin-bottom:64px}
+.demo{display:grid;grid-template-columns:minmax(0,3.6fr) minmax(0,8.4fr);gap:clamp(24px,4vw,56px);padding-block:40px;border-top:1px solid var(--line)}
+.demo-side h3{margin:0 0 10px;font:600 clamp(24px,2.2vw,30px)/1.1 var(--display);font-stretch:82%}
+.demo-side p{color:var(--ink2);font-size:16px}
+.demo-now{margin-top:18px;display:inline-flex;align-items:center;gap:8px;color:var(--accent-ink)}
+.demo-now::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+@media(max-width:900px){.work-intro,.demo{grid-template-columns:1fr}}
+
+.kanban{--gap:10px;--ch:78px;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;overflow:hidden}
+.kb-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}
+.kb-col{min-height:calc(var(--ch) * 3 + var(--gap) * 2 + 36px);border-radius:10px;background:color-mix(in srgb,var(--bg2) 70%,transparent);padding:10px 8px}
+.kb-col h4{margin:0 0 8px;display:flex;justify-content:space-between;font:500 11.5px var(--mono);color:var(--ink2)}
+.kb-col h4 .n{color:var(--ink3);transition:color .3s}
+.kb-cards{position:absolute;left:22px;right:22px;top:58px;height:0}
+.kb-card{position:absolute;left:0;top:0;width:calc((100% - var(--gap) * 4) / 5);height:var(--ch);
+  transform:translate(calc(var(--c,0) * (100% + var(--gap))),calc(var(--r,0) * (var(--ch) + var(--gap))));
+  transition:transform .9s var(--ease-io),opacity .5s,border-color .4s,background-color .4s;
+  background:var(--raised);border:1px solid var(--line);border-radius:9px;padding:8px 9px;display:grid;align-content:start;gap:2px;box-shadow:0 4px 10px rgb(0 0 0 / .12)}
+.kb-card .id{font:500 10px var(--mono);color:var(--ink3)}
+.kb-card strong{font:600 12.5px/1.25 var(--body);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.kb-card .who{position:absolute;right:8px;bottom:7px;font:600 9.5px var(--mono);padding:2px 5px;border-radius:4px;background:var(--accent-soft);color:var(--accent-ink)}
+.kb-card .who:empty{display:none}
+.kb-card .done{position:absolute;right:8px;top:8px;width:12px;height:12px;fill:none;stroke:var(--pass);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:14;stroke-dashoffset:14;opacity:0;transition:stroke-dashoffset .5s .4s,opacity .2s .4s}
+.kb-card.is-done .done{stroke-dashoffset:0;opacity:1}
+.kb-card.is-done{border-color:color-mix(in srgb,var(--pass) 35%,var(--line))}
+.kb-card.is-bug .id{color:#F2A65A}
+.kb-card.is-active{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.kb-card.is-hidden{opacity:0}
+@media(max-width:700px){.kanban{--ch:64px;padding:10px;overflow-x:auto}.kb-cols,.kb-cards{min-width:560px}.kb-cards{left:10px;right:auto;width:560px;top:54px}.kb-card strong{font-size:11.5px}}
+
+.runner{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rn-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.rn-head .mono{font-size:12px}
+.rn-stage{margin-right:auto;padding:3px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--ink)}
+.rn-count .p{color:var(--pass)}.rn-count .f{color:#F2737A}
+.rn-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.rn-tests{list-style:none;margin:0;padding:8px 0;border-right:1px solid var(--line)}
+.rn-tests li{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:14px;color:var(--ink2);transition:background-color .3s,color .3s}
+.rn-tests i{width:14px;height:14px;flex:none;border-radius:50%;border:1.5px solid var(--line2);position:relative;transition:border-color .3s,background-color .3s}
+.rn-tests li[data-s=run]{background:var(--accent-soft);color:var(--ink)}
+.rn-tests li[data-s=run] i{border-color:var(--accent);border-right-color:transparent;animation:spin .8s linear infinite}
+.rn-tests li[data-s=pass]{color:var(--ink)}
+.rn-tests li[data-s=pass] i{border-color:var(--pass);background:color-mix(in srgb,var(--pass) 20%,transparent)}
+.rn-tests li[data-s=pass] i::after{content:"";position:absolute;left:3.5px;top:1.5px;width:3px;height:6px;border:solid var(--pass);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.rn-tests li[data-s=fail]{color:var(--ink)}
+.rn-tests li[data-s=fail] i{border-color:#F2737A;background:color-mix(in srgb,#F2737A 20%,transparent)}
+.rn-tests li[data-s=fail] i::after{content:"";position:absolute;left:5px;top:2px;width:1.6px;height:7px;background:#F2737A}
+.rn-io{padding:14px 16px;display:grid;gap:10px;align-content:start}
+.rn-req{font-size:12.5px;color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:8px;transition:border-color .3s}
+.rn-req .verb{color:var(--accent-ink);font-weight:600;margin-right:6px}
+.runner[data-phase=req] .rn-req{border-color:var(--accent)}
+.rn-res{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2);padding:8px 10px;border-radius:8px;background:var(--bg2);opacity:.35;transition:opacity .4s}
+.rn-res b{font-weight:500;color:var(--ink)}
+.runner[data-phase=res] .rn-res,.runner[data-phase=check] .rn-res,.runner[data-phase=fail] .rn-res,.runner[data-phase=bug] .rn-res,.runner[data-phase=fixed] .rn-res,.runner[data-phase=regress] .rn-res,.runner[data-phase=done] .rn-res{opacity:1}
+.rn-res .ln2{border-radius:4px;transition:background-color .3s}
+.runner[data-phase=check] .rn-res .ln2,.runner[data-phase=fail] .rn-res .ln2{background:color-mix(in srgb,#F2737A 18%,transparent)}
+.runner[data-fixed] .rn-res .ln2{background:color-mix(in srgb,var(--pass) 14%,transparent)}
+.rn-assert{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink3);padding-top:4px;border-top:1px dashed var(--line2)}
+.rn-assert .res{font-weight:600}
+.runner[data-phase=fail] .rn-assert .res,.runner[data-phase=bug] .rn-assert .res{color:#F2737A}
+.runner[data-fixed] .rn-assert .res{color:var(--pass)}
+.bug{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out),border-color .4s}
+.bug strong{font:600 13px var(--body)}
+.bug .bst{font-size:11px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,#F2737A 18%,transparent);color:#F2737A;transition:background-color .3s,color .3s}
+.runner[data-bug] .bug{opacity:1;transform:none}
+.runner[data-bug=fixed] .bug .bst{background:color-mix(in srgb,#F2C14E 22%,transparent);color:#C99A1E}
+.runner[data-bug=closed] .bug .bst{background:color-mix(in srgb,var(--pass) 18%,transparent);color:var(--pass)}
+.runner[data-bug=closed] .bug{border-color:color-mix(in srgb,var(--pass) 35%,var(--line2))}
+@media(max-width:700px){.rn-body{grid-template-columns:1fr}.rn-tests{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ---------- Micro-interactions ---------- */
+.progress{position:absolute;left:0;top:0;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p,0));opacity:.9;pointer-events:none}
+@media(min-width:1041px){
+  .nav a:not(.btn){position:relative;padding-block:6px}
+  .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease-out)}
+  .nav a:not(.btn):hover::after,.nav a[aria-current=true]::after{transform:scaleX(1);transform-origin:left}
+}
+.btn{transition:background-color .25s,color .25s,border-color .25s,transform .15s var(--ease-out),box-shadow .25s}
+.btn:active{transform:translateY(1px)}
+.btn-solid:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 28%,transparent)}
+.btn .ic{transition:transform .3s var(--ease-out)}
+.btn:hover .ic:has(use[href="#i-download"]){transform:translateY(2px)}
+.btn-line:hover .li{transform:translateY(-1px)}
+.icon-btn{transition:border-color .2s,transform .15s var(--ease-out)}
+.icon-btn:active{transform:scale(.96)}
+#themeBtn .ic{transition:transform .5s var(--ease-out)}
+#themeBtn:hover .ic{transform:rotate(25deg)}
+.task,.cert,.col,.disciplines>div{transition:border-color .35s,transform .35s var(--ease-out),background-color .35s}
+.col:hover h3{color:var(--accent-ink)}
+.col h3{transition:color .3s}
+.rows li .w{transition:transform .35s var(--ease-out)}
+.rows li:hover .w{transform:translateX(4px)}
+.to-top{position:fixed;right:max(20px,3vw);bottom:max(20px,3vw);z-index:55;display:grid;place-items:center;width:46px;height:46px;border-radius:999px;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);color:var(--ink);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .4s var(--ease-out),transform .4s var(--ease-out),border-color .2s}
+.to-top .ic{transform:rotate(-90deg)}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;transition:outline-offset .15s}
+.btn:focus-visible{outline-offset:4px}
+/* smooth theme switch (only while toggling, so normal interactions stay snappy) */
+.theming,.theming *,.theming *::before,.theming *::after{transition:background-color .45s var(--ease-io),color .45s var(--ease-io),border-color .45s var(--ease-io),fill .45s var(--ease-io),stroke .45s var(--ease-io)!important}
+
+/* paused when off-screen */
+.off *,.off{animation-play-state:paused!important}
+
+/* ---------- Reduced motion: final, static states ---------- */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js [data-reveal],.js .board .task,.js .stake{opacity:1!important;transform:none!important}
+  .js [data-reveal],.js [data-reveal] .mk,.js .board .task,.js .stake,.js .lines .ln>span{opacity:1!important;transform:none!important;clip-path:none!important}
   .js .idx .checks path,.js .route .arc{stroke-dashoffset:0!important;opacity:1!important}
+  [data-parallax]{translate:none!important}
 }

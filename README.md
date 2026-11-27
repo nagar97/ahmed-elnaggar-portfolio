@@ -52,6 +52,32 @@ Other motion is purposeful and one-time:
 - Project panels redraw their line illustration when you switch categories.
 - Hover states are restrained.
 
+## Motion layer (v3)
+
+- **Reveal system** (`data-reveal`):
+  - Variants are `up` (default), `left`, `right`, `fade`, `scale` and `mask`. Section titles and the contact email rise from behind a mask.
+  - `data-stagger` groups children with timed delays.
+  - Side reveals become upward reveals on screens 900 px wide and below, to avoid horizontal overflow.
+- **Hero:** the name's three lines rise from behind masks, staggered, followed by the scene, the title line and the buttons.
+- **POS scene (12 s loop):** the card idles, approaches and taps. A landing ring and NFC waves fire, the screen status reads READY → AUTHORISING → APPROVED, the check draws, a light sweep crosses the screen, and the receipt feeds out. The test-log border pulses cyan, then green.
+- **Hero parallax:** the hero responds slightly to the pointer on desktop. Light scroll parallax applies to the hero scene, the date block and the Ghana route.
+- **Project showcase:**
+  - A sliding selection indicator and hover nudges on the categories.
+  - A panel cross-fade with a small lift and scale.
+  - An animated flow per category: packets travel between meter, app, gateway and backend, and states appear in sequence (read → collect → sync; pay → token → credit; AZKA Pay → gateway → biller → paid; field route steps; resident app → backend → unit meter; collector app ⇄ eCollector SDK ⇄ meter card).
+- **How I work** (illustrative and clearly labelled):
+  - A Kanban: stories move Backlog → Prioritised → In progress → Testing → Completed with owner tags (PO, Dev, QA), and a bug from testing flows back through the board.
+  - A test runner: a request and response, data validation, a failure, a bug logged, Fixed, a regression run, and Closed.
+- **Micro-interactions:**
+  - Scroll progress line, active-section nav underline and a back-to-top button.
+  - Button press and icon feedback.
+  - A theme cross-fade that runs only while switching.
+- **Performance:**
+  - Every loop pauses off-screen.
+  - Only `transform`, `opacity`, `clip-path` and `stroke-dashoffset` animate.
+  - One requestAnimationFrame-throttled scroll handler.
+  - Under `prefers-reduced-motion`, everything shows its final static state.
+
 ## Project structure
 
 ```
