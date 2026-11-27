@@ -1,10 +1,19 @@
-// Portfolio interactions: mobile menu, project filters, scroll reveal, footer year.
+// Portfolio interactions: header state, mobile menu, theme, project showcase,
+// scroll entrances, POS scene playback, footer year. No dependencies.
 {
   const root = document.documentElement;
   root.classList.remove('no-js');
   root.classList.add('js');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasIO = 'IntersectionObserver' in window;
 
-  // ----- Mobile navigation -----
+  // ----- Header: solid background once the page scrolls -----
+  const bar = document.getElementById('top-bar');
+  const onScroll = () => bar.classList.toggle('solid', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ----- Mobile menu -----
   const menuBtn = document.getElementById('menuBtn');
   const nav = document.getElementById('nav');
   const setMenu = (open) => {
@@ -12,74 +21,78 @@
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menuBtn.querySelector('use').setAttribute('href', open ? '#i-x' : '#i-menu');
+    bar.classList.toggle('solid', open || window.scrollY > 12);
   };
   menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
   });
-  window.matchMedia('(min-width: 1061px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
+  window.matchMedia('(min-width: 1041px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
 
-  // ----- Project filters -----
-  const filterBtns = document.querySelectorAll('.filters button');
-  const projects = document.querySelectorAll('#projGrid .proj');
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.f;
-      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      projects.forEach((p) => { p.hidden = !(f === 'all' || p.dataset.cat === f); });
+  // ----- Theme: dark is the primary theme; the visitor's choice is remembered -----
+  const themeBtn = document.getElementById('themeBtn');
+  const paintTheme = () => {
+    const dark = (root.dataset.theme || 'dark') === 'dark';
+    themeBtn.querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeBtn.title = themeBtn.getAttribute('aria-label');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#050505' : '#F4F5F5');
+  };
+  themeBtn.addEventListener('click', () => {
+    root.dataset.theme = (root.dataset.theme || 'dark') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* storage unavailable */ }
+    paintTheme();
+  });
+  paintTheme();
+
+  // ----- Project showcase (accessible tabs) -----
+  const tabs = [...document.querySelectorAll('.cats [role="tab"]')];
+  const select = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      panel.hidden = !on;
+      if (on && !reduce) { panel.classList.remove('enter'); void panel.offsetWidth; panel.classList.add('enter'); }
+    });
+    if (focus) tab.focus();
+    if (window.matchMedia('(max-width: 900px)').matches) tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab, false));
+    tab.addEventListener('keydown', (e) => {
+      const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+      if (e.key in keys) { e.preventDefault(); select(tabs[(i + keys[e.key] + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
     });
   });
 
-  // ----- Scroll reveal (skipped when reduced motion is requested) -----
-  const items = document.querySelectorAll('.reveal');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('in'));
+  // ----- Scroll entrances & one-time sequences -----
+  const once = document.querySelectorAll('[data-reveal], #board, #skillIdx, #route');
+  if (reduce || !hasIO) {
+    once.forEach((el) => el.classList.add('in'));
   } else {
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add('in'); revealObserver.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach((el) => revealObserver.observe(el));
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    once.forEach((el) => revealObserver.observe(el));
   }
 
-  // ----- Light / dark theme toggle (defaults to the system setting) -----
-  const themeBtn = document.getElementById('themeBtn');
-  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  const currentTheme = () => root.dataset.theme || (darkQuery.matches ? 'dark' : 'light');
-  const paintThemeBtn = () => {
-    const dark = currentTheme() === 'dark';
-    themeBtn.querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    themeBtn.title = themeBtn.getAttribute('aria-label');
-  };
-  themeBtn.addEventListener('click', () => {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable: theme lasts for this visit */ }
-    paintThemeBtn();
-  });
-  darkQuery.addEventListener('change', paintThemeBtn);
-  paintThemeBtn();
-
-  // ----- Technology animation layer -----
-  // Bands get their network only when they come near the viewport (lazy), and every
-  // animated area pauses while off-screen so it costs nothing when not visible.
-  const tpl = document.getElementById('netTpl');
-  const fxAreas = [document.querySelector('.hero'), document.getElementById('azkapay'), document.getElementById('contact')].filter(Boolean);
-  if ('IntersectionObserver' in window) {
-    const fxObserver = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        const el = en.target;
-        if (en.isIntersecting && el !== fxAreas[0] && !el.querySelector('.net-band') && tpl && !reduce) {
-          el.prepend(tpl.content.cloneNode(true));
-        }
-        el.classList.toggle('fx-off', !en.isIntersecting);
+  // ----- POS scene: plays only while visible; static "approved" frame under reduced motion -----
+  const scene = document.getElementById('scene');
+  if (scene && !reduce) {
+    scene.classList.add('play');
+    if (hasIO) {
+      const sceneObserver = new IntersectionObserver(([en]) => {
+        scene.querySelectorAll('*').forEach((el) => { el.style.animationPlayState = en.isIntersecting ? 'running' : 'paused'; });
       });
-    }, { rootMargin: '200px 0px' });
-    fxAreas.forEach((el) => fxObserver.observe(el));
+      sceneObserver.observe(scene);
+    }
   }
 
   // ----- Footer year -----
