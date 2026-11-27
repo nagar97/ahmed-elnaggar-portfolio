@@ -237,13 +237,15 @@ p{margin:0}
 .cats button[aria-selected=true] .c{color:var(--ink)}
 .cats button[aria-selected=true] .arr{opacity:1;transform:none}
 .cats button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.panels{align-self:stretch;display:grid}
-.panel{position:relative;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:32px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(26px,3.4vw,48px);min-height:360px}
+.panels{align-self:start;display:grid}
+.panel .nw{white-space:nowrap}
+.panel p{max-width:60ch}
+.panel{position:relative;display:grid;grid-template-columns:1fr;gap:28px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(26px,3.4vw,48px);min-height:360px}
 .panel[hidden]{display:none}
 .panel .k{font:500 12.5px var(--mono);color:var(--accent-ink)}
 .panel h3{margin:14px 0 16px;font:600 clamp(30px,3.2vw,46px)/1 var(--display);font-stretch:78%;letter-spacing:-.005em}
 .panel p{color:var(--ink2);font-size:17px}
-.panel svg{width:100%;height:auto;max-height:320px}
+
 .ill{fill:none;stroke:var(--ink2);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .ill .a{stroke:var(--accent)}
 .ill .f{fill:var(--accent);stroke:none}
@@ -261,7 +263,7 @@ p{margin:0}
   .cats button[aria-selected=true]{padding-left:16px;box-shadow:none;background:var(--ink);border-color:var(--ink)}
   .cats button[aria-selected=true] .c{color:var(--bg)}
 }
-@media(max-width:640px){.panel{grid-template-columns:1fr;min-height:0}.panel svg{max-height:200px}}
+@media(max-width:640px){.panel{min-height:0}}
 
 /* ---------- AzkaPay case study ---------- */
 .case{background:var(--bg2)}
@@ -440,66 +442,59 @@ html{overflow-x:clip}
 .panel.enter{animation:panel-in2 .6s var(--ease-out)}
 @keyframes panel-out{to{opacity:0;transform:translateY(-8px) scale(.985)}}
 @keyframes panel-in2{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.panel.enter .flow>*{animation:node-in .7s var(--ease-out) both}
-.panel.enter .flow>*:nth-child(n+4){animation-delay:.08s}.panel.enter .flow>*:nth-child(n+8){animation-delay:.16s}
+.panel.enter .fl .n{animation:node-in .6s var(--ease-out) both}
+.panel.enter .fl .n:nth-of-type(2){animation-delay:.07s}.panel.enter .fl .n:nth-of-type(3){animation-delay:.14s}.panel.enter .fl .n:nth-of-type(4){animation-delay:.21s}
 @keyframes node-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:900px){.cats .ind{display:none}}
 
-.flow text{stroke:none}
-.flow .nd rect{fill:var(--raised);stroke:var(--line2);stroke-width:1}
-.flow .nd .lb,.flow .lb{font:600 11px var(--body);fill:var(--ink)}
-.flow .sm{font:500 10.5px var(--mono);fill:var(--ink2)}
-.flow .num{font:600 12px var(--mono);fill:var(--ink)}
-.flow .cap{font:500 10px var(--mono);fill:var(--ink3)}
-.flow .tx{font:500 12px var(--body);fill:var(--ink)}
-.flow .scr{fill:var(--bg2);stroke:var(--line)}
-.flow .dl,.flow .nd-c{fill:none;stroke:var(--ink2);stroke-width:1.2}
-.flow .nd-a{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
-.flow .nd-a2{fill:none;stroke:var(--accent);stroke-width:1.4}
-.flow .sep{stroke:var(--line2)}
-.flow .pend{fill:none;stroke:var(--line2);stroke-width:1.4}
-.flow .okc{fill:color-mix(in srgb,var(--pass) 18%,transparent);stroke:var(--pass);stroke-width:1.3}
-.flow .okm{fill:none;stroke:var(--pass);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.flow .okt{font:600 12px var(--body);fill:var(--pass)}
-.flow .wr{fill:none;stroke:var(--line2);stroke-width:1.4;stroke-dasharray:2 4}
-.flow .pk{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:10 110;stroke-dashoffset:110;opacity:0}
-.flow .util{font:600 11px var(--mono);fill:var(--accent-ink)}
-.flow .sdkbox rect{stroke:var(--accent);stroke-opacity:.6}
-.flow .chip{fill:#C9B27C;stroke:none}
-.flow .azk{fill:#1A6B96;stroke:none}
-.flow .phone rect:first-child{fill:var(--raised);stroke:var(--line2)}
-.flow .azk-t{font:700 11px var(--body);fill:#fff}
-.flow .paybtn{fill:#1A6B96}
-.flow .pbt{font:600 10px var(--body);fill:#fff}
-.flow .tap{stroke:var(--accent);stroke-width:2;stroke-linecap:round;fill:none}
-.flow .st{opacity:0}
-.flow .st0{opacity:1}
-/* one 7s cycle per flow: packet slots 1-3 and the states they reveal */
+/* flow diagrams (measured layouts; .fl-h desktop, .fl-v mobile) */
+.viz{border-top:1px solid var(--line);padding-top:26px}
+.fl{display:block;width:100%;height:auto;overflow:visible}
+.fl-v{display:none}
+@media(max-width:640px){.fl-h{display:none}.fl-v{display:block;max-width:380px}}
+.fl text{stroke:none}
+.fl .n rect{fill:var(--raised);stroke:var(--line2);stroke-width:1}
+.fl .n.brand rect{stroke:#1A6B96}
+.fl .n .band{fill:#1A6B96}
+.fl .n.sdk rect{stroke:var(--accent);stroke-opacity:.55}
+.fl .t{font:600 12.5px var(--body);fill:var(--ink)}
+.fl .s{font:500 11.5px var(--mono);fill:var(--ink2)}
+.fl .s.d{fill:var(--ink)}
+.fl .n.ok .s.d.st3{fill:var(--pass)}
+.fl .util{fill:var(--accent-ink)}
+.fl .cap{font:500 10.5px var(--mono);fill:var(--ink3)}
+.fl .dot{fill:none;stroke:var(--line2);stroke-width:1.4}
+.fl .dot.on{fill:var(--pass);stroke:var(--pass)}
+.fl .wr{fill:none;stroke:var(--line2);stroke-width:1.4;stroke-dasharray:3 4}
+.fl .pk{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:14 106;stroke-dashoffset:120;opacity:0}
+/* static/reduced-motion frame: completed states */
+.fl .st1,.fl .st2,.fl .st3{opacity:1}
+.fl .i1,.fl .i2,.fl .i3{opacity:0}
+.fl .util{opacity:0}.fl .util.u3{opacity:1}
+/* animated: one 7s cycle, packets in slots 1-3, states follow their packet */
+.run .fl .st1,.run .fl .st2,.run .fl .st3{opacity:0}
+.run .fl .i1,.run .fl .i2,.run .fl .i3{opacity:1}
 .run .panel:not([hidden]) .pk1{animation:pk1 7s var(--ease-io) infinite}
 .run .panel:not([hidden]) .pk2{animation:pk2 7s var(--ease-io) infinite}
 .run .panel:not([hidden]) .pk3{animation:pk3 7s var(--ease-io) infinite}
-.run .panel:not([hidden]) .st0{animation:st0 7s infinite}
 .run .panel:not([hidden]) .st1{animation:st1 7s infinite}
-.run .panel:not([hidden]) .st2,.run .panel:not([hidden]) .st2b{animation:st2 7s infinite}
+.run .panel:not([hidden]) .st2{animation:st2 7s infinite}
 .run .panel:not([hidden]) .st3{animation:st3 7s infinite}
-.run .panel:not([hidden]) .spin path{transform-box:fill-box;transform-origin:center;animation:spin 1s linear infinite}
-.run .panel:not([hidden]) .st2b{animation-name:st2b}
-@keyframes pk1{0%,5%{stroke-dashoffset:110;opacity:0}7%{opacity:1}24%{stroke-dashoffset:0;opacity:1}26%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes pk2{0%,30%{stroke-dashoffset:110;opacity:0}32%{opacity:1}49%{stroke-dashoffset:0;opacity:1}51%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes pk3{0%,55%{stroke-dashoffset:110;opacity:0}57%{opacity:1}74%{stroke-dashoffset:0;opacity:1}76%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes st0{0%,24%{opacity:1}27%,95%{opacity:0}98%,100%{opacity:1}}
-@keyframes st1{0%,24%{opacity:0}28%,93%{opacity:1}97%,100%{opacity:0}}
-@keyframes st2{0%,49%{opacity:0}53%,93%{opacity:1}97%,100%{opacity:0}}
-@keyframes st2b{0%,49%{opacity:0}53%,73%{opacity:1}76%,100%{opacity:0}}
-@keyframes st3{0%,74%{opacity:0}78%,93%{opacity:1}97%,100%{opacity:0}}
-@keyframes spin{to{transform:rotate(360deg)}}
-/* static frame (reduced motion / no JS): final states shown */
-.flow .st1,.flow .st2,.flow .st3{opacity:1}.flow .st0,.flow .st2b{opacity:0}
-.run .flow .st1,.run .flow .st2,.run .flow .st3{opacity:0}
-.run .flow .st0{opacity:1}
-/* SDK utility labels cycle instead of stacking */
-.flow .util{opacity:0}.flow .util.st3{opacity:1}
-.run .panel:not([hidden]) .util.st1{animation:u1 7s infinite}.run .panel:not([hidden]) .util.st2{animation:u2 7s infinite}.run .panel:not([hidden]) .util.st3{animation:u3 7s infinite}
+.run .panel:not([hidden]) .i1{animation:i1 7s infinite}
+.run .panel:not([hidden]) .i2{animation:i2 7s infinite}
+.run .panel:not([hidden]) .i3{animation:i3 7s infinite}
+.run .panel:not([hidden]) .util.u1{animation:u1 7s infinite}
+.run .panel:not([hidden]) .util.u2{animation:u2 7s infinite}
+.run .panel:not([hidden]) .util.u3{animation:u3 7s infinite}
+@keyframes pk1{0%,5%{stroke-dashoffset:120;opacity:0}7%{opacity:1}24%{stroke-dashoffset:0;opacity:1}26%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pk2{0%,30%{stroke-dashoffset:120;opacity:0}32%{opacity:1}49%{stroke-dashoffset:0;opacity:1}51%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pk3{0%,55%{stroke-dashoffset:120;opacity:0}57%{opacity:1}74%{stroke-dashoffset:0;opacity:1}76%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes st1{0%,25%{opacity:0}28%,93%{opacity:1}96%,100%{opacity:0}}
+@keyframes st2{0%,50%{opacity:0}53%,93%{opacity:1}96%,100%{opacity:0}}
+@keyframes st3{0%,75%{opacity:0}78%,93%{opacity:1}96%,100%{opacity:0}}
+@keyframes i1{0%,23%{opacity:1}25%,96%{opacity:0}99%,100%{opacity:1}}
+@keyframes i2{0%,48%{opacity:1}50%,96%{opacity:0}99%,100%{opacity:1}}
+@keyframes i3{0%,73%{opacity:1}75%,96%{opacity:0}99%,100%{opacity:1}}
 @keyframes u1{0%,4%{opacity:0}8%,28%{opacity:1}32%,100%{opacity:0}}
 @keyframes u2{0%,32%{opacity:0}36%,56%{opacity:1}60%,100%{opacity:0}}
 @keyframes u3{0%,60%{opacity:0}64%,92%{opacity:1}96%,100%{opacity:0}}
