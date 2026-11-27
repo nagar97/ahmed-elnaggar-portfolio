@@ -95,17 +95,17 @@ a{color:var(--brand)}
 .term-led i:first-child{background:#7fe0a7;box-shadow:0 0 8px #7fe0a7}
 .term-brand{position:absolute;top:17px;right:26px;color:#cfe3f6;font:600 12px/1.6 var(--mono);opacity:.85}
 .receipt-slot{position:relative;margin:-24px 7% 0;overflow:hidden;padding-top:0}
-.receipt{position:relative;background:var(--paper);color:#20303a;font:13px/1.55 var(--mono);padding:30px 22px 34px;box-shadow:0 22px 40px rgb(7 30 56 / .28);
+.receipt{position:relative;background:var(--paper);color:#20303a;font:13.5px/1.55 var(--mono);padding:30px 24px 34px;box-shadow:0 22px 40px rgb(7 30 56 / .28);
   -webkit-mask:radial-gradient(7px at 50% 100%,#0000 98%,#000) 50% 100%/14px 100% repeat-x;mask:radial-gradient(7px at 50% 100%,#0000 98%,#000) 50% 100%/14px 100% repeat-x;
   animation:print 2.4s cubic-bezier(.3,.7,.2,1) .35s both}
 @keyframes print{from{transform:translateY(-102%)}to{transform:none}}
 .receipt .r-title{margin:0 0 2px;text-align:center;font:700 14px/1.4 var(--mono);letter-spacing:.08em}
-.receipt .sub{text-align:center;color:#5d6b76;font-size:12px}
-.receipt hr{border:0;border-top:1.5px dashed #b9c6d2;margin:14px 0}
-.receipt dl{margin:0;display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:4px 10px}
-.receipt dt{color:#6b7883}
+.receipt .sub{text-align:center;color:#4f5d68;font-size:12.5px;margin-top:2px}
+.receipt hr{border:0;border-top:1.5px dashed #b9c6d2;margin:16px 0}
+.receipt dl{margin:0;display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:8px 12px}
+.receipt dt{color:#55636e}
 .receipt dd{margin:0;font-weight:600;color:#1A4D80}
-.receipt .thanks{text-align:center;color:#5d6b76;font-size:12px;margin-top:6px}
+.receipt .thanks{text-align:center;color:#4f5d68;font-size:12.5px;margin-top:6px}
 .barcode{height:34px;margin:14px auto 0;width:78%;background:repeating-linear-gradient(90deg,#20303a 0 2px,transparent 2px 4px,#20303a 4px 5px,transparent 5px 8px,#20303a 8px 11px,transparent 11px 12px);opacity:.85}
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0}
@@ -126,16 +126,16 @@ ul.ticks li{position:relative;padding-left:22px}
 ul.ticks li::before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--sky);transform:rotate(45deg)}
 
 /* ---------- About ---------- */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.about-text{display:grid;gap:18px}
+.about{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about-text{display:grid;gap:20px;align-content:center;padding-block:8px}
 .about-text p{margin:0;font-size:17px;max-width:60ch}
 .about .intro{font:500 clamp(21px,2.1vw,26px)/1.4 var(--display);color:var(--brand-deep)}
 .focus{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.focus li{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
-.focus li>.ic{width:26px;height:26px;color:var(--brand);margin-top:2px}
+.focus li{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.focus li>.ic{width:24px;height:24px;color:var(--brand);margin-top:1px;flex:none}
 .focus h3{margin:0 0 4px;font:700 17px/1.3 var(--display);color:var(--brand-deep)}
-.focus p{margin:0;color:var(--muted);font-size:15px}
-@media(max-width:900px){.about{grid-template-columns:1fr}}
+.focus p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+@media(max-width:900px){.about{grid-template-columns:1fr;align-items:start}}
 
 /* ---------- Experience ---------- */
 .job{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
@@ -255,36 +255,46 @@ footer a{color:#fff}
 .fx svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .fx-lines{position:absolute;inset:0;width:100%;height:100%}
 .fx-lines path,.fx-strip-lines path,.net path{vector-effect:non-scaling-stroke}
-.ln{stroke:rgb(255 255 255 / .2);stroke-width:1}
-.pk{stroke:#CFE9FF;stroke-width:2.2;stroke-dasharray:7 93;stroke-dashoffset:100;opacity:.9;animation:fx-packet var(--t,6s) linear var(--pd,0s) infinite}
+.ln{stroke:rgb(255 255 255 / .26);stroke-width:1.2}
+.pk{stroke:#fff;stroke-width:3;stroke-dasharray:16 124;stroke-dashoffset:140;opacity:.95;animation:fx-packet calc(var(--t,6s) * .55) linear var(--pd,0s) infinite}
 @keyframes fx-packet{to{stroke-dashoffset:0}}
+.net .pk{stroke-dasharray:12 118;stroke-dashoffset:130}
 
 .fx-tile{position:absolute;left:var(--x);top:var(--y);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:14px;display:grid;place-items:center;
   background:color-mix(in srgb,var(--field) 84%,#fff);border:1px solid rgb(255 255 255 / .32);box-shadow:0 8px 18px rgb(7 30 56 / .18);
   animation:fx-float 7s ease-in-out var(--d,0s) infinite}
 .fx-tile svg{width:26px;height:26px}
-.fx-tile.pulse::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 1px rgb(108 175 225 / .7),0 0 22px rgb(108 175 225 / .55);opacity:0;animation:fx-glow 4.5s ease-in-out var(--d,0s) infinite}
+.fx-tile.pulse::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 1.5px rgb(108 175 225 / .85),0 0 24px rgb(108 175 225 / .6);opacity:0;animation:fx-glow 4s ease-in-out var(--d,0s) infinite}
 @keyframes fx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes fx-glow{0%,100%{opacity:0}50%{opacity:1}}
 
 /* NFC / contactless waves */
 .nfc{width:100%;height:100%}
-.nfc path{stroke:#CFE9FF;opacity:.2;animation:fx-wave 2.4s ease-in-out infinite}
-.nfc .w2{animation-delay:.25s}.nfc .w3{animation-delay:.5s}
-@keyframes fx-wave{0%,100%{opacity:.18}35%{opacity:1}}
-.fx-nfc{position:absolute;left:var(--x);top:var(--y);width:30px;height:30px;margin:-15px 0 0 -15px}
-.term-nfc{position:absolute;left:50%;top:15px;width:22px;height:22px;margin-left:-11px}
+.nfc path{stroke:#fff;stroke-width:2.2;opacity:.15;animation:fx-wave 4s ease-in-out infinite}
+.nfc .w1{animation-delay:1.2s}.nfc .w2{animation-delay:1.45s}.nfc .w3{animation-delay:1.7s}
+.term-nfc .w1{animation-delay:1.8s}.term-nfc .w2{animation-delay:2.05s}.term-nfc .w3{animation-delay:2.3s}
+@keyframes fx-wave{0%,100%{opacity:.15}12%{opacity:1}30%{opacity:.15}}
+.fx-nfc{position:absolute;left:var(--x);top:var(--y);width:36px;height:36px;margin:-18px 0 0 -18px}
+.term-nfc{position:absolute;left:50%;top:12px;width:28px;height:28px;margin-left:-14px}
+/* terminal reacts to each tap: status LED blinks, head glows */
+.term-led i:first-child{animation:fx-led 4s ease-in-out infinite}
+@keyframes fx-led{0%,40%,100%{background:#7fe0a7;box-shadow:0 0 8px #7fe0a7}46%,58%{background:#c8ffe0;box-shadow:0 0 14px 3px #7fe0a7}}
+.term-head::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 1.5px rgb(108 175 225 / .8),0 0 28px rgb(108 175 225 / .55);opacity:0;animation:fx-headglow 4s ease-in-out infinite;pointer-events:none}
+@keyframes fx-headglow{0%,38%,75%,100%{opacity:0}50%{opacity:1}}
+/* the card "taps" toward the terminal on the same 4s cycle */
+.fx-tile.t-card{animation:fx-tap 4s ease-in-out infinite}
+@keyframes fx-tap{0%,18%,70%,100%{transform:translate(0,0)}35%,52%{transform:translate(8px,-2px)}}
 .term-nfc svg{fill:none;stroke-width:1.8;stroke-linecap:round}
 
 /* micro-animations inside tiles */
-.kcard{animation:fx-kanban 6s ease-in-out infinite}
-@keyframes fx-kanban{0%,25%{transform:translateX(0)}40%,65%{transform:translateX(6px)}80%,100%{transform:translateX(12px);opacity:0}}
+.kcard{fill:#fff;stroke:#fff;animation:fx-kanban 6s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes fx-kanban{0%{transform:translateX(0);opacity:0}8%,28%{transform:translateX(0);opacity:1}40%,62%{transform:translateX(6px);opacity:1}74%,90%{transform:translateX(12px);opacity:1}100%{transform:translateX(12px);opacity:0}}
 .rdot{fill:#CFE9FF;stroke:none;animation:fx-road 5s ease-in-out infinite alternate}
 @keyframes fx-road{to{transform:translateX(12px)}}
-.tick{stroke:#CFE9FF;stroke-width:1.8;stroke-dasharray:8;stroke-dashoffset:8;animation:fx-tick 4.8s ease-out infinite}
-.t2{animation-delay:.5s}.t3{animation-delay:1s}
-@keyframes fx-tick{0%{stroke-dashoffset:8;opacity:1}20%,80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-.draw{stroke:#CFE9FF;stroke-width:2;stroke-dasharray:20;stroke-dashoffset:20;animation:fx-draw 4.5s ease-in-out infinite}
+.tick{stroke:#fff;stroke-width:2.3;stroke-dasharray:10;stroke-dashoffset:10;animation:fx-tick 5.4s ease-out infinite}
+.t2{animation-delay:.7s}.t3{animation-delay:1.4s}
+@keyframes fx-tick{0%,6%{stroke-dashoffset:10;opacity:1}22%,78%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:0;opacity:0}}
+.draw{stroke:#fff;stroke-width:2.3;stroke-dasharray:20;stroke-dashoffset:20;animation:fx-draw 4.5s ease-in-out infinite}
 @keyframes fx-draw{0%{stroke-dashoffset:20;opacity:1}35%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 .scan{stroke:#CFE9FF;opacity:.8;animation:fx-scan 3.2s ease-in-out infinite alternate}
 @keyframes fx-scan{to{transform:translateY(10px)}}
@@ -303,12 +313,12 @@ footer a{color:#fff}
 .fx-strip-lines{position:absolute;inset:0;width:100%;height:100%}
 .fx-tile.sm{width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:12px}
 .fx-tile.sm svg{width:21px;height:21px}
-.fx-nfc.sm{width:24px;height:24px;margin:-12px 0 0 -12px}
+.fx-nfc.sm{width:30px;height:30px;margin:-15px 0 0 -15px}
 
 /* faint network in hero text corners and selected bands */
 .net{position:absolute;z-index:0;pointer-events:none;fill:none;stroke-linecap:round}
 .net .ln{stroke:light-dark(rgb(40 115 185 / .18),rgb(108 175 225 / .2))}
-.net .pk{stroke:light-dark(rgb(40 115 185 / .55),rgb(108 175 225 / .6));stroke-width:2}
+.net .pk{stroke:light-dark(rgb(40 115 185 / .6),rgb(108 175 225 / .7));stroke-width:2.4}
 .net circle,.net rect{fill:var(--bg);stroke:light-dark(rgb(40 115 185 / .35),rgb(108 175 225 / .4));stroke-width:1.2}
 .net-a{top:18px;left:max(5vw,20px);width:260px;height:150px}
 .net-b{right:clamp(8px,2vw,32px);bottom:14px;width:280px;height:200px}
@@ -316,7 +326,7 @@ footer a{color:#fff}
 .case>.wrap,.contact>.wrap{position:relative;z-index:1}
 .net-band{right:-40px;top:20px;width:min(520px,70vw);height:300px;opacity:.9}
 .net-band .ln{stroke:rgb(255 255 255 / .14)}
-.net-band .pk{stroke:rgb(207 233 255 / .5)}
+.net-band .pk{stroke:rgb(207 233 255 / .6)}
 .net-band circle{fill:transparent;stroke:rgb(255 255 255 / .28)}
 .contact .net-band{top:auto;bottom:10px;right:auto;left:-40px}
 
@@ -329,15 +339,18 @@ footer a{color:#fff}
 @media(max-width:600px){
   .fx>.fx-tile,.fx>.fx-nfc,.fx-lines{display:none}
   .fx-strip{display:block}
-  .hero-art{padding-top:84px}
+  .hero-art{padding-top:84px;padding-inline:16px}
+  .receipt{font-size:13px;padding:26px 18px 30px}
+  .receipt dl{grid-template-columns:5.9em minmax(0,1fr);gap:7px 10px}
+  .receipt-slot{margin-inline:5%}
   .net-a{display:none}
   .net-band{width:360px;height:210px}
 }
 
 /* paused while off-screen; static under reduced motion */
-.fx-off .fx *,.fx-off .net *,.fx-off .term-nfc *{animation-play-state:paused!important}
+.fx-off .fx *,.fx-off .net *,.fx-off .term-nfc *,.fx-off .term-led i,.fx-off .term-head::before{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){
-  .fx *,.net *,.term-nfc *,.fx-tile,.fx-tile::after{animation:none!important}
+  .fx *,.net *,.term-nfc *,.fx-tile,.fx-tile::after,.term-led i,.term-head::before{animation:none!important}
   .pk,.pt{display:none}
   .nfc path{opacity:.7}
   .tick,.draw{stroke-dashoffset:0}
