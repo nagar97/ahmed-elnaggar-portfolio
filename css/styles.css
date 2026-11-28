@@ -100,8 +100,10 @@ p{margin:0}
 .hero-kicker{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:28px}
 .hero-kicker span{display:inline-flex;align-items:center;gap:8px}
 .hero-kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.hero .wrap>div:first-child{container-type:inline-size}
 .hero h1{margin:0;font:600 clamp(46px,6.9vw,106px)/.9 var(--display);font-stretch:72%;letter-spacing:-.015em;text-transform:uppercase}
 .hero h1 span{display:block}
+@supports (font-size:1cqi){.hero h1{font-size:min(15.6cqi,112px)}}
 .hero h1 .thin{font-weight:300;color:var(--ink2)}
 .hero-role{margin-top:28px;font:500 clamp(19px,1.75vw,24px)/1.35 var(--body);letter-spacing:-.01em}
 .hero-role em{display:block;font-style:normal;color:var(--accent-ink)}
