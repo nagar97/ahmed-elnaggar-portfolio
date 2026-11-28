@@ -35,22 +35,13 @@ It is plain HTML, CSS and JavaScript, with no framework, no build step and no th
   - **Education:** a ledger.
   - **Contact:** a large type statement.
 
-## Signature scene and motion
+## Signature element: the profile receipt
 
-The hero shows a hand-drawn smart POS terminal on one shared 10-second cycle:
-1. The screen asks for a tap, a contactless card approaches, and NFC waves fire.
-2. "Processing" shows a progress bar.
-3. "Approved" draws a check and the receipt feeds out.
+The hero shows a payment terminal printing a **profile receipt**: name, role, employer, dates, domain, certifications and the terminals worked with, all taken from the CV. The idea comes from the first version of the site and is restyled for this design:
+- **Terminal head:** a graphite terminal head with a pass-green status LED, a cyan contactless symbol, and a "PROFILE" label.
+- **Receipt:** a thermal-paper receipt with a serrated tear edge.
 
-Next to it, a test log runs the matching API call and assertions, so payments and QA appear in one scene. It's all inline SVG plus CSS keyframes. It pauses while off-screen and shows the static "Approved" frame under `prefers-reduced-motion`.
-
-Other motion is purposeful and one-time:
-- Sections enter as you scroll.
-- The AzkaPay board cards slide into their lanes.
-- The quality-engineering skills tick off.
-- The Cairo → Accra route draws in.
-- Project panels redraw their line illustration when you switch categories.
-- Hover states are restrained.
+The receipt prints once when the page opens, with a cyan "busy" LED. After that, the contactless symbol pulses quietly. There's no constant motion. Without JavaScript, or with `prefers-reduced-motion`, the receipt appears fully printed and nothing moves.
 
 ## Motion layer (v3)
 
@@ -58,8 +49,8 @@ Other motion is purposeful and one-time:
   - Variants are `up` (default), `left`, `right`, `fade`, `scale` and `mask`. Section titles and the contact email rise from behind a mask.
   - `data-stagger` groups children with timed delays.
   - Side reveals become upward reveals on screens 900 px wide and below, to avoid horizontal overflow.
-- **Hero:** the name's three lines rise from behind masks, staggered, followed by the scene, the title line and the buttons.
-- **POS scene (12 s loop):** the card idles, approaches and taps. A landing ring and NFC waves fire, the screen status reads READY → AUTHORISING → APPROVED, the check draws, a light sweep crosses the screen, and the receipt feeds out. The test-log border pulses cyan, then green.
+- **Hero:** the name's three lines rise from behind masks, staggered, followed by the receipt, the title line and the buttons.
+- **Receipt:** prints once when the page opens; a light pointer-depth effect on desktop.
 - **Hero parallax:** the hero responds slightly to the pointer on desktop. Light scroll parallax applies to the hero scene, the date block and the Ghana route.
 - **Project showcase:**
   - A sliding selection indicator and hover nudges on the categories.
@@ -84,7 +75,7 @@ Other motion is purposeful and one-time:
 index.html            All page content, SEO metadata (canonical, Open Graph, Twitter Card, JSON-LD Person), inline icon sprite and SVG illustrations
 css/styles.css        Tokens (dark + light), layout, sections, choreography, responsive rules
 css/fonts.css         Self-hosted @font-face rules
-js/main.js            Header state, mobile menu, theme toggle, accessible project tabs, scroll entrances, POS scene playback
+js/main.js            Header state, mobile menu, theme toggle, accessible project tabs, scroll entrances, receipt print, Kanban + QA demos
 favicon.svg           Site icon
 assets/og-image.png   1200×630 social preview image
 assets/cv/            Downloadable CV used by every "Download CV" button

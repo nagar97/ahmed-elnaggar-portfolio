@@ -1,6 +1,6 @@
 // Portfolio interactions — no dependencies.
 // Header state, scroll progress, active nav, mobile menu, theme, project showcase,
-// reveal system, parallax, POS scene, Kanban + QA demos, back-to-top.
+// reveal system, parallax, profile receipt, Kanban + QA demos, back-to-top.
 {
   const root = document.documentElement;
   root.classList.remove('no-js');
@@ -167,7 +167,7 @@
   const showcase = $('.showcase');
   if (!reduce) whileVisible(showcase, () => showcase.classList.add('run'), () => {}, '100px');
 
-  // ----- Hero POS scene: plays only while visible; subtle pointer parallax on desktop -----
+  // ----- Hero profile receipt: prints once on entry; subtle pointer depth on desktop -----
   const scene = $('#scene');
   if (scene && !reduce) {
     scene.classList.add('play');
