@@ -86,23 +86,19 @@ The receipt prints once when the page opens, with a cyan "busy" LED. After that,
 - **Selected fintech projects:** the detail items run three per row on wide screens.
 - **AzkaPay:** the header title is aligned to the top of its column.
 
-## Hero: cover composition
+## Hero: full-screen editorial stage
 
-Two editorial compositions were considered: a **split field** (text column beside a photo field), and a **cover**, in which image and type form one layered composition. The cover was chosen.
+Two prototypes were built from the live page and compared: **A, a poster** (name across the bottom, details beside the face) and **B, a gradient column** (the photograph as the whole stage, with the name and details on its dark left side). A put text over the face and broke down on mobile, so B was chosen and refined.
 
-- **Desktop (≥1000px, landscape):** the portrait is a 4:5 photographic stage. It runs from under the header to the bottom of the hero and off the right edge, and is sized to `min(0.8 × (100svh − 68px), 56vw)`, about 666×832 at 1440px.
-- **The name:** set at cover scale (`clamp(64px, 8.1vw, 124px)`), with its longest line running into the photograph's dark side. Measured at 16 viewports, it never reaches the face; the closest gap is 58px.
-- **Intro and actions:** anchored low-left, beside the photograph, never over it.
-- **Dark theme:** the photo's inner edges (left and top) dissolve into the page black. The fades stop short of the face, which is verified pixel-identical (≤3 grey levels) with and without them at 11 sizes.
-- **Light theme:** the photograph stays a printed plate with its natural black background. Where the name crosses onto it, the name changes from ink to white.
-  - It uses a two-colour text fill, split at the plate edge (`--split`, measured in JS on load, resize and font load).
-  - The real colours stay readable to assistive tech; forced-colours mode falls back to system text. Without JS the name is plain ink.
-- **Tablet (portrait) and mobile:**
-  - A full-bleed portrait band whose height is tied to its width (0.86×), so the face always sits above the cover line.
-  - The name's first line is set across the photo's lower edge in white; then the kicker, role, intro and actions follow.
-  - On a 390×844 phone the actions are visible without scrolling.
-- **Photograph:** the owner's original, resized only (`full-480/720/911`, AVIF/WebP/JPEG). The 4:5 crop is done by `object-fit: cover`.
-  - The source is 911×902px, so on large high-density screens it is shown slightly larger than its native resolution. A higher-resolution original would sharpen it.
+- **Desktop:** the photograph is a full-height stage bleeding off the right edge, `max(60vw, 1.01 × hero height)` wide.
+  - That keeps it near the photo's native resolution (about 1.0× at 1440) rather than stretching it across the full width.
+  - Its left and lower edges dissolve into black through a CSS mask; there is no frame.
+  - The name (`clamp(60px, 7.8vw, 132px)`) sits on the dark side of the stage and overlaps the photograph, staying at least 33px from the face at every tested size.
+  - The meta line, role, intro and actions sit directly beneath the name.
+- **Light theme:** the stage stays dark (the photograph's own black is its ground), and the transparent header over it uses the dark tokens until it turns solid on scroll.
+- **Tablet (portrait) and mobile:** a separate composition, with the full face at the top and the name starting 30–90px below the chin, over the shirt. The meta line, role, intro and actions follow.
+- **Entrance:** the portrait develops (fade and a slight 1.035→1 scale), the name lines rise in sequence, and the details fade in afterwards. Nothing loops, and all of it is off under reduced motion.
+- **Integrity:** no filters. The fades are verified not to reach the face, measured against an opaque mask on the same rendering path at 13 sizes (at most 6 grey levels).
 
 ## Profile receipt (About section)
 

@@ -177,19 +177,6 @@
   const journey = $('#journey');
   if (!reduce && journey) whileVisible(journey, () => journey.classList.add('run'), () => {}, '-10% 0px');
 
-  // ----- Hero (light theme): where the name crosses onto the photograph, it changes from ink to white.
-  // --split = distance from the name's left edge to the photo's left edge (desktop composition only).
-  const heroName = $('#hero-name'), heroField = $('.hero-field');
-  if (heroName && heroField) {
-    const setSplit = () => {
-      const stacked = getComputedStyle(heroField).position !== 'absolute';
-      heroName.style.setProperty('--split', stacked ? '9999px' : `${Math.round(heroField.getBoundingClientRect().left - heroName.getBoundingClientRect().left)}px`);
-    };
-    setSplit();
-    addEventListener('resize', setSplit, { passive: true });
-    if (document.fonts) document.fonts.ready.then(setSplit);
-  }
-
   // ----- Contact: copy the email address -----
   $$('.copy[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
     const label = $('span', btn), live = $('#copyLive');
