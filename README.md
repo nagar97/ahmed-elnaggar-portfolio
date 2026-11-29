@@ -69,6 +69,12 @@ The receipt prints once when the page opens, with a cyan "busy" LED. After that,
   - One requestAnimationFrame-throttled scroll handler.
   - Under `prefers-reduced-motion`, everything shows its final static state.
 
+## Visual thread: the transaction trace (v4)
+
+One motion language links the page: a cyan packet travelling a dashed wire, with a green check when the step completes. It appears in the project flows, the AzkaPay bill-payment journey (catalogue → inquiry → pay → Fawry → receipt), the API test runner and the Cairo → Accra route. All of these animations run only while they are on screen, and are switched off under `prefers-reduced-motion`. The journey is labelled illustrative: it shows the product's flow, not production data.
+
+v4 also raised muted text to pass WCAG AA in both themes (`--ink3` #8A9099 dark / #61676E light, receipt labels #565E67), enlarged the project illustrations, fixed the nav CV button colour, and made the mobile menu full height.
+
 ## Project structure
 
 ```

@@ -166,6 +166,8 @@
   window.addEventListener('resize', () => current && moveIndicator(current));
   const showcase = $('.showcase');
   if (!reduce) whileVisible(showcase, () => showcase.classList.add('run'), () => {}, '100px');
+  const journey = $('#journey');
+  if (!reduce && journey) whileVisible(journey, () => journey.classList.add('run'), () => {}, '-10% 0px');
 
   // ----- Hero profile receipt: prints once on entry; subtle pointer depth on desktop -----
   const scene = $('#scene');
