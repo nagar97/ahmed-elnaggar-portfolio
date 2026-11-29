@@ -1,6 +1,6 @@
 // Portfolio interactions — no dependencies.
 // Header state, scroll progress, active nav, mobile menu, theme, project showcase,
-// reveal system, parallax, profile receipt, Kanban + QA demos, back-to-top.
+// reveal system, parallax, profile receipt strip, Kanban + QA demos, back-to-top.
 {
   const root = document.documentElement;
   root.classList.remove('no-js');
@@ -177,21 +177,16 @@
   const journey = $('#journey');
   if (!reduce && journey) whileVisible(journey, () => journey.classList.add('run'), () => {}, '-10% 0px');
 
-  // ----- Hero profile receipt: prints once on entry; subtle pointer depth on desktop -----
+  // ----- Profile receipt strip: prints once, just before it scrolls into view -----
+  // Static and complete without JS or with reduced motion.
   const scene = $('#scene');
   if (scene && !reduce) {
-    scene.classList.add('play');
-    whileVisible(scene, () => {}, () => {});
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      const hero = $('.hero');
-      hero.addEventListener('pointermove', (e) => {
-        const r = hero.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        scene.style.transform = `translate3d(${(x * 10).toFixed(1)}px, ${(y * 8).toFixed(1)}px, 0)`;
-      });
-      hero.addEventListener('pointerleave', () => { scene.style.transform = ''; });
-    }
+    if (hasIO) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) { scene.classList.add('play'); io.disconnect(); }
+      }, { rootMargin: '0px 0px -12% 0px' });
+      io.observe(scene);
+    } else scene.classList.add('play');
   }
 
   // ----- Small timeline helper for the demos (cancellable, restarts on view) -----

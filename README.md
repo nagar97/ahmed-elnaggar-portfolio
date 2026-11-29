@@ -69,17 +69,19 @@ The receipt prints once when the page opens, with a cyan "busy" LED. After that,
   - One requestAnimationFrame-throttled scroll handler.
   - Under `prefers-reduced-motion`, everything shows its final static state.
 
-## Hero portrait
+## Hero: portrait-led two-area composition
 
-- **Source:** the owner's own black-and-white photograph, prepared by **cropping and downscaling only**. There is no retouching, no AI processing, no tonal adjustment and no CSS filter.
-  - `plate` (5:6, source x 84–836): desktop and tablet; 300 / 450 / 600 / 752 px wide.
-  - `wide` (4:3, source y 40–723): mobile (≤600px); 480 / 720 / 911 px wide.
-- **Formats:** AVIF (q78) → WebP (q90) → JPEG (q88) via `<picture>`. In the face region every file stays at ≥39.5 dB PSNR against the source (visually lossless). The browser renders the served file pixel-identically (max difference 0) in both themes.
-- **Placement:** a two-tier lockup in the hero. The full name is the first tier; role, intro and actions sit beside the portrait plate in the second. The receipt column is unchanged.
-- **Layout and loading:**
-  - `width`/`height` plus `aspect-ratio` reserve the space, so CLS is 0.
-  - The entrance is a CSS-only wipe that doesn't wait for JavaScript and is disabled under reduced motion.
-  - Short laptop screens (≤880px tall) use tighter hero spacing so the actions stay above the fold.
+- **Left:** kicker, full name, role, intro, Download CV and LinkedIn (one text column).
+- **Right:** the owner's black-and-white portrait as the focal image, about 500×600 at 1440px. It is sized as 44% of the content width (capped at 520px, and also capped by viewport height), so the actions stay above the fold on laptops.
+- **Tablet** (<1024px, or portrait orientation up to 1180px): text full width, then a wide 4:3 plate. **Mobile** (≤600px): name, role, intro, actions, then a full-width 5:6 portrait.
+- **Photo preparation:** crop and downscale only. There is no retouching, no AI, no tonal change and no CSS filter. The browser renders the served file pixel-identically, and in the face region every file is ≥39.5 dB PSNR against the source.
+  - `plate` (5:6, source x 84–836): 300 / 450 / 600 / 752 px.
+  - `wide` (4:3, source y 40–723): 480 / 720 / 911 px.
+  - Formats: AVIF → WebP → JPEG.
+- **Profile receipt strip:** a section directly under the hero.
+  - At ≥900px the terminal stands on its end and the receipt prints sideways (header row, two field columns, barcode footer).
+  - Below 900px it is the original vertical receipt.
+  - It prints once, when scrolled into view. It is complete without JavaScript and under reduced motion.
 
 ## Selected fintech projects: data model
 
