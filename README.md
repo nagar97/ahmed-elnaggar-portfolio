@@ -69,6 +69,19 @@ The receipt prints once when the page opens, with a cyan "busy" LED. After that,
   - One requestAnimationFrame-throttled scroll handler.
   - Under `prefers-reduced-motion`, everything shows its final static state.
 
+## Selected fintech projects: data model
+
+The section is generated from **`data/fintech-projects.json`**, which holds the only project relationships the UI may show:
+
+```
+organization  >  project (optional)  >  applications / platforms  >  highlights
+NTG Clarity            > Bab Rezq > Merchant App, POS (eeazy), Master App, TMS, Fawry
+E-Khales               >   —      > PSP, ENR
+Trust Smart Solutions  >   —      > eazzy card-acceptance        (location: Jordan · Remote project)
+```
+
+To change it, edit the JSON and run `python3 tools/build_fintech.py`. The script has no dependencies. It rewrites only the block between the `fintech:start` and `fintech:end` markers in `index.html`, and it refuses to build if an application is also listed as an organization. Cards and detail panels are generated from the same record, so they can't drift apart. Each card leads with the organization, then shows the project (when there is one) and the location, and lists the applications as tags under that organization.
+
 ## Refinement round (v6)
 
 - **Portfolio categories:** each has a glyph and a hue taken from colours already on the site. Fintech uses blue, Utilities cyan, Workforce green, Electricity amber and Gas orange. Private Sector and eCollector SDK carry a "Utilities" family chip.
@@ -89,7 +102,7 @@ The receipt prints once when the page opens, with a cyan "busy" LED. After that,
 
 ## Selected fintech projects and "Under the hood" demos (v5)
 
-- **Selected fintech projects:** three index cards (Bab Rezq, E-Khales, Trust Smart Solutions) that open a detail panel showing the organisation, the documented involvement and every original point, each with a short label taken from its own text. It's an ARIA tabs pattern, works with the arrow keys and Home/End, and scroll-snaps on mobile.
+- **Selected fintech projects:** three index cards (NTG Clarity / Bab Rezq, E-Khales, Trust Smart Solutions) that open a detail panel showing the organization, the documented involvement and every original point, each with a short label taken from its own text. It's an ARIA tabs pattern, works with the arrow keys and Home/End, and scroll-snaps on mobile.
 - **Under the hood** (`#demos`): three demos, all labelled as using sample data rather than a production integration.
   - *API request / response:* POST to a sandbox endpoint with headers and a JSON body. Three scenarios: 201 Created, 422 validation error and 409 duplicate (idempotency key), each with response checks.
   - *NFC / POS payment:* the card tap, the ISO/IEC 14443 / EMV contactless exchange (simplified APDU log), the ISO 8583 0100/0110 authorisation, and an approved (RC 00) or declined (RC 51) result.

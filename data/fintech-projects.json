@@ -1,0 +1,105 @@
+{
+  "_note": "Source of truth for the Selected fintech projects section. Hierarchy: organization > project (optional) > applications/platforms. Edit here, then run: python3 tools/build_fintech.py",
+  "projects": [
+    {
+      "id": "babrezq",
+      "organization": "NTG Clarity",
+      "project": "Bab Rezq",
+      "location": null,
+      "involvement": "Software Testing & Product Ownership",
+      "applications": [
+        "Merchant App",
+        "POS (eeazy)",
+        "Master App",
+        "TMS",
+        "Fawry"
+      ],
+      "glyph": "i-store",
+      "highlights": [
+        {
+          "label": "Merchant App",
+          "text": "Performed end-to-end testing of the BabRezq Merchant App, covering service inquiry, payments, commissions and Fawry service-catalogue integration."
+        },
+        {
+          "label": "POS · eeazy",
+          "text": "Tested BabRezq POS (eeazy), enabling merchants to access multiple fintech services through POS devices."
+        },
+        {
+          "label": "Master App",
+          "text": "Tested the BabRezq Master App for merchant management, balance transfers and reporting workflows."
+        },
+        {
+          "label": "TMS",
+          "text": "Validated the Terminal Management System (TMS), including user roles, APK management, POS tracking by zones and readiness for future e-banking integrations."
+        },
+        {
+          "label": "Delivery",
+          "text": "Supported requirements gathering, user-story definition, acceptance criteria, backlog prioritisation, UAT and release cycles."
+        }
+      ]
+    },
+    {
+      "id": "ekhales",
+      "organization": "E-Khales",
+      "project": null,
+      "location": null,
+      "involvement": "Software Testing & Product Ownership",
+      "applications": [
+        "PSP",
+        "ENR"
+      ],
+      "glyph": "i-receipt",
+      "highlights": [
+        {
+          "label": "POS & kiosk",
+          "text": "Tested PSP E-Khales POS (PAX) and kiosk solutions for service inquiries, payments, receipt printing and commission handling."
+        },
+        {
+          "label": "Integrations",
+          "text": "Validated integrations with e-Finance and Mokalamat service catalogues."
+        },
+        {
+          "label": "ENR",
+          "text": "Tested ENR POS and kiosk workflows for service inquiries, payments and ticket printing."
+        },
+        {
+          "label": "Requirements",
+          "text": "Contributed to requirement validation, edge-case analysis and business-workflow verification for a B2B service platform."
+        },
+        {
+          "label": "Reliability",
+          "text": "Validated transaction reliability and integration flows between enterprise partners and backend services."
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "organization": "Trust Smart Solutions",
+      "project": null,
+      "location": "Jordan · Remote project",
+      "involvement": "Software Testing Engineer",
+      "applications": [
+        "eazzy card-acceptance"
+      ],
+      "glyph": "i-nfc",
+      "highlights": [
+        {
+          "label": "eazzy",
+          "text": "Tested the eazzy card-acceptance application developed for a leading Bahraini bank."
+        },
+        {
+          "label": "Sunmi P3",
+          "text": "Performed end-to-end testing on Sunmi P3 payment terminals, covering card acceptance and transaction processing."
+        },
+        {
+          "label": "EMV & contactless",
+          "text": "Verified EMV and contactless transactions, payment authorisation, receipt generation and terminal-to-backend connectivity."
+        },
+        {
+          "label": "Test execution",
+          "text": "Executed functional, regression and integration tests; logged defects and collaborated with developers to support stable releases."
+        }
+      ]
+    }
+  ]
+}
