@@ -78,6 +78,9 @@ The receipt prints once when the page opens, with a cyan "busy" LED. After that,
   - *Meter communication:* a reading moves from the meter over LoRaWAN or NB-IoT to the head-end system and the backend, with the payload shown at each hop. Both networks are labelled as examples, not a statement about any specific project.
 - Each demo plays once when it comes into view and can be replayed. Under `prefers-reduced-motion` it jumps straight to the final state. Screen readers hear the result through a polite live region.
 - Fonts are inlined in `<head>` (no separate font stylesheet blocking render), the employer logos are lazy-loaded, and the AZKA logo is resized.
+- Fonts are subset to the characters the site uses (Archivo 90 KB → 54 KB, with both variable axes kept). If you add text in another script, re-subset from the upstream fonts.
+- The hero name animates with CSS only, so it isn't held back waiting for JavaScript.
+- The theme switch updates the button immediately and restyles the page after that paint, using a View Transitions cross-fade. This keeps interaction latency low.
 
 ## Visual thread: the transaction trace (v4)
 

@@ -85,21 +85,27 @@
 
   // ----- Theme (dark primary), with a smooth cross-fade only while switching -----
   const themeBtn = $('#themeBtn');
-  const paintTheme = () => {
-    const dark = (root.dataset.theme || 'dark') === 'dark';
+  const paintTheme = (theme) => {
+    const dark = theme === 'dark';
     $('use', themeBtn).setAttribute('href', dark ? '#i-sun' : '#i-moon');
     themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     themeBtn.title = themeBtn.getAttribute('aria-label');
-    $('meta[name="theme-color"]').setAttribute('content', dark ? '#050505' : '#F4F5F5');
   };
   themeBtn.addEventListener('click', () => {
-    if (!reduce) root.classList.add('theming');
-    root.dataset.theme = (root.dataset.theme || 'dark') === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* storage unavailable */ }
-    paintTheme();
-    setTimeout(() => root.classList.remove('theming'), 500);
+    const next = (root.dataset.theme || 'dark') === 'dark' ? 'light' : 'dark';
+    // Update the button now so the click gets an immediate paint, then switch the page
+    // theme after that paint: the full-page restyle stays out of the interaction (INP).
+    paintTheme(next);
+    requestAnimationFrame(() => setTimeout(() => {
+      const apply = () => {
+        root.dataset.theme = next;
+        $('meta[name="theme-color"]').setAttribute('content', next === 'dark' ? '#050505' : '#F4F5F5');
+      };
+      if (!reduce && document.startViewTransition) document.startViewTransition(apply); else apply();
+    }, 0));
+    try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable */ }
   });
-  paintTheme();
+  paintTheme(root.dataset.theme || 'dark');
 
   // ----- Reveal system: stagger groups + directional variants -----
   $$('[data-stagger]').forEach((group) => {

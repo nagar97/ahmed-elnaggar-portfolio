@@ -402,6 +402,10 @@ html{overflow-x:clip}
 .lines .ln>span{display:inline-block}
 .js .lines .ln>span{transform:translate3d(0,108%,0);transition:transform 1.2s var(--ease-out);transition-delay:calc(var(--i) * 120ms + 150ms)}
 .js .lines.in .ln>span{transform:none}
+/* Hero name: CSS-only entrance that starts on first paint (not gated on JS), so it is not an LCP render delay */
+.hero .lines .ln>span{animation:line-up 1s var(--ease-out) both;animation-delay:calc(var(--i) * 90ms)}
+.js .hero .lines .ln>span{transform:none;transition:none}
+@keyframes line-up{from{transform:translate3d(0,108%,0)}to{transform:none}}
 .js .hero [data-reveal]{transition-duration:1s,1.2s,1.2s}
 
 /* parallax targets get their offset from JS (transform on a wrapper-free property) */
@@ -590,7 +594,8 @@ html{overflow-x:clip}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;transition:outline-offset .15s}
 .btn:focus-visible{outline-offset:4px}
 /* smooth theme switch (only while toggling, so normal interactions stay snappy) */
-.theming,.theming *,.theming *::before,.theming *::after{transition:background-color .45s var(--ease-io),color .45s var(--ease-io),border-color .45s var(--ease-io),fill .45s var(--ease-io),stroke .45s var(--ease-io)!important}
+/* Theme switch: a single GPU cross-fade via View Transitions (falls back to an instant switch) */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s;animation-timing-function:cubic-bezier(.65,0,.35,1)}
 
 /* paused when off-screen */
 .off *,.off{animation-play-state:paused!important}
