@@ -69,6 +69,24 @@ The receipt prints once when the page opens, with a cyan "busy" LED. After that,
   - One requestAnimationFrame-throttled scroll handler.
   - Under `prefers-reduced-motion`, everything shows its final static state.
 
+## Refinement round (v6)
+
+- **Portfolio categories:** each has a glyph and a hue taken from colours already on the site. Fintech uses blue, Utilities cyan, Workforce green, Electricity amber and Gas orange. Private Sector and eCollector SDK carry a "Utilities" family chip.
+- **Portfolio diagrams:** every node has a layer tag (Device / Mobile app / Platform / Integration / Biller / Partner app / Site). Device tags take the category hue.
+- **Fixed:** the AZKA Pay phone header was never painted blue because of a CSS specificity bug.
+- **Fintech projects:** each has a glyph and accent of its own (Bab Rezq: store, cyan · E-Khales: receipt, amber · Trust Smart Solutions: contactless, blue). The card structure is unchanged.
+- **Demos:**
+  - API: a stage tracker that shows where each scenario fails (422 at Validate, 409 at Process), plus Request and Response pane headings.
+  - NFC: the terminal has a contactless mark and a receipt that prints on approval; the host log sits under the terminal.
+  - Meter: hop icons, and a hop log next to the payload.
+- **Light mode:** a `--well` token for recessed surfaces inside cards, and a `--card-shadow` token for soft elevation. Dark mode is unchanged.
+- **Motion:**
+  - Diagram flows and the AzkaPay journey play about twice and then rest on their completed state.
+  - The hero NFC pulse plays three times.
+  - Kanban and the test runner play once and have a Replay button.
+  - Entrance styles vary by section, and buttons respond to presses.
+- **Mobile:** touch targets are at least 42px, diagram labels are larger, and only the active tracker stage is labelled.
+
 ## Selected fintech projects and "Under the hood" demos (v5)
 
 - **Selected fintech projects:** three index cards (Bab Rezq, E-Khales, Trust Smart Solutions) that open a detail panel showing the organisation, the documented involvement and every original point, each with a short label taken from its own text. It's an ARIA tabs pattern, works with the arrow keys and Home/End, and scroll-snaps on mobile.

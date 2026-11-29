@@ -7,6 +7,7 @@
   root.classList.add('js');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasIO = 'IntersectionObserver' in window;
+  if (reduce) document.querySelectorAll('.replay').forEach((b) => { b.hidden = true; });
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -137,6 +138,7 @@
     if (!ind) return;
     ind.style.setProperty('--y', `${tab.offsetTop}px`);
     ind.style.setProperty('--h', `${tab.offsetHeight}px`);
+    ind.style.setProperty('--ind', `var(--c-${tab.dataset.cat || 'util'})`);
   };
   let current = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
   const select = (tab, focus) => {
@@ -206,6 +208,7 @@
     return {
       start() { if (running) return; running = true; next(); },
       stop() { running = false; clearTimeout(timer); },
+      restart() { running = false; clearTimeout(timer); i = 0; running = true; next(); },
     };
   };
 
@@ -251,8 +254,14 @@
     else {
       apply(S[0]);
       const waits = S.map((s, i) => (i === DELIVERED ? 4200 : i > DELIVERED ? 900 : 2300));
-      const kbRun = timeline(S.map((s, i) => [waits[i], () => apply(s)]), true);
-      whileVisible(kanban, () => kbRun.start(), () => kbRun.stop(), '-10% 0px');
+      // Plays once through to "Delivered", pauses off-screen, then rests; Replay restarts it.
+      let kbDone = false;
+      const kbSteps = S.slice(0, DELIVERED + 1).map((s, i) => [waits[i], () => apply(s)]);
+      kbSteps.push([0, () => { kbDone = true; }]);
+      const kbRun = timeline(kbSteps, false);
+      whileVisible(kanban, () => { if (!kbDone) kbRun.start(); }, () => kbRun.stop(), '-10% 0px');
+      const kbReplay = $('#kbReplay');
+      if (kbReplay) kbReplay.addEventListener('click', () => { kbDone = false; kbRun.restart(); });
     }
   }
 
@@ -300,8 +309,11 @@
       res.textContent = 'got 250.00'; phase('done', 'All passed', 'Regression passed, bug closed');
     } else {
       reset();
-      const qaRun = timeline(steps, true);
-      whileVisible(runner, () => qaRun.start(), () => qaRun.stop(), '-10% 0px');
+      let qaDone = false;
+      const qaRun = timeline([...steps, [0, () => { qaDone = true; }]], false);
+      whileVisible(runner, () => { if (!qaDone) qaRun.start(); }, () => qaRun.stop(), '-10% 0px');
+      const qaReplay = $('#qaReplay');
+      if (qaReplay) qaReplay.addEventListener('click', () => { qaDone = false; qaRun.restart(); });
     }
   }
 
@@ -358,19 +370,21 @@
     const BODY = amt => `{\n  "billerId": "ELEC-021",\n  "customerRef": "8810224517",\n  "amount": ${amt},\n  "currency": "EGP",\n  "channel": "POS"\n}`;
     const API = {
       ok: { req: BODY('250.00'), code: 201, text: 'Created', ms: '184 ms',
-        stages: ['Authenticating', 'Validating body', 'Processing payment', 'Building response'],
+        stages: ['Authenticating', 'Validating body', 'Processing payment', 'Building response'], at: [1, 2, 3, 3],
         res: `{\n  "paymentId": "pay_7Q2K9",\n  "status": "SUCCESS",\n  "amount": 250.00,\n  "currency": "EGP",\n  "receipt": {\n    "number": "R-000184",\n    "issuedAt": "2026-11-29T10:42:07Z"\n  }\n}`,
         checks: ['Status is 201 Created', 'Body matches the response schema', 'Amount equals the requested 250.00', 'Receipt number is present'] },
       invalid: { req: BODY('-250.00'), bad: 'amount', code: 422, text: 'Unprocessable Entity', ms: '61 ms',
-        stages: ['Authenticating', 'Validating body', 'Rejected: amount'],
+        stages: ['Authenticating', 'Validating body', 'Rejected: amount'], at: [1, 2, 2], failAt: 2,
         res: `{\n  "error": {\n    "code": "VALIDATION_ERROR",\n    "message": "Request validation failed",\n    "details": [\n      { "field": "amount", "issue": "must be greater than 0" }\n    ]\n  },\n  "requestId": "req_5H1TQ"\n}`,
         checks: ['Status is 422, not a 5xx server error', 'Error names the invalid field (amount)', 'No payment was created'] },
       dup: { req: BODY('250.00'), code: 409, text: 'Conflict', ms: '48 ms',
-        stages: ['Authenticating', 'Checking Idempotency-Key', 'Key already used'],
+        stages: ['Authenticating', 'Checking Idempotency-Key', 'Key already used'], at: [1, 3, 3], failAt: 3,
         res: `{\n  "error": {\n    "code": "DUPLICATE_PAYMENT",\n    "message": "This Idempotency-Key was already used",\n    "paymentId": "pay_7Q2K9"\n  }\n}`,
         checks: ['Status is 409 Conflict', 'Original paymentId is returned', 'Customer is not charged twice'] },
     };
     const apiSeq = sequence();
+    const track = $$('#apiTrack li');
+    const trackAt = (n, failAt = -1) => track.forEach((li, k) => { li.className = k === failAt ? 'fail' : (failAt >= 0 && k > failAt && k < 4) ? '' : k < n ? 'done' : k === n ? 'on' : ''; });
     const apiReset = () => {
       const d = API[api.dataset.sc || 'ok'];
       apiSeq.cancel();
@@ -378,25 +392,25 @@
       $('#apiRes').innerHTML = ''; $('#apiChecks').innerHTML = '';
       const code = $('#apiCode'); code.textContent = '—'; code.dataset.s = '';
       $('#apiText').textContent = 'Awaiting request'; $('#apiMs').textContent = ''; $('#apiStage').textContent = 'Idle';
-      api.dataset.phase = 'idle';
+      api.dataset.phase = 'idle'; delete api.dataset.res; trackAt(-1);
       return d;
     };
     const runApi = () => {
       const d = apiReset();
       const stage = $('#apiStage');
       apiSeq.run([
-        [0, () => { $('#apiText').textContent = 'Sending…'; api.dataset.phase = 'out'; stage.textContent = 'Receiving'; }],
-        [700, () => { api.dataset.phase = 'srv'; stage.textContent = d.stages[0]; }],
-        ...d.stages.slice(1).map(s => [520, () => { stage.textContent = s; }]),
-        [520, () => { api.dataset.phase = 'back'; }],
+        [0, () => { $('#apiText').textContent = 'Sending…'; api.dataset.phase = 'out'; stage.textContent = 'Receiving'; trackAt(0); }],
+        [700, () => { api.dataset.phase = 'srv'; stage.textContent = d.stages[0]; trackAt(d.at[0]); }],
+        ...d.stages.slice(1).map((s, k) => [520, () => { stage.textContent = s; const last = k === d.stages.length - 2; trackAt(d.at[k + 1], last ? d.failAt : -1); }]),
+        [520, () => { api.dataset.phase = 'back'; trackAt(4, d.failAt); }],
         [650, () => {
           api.dataset.phase = 'res';
-          const code = $('#apiCode'); code.textContent = d.code; code.dataset.s = d.code < 300 ? 'ok' : 'err';
+          const code = $('#apiCode'); code.textContent = d.code; code.dataset.s = d.code < 300 ? 'ok' : 'err'; api.dataset.res = d.code < 300 ? 'ok' : 'err';
           $('#apiText').textContent = d.text; $('#apiMs').textContent = `${d.ms} · simulated`;
           $('#apiRes').innerHTML = json(d.res);
         }],
         ...d.checks.map((c, i) => [i ? 260 : 520, () => { const li = document.createElement('li'); li.textContent = c; $('#apiChecks').append(li); }]),
-        [0, () => { api.dataset.phase = 'done'; $('#apiLive').textContent = `Response ${d.code} ${d.text}. ${d.checks.length} of ${d.checks.length} checks passed.`; }],
+        [0, () => { api.dataset.phase = 'done'; trackAt(5, d.failAt); $('#apiLive').textContent = `Response ${d.code} ${d.text}. ${d.checks.length} of ${d.checks.length} checks passed.`; }],
       ]);
     };
 
@@ -452,6 +466,12 @@
       () => ['Head-end system', `{\n  "meterId": "MTR-0417",\n  "reading": 4831.6,\n  "unit": "kWh",\n  "readAt": "2026-11-29T10:00:00Z",\n  "via": "${via()}",\n  "ack": true\n}`],
       () => ['Backend platform', `{\n  "meterId": "MTR-0417",\n  "reading": 4831.6,\n  "previous": 4827.0,\n  "consumption": 4.6,\n  "validation": "PASSED",\n  "status": "STORED"\n}`],
     ];
+    const LOG = [
+      () => ['10:00:00', 'Meter encodes reading · 5-byte payload'],
+      () => ['10:00:01', (meter.dataset.sc || 'lora') === 'lora' ? 'Gateway receives uplink · forwards to network server' : 'Base station receives uplink · operator core network'],
+      () => ['10:00:02', 'Head-end decodes payload · ACK sent to meter'],
+      () => ['10:00:02', 'Backend validates against previous reading · stored'],
+    ];
     const hop = i => {
       meter.dataset.hop = i; meter.style.setProperty('--hop', Math.max(i, 0));
       hops.forEach((h, j) => { h.classList.toggle('on', j === i); h.classList.toggle('done', j < i); });
@@ -459,8 +479,9 @@
       const [where, body] = P[i]();
       $('#mWhere').textContent = where;
       $('#mPayload').innerHTML = body.startsWith('{') ? json(body) : esc(body);
+      const [t, txt] = LOG[i](); const li = document.createElement('li'); li.innerHTML = `<b>${t}</b><span>${esc(txt)}</span>`; $('#mLog').append(li);
     };
-    const meterReset = () => { mSeq.cancel(); setNet(); hop(-1); $('#mWhere').textContent = '—'; $('#mPayload').textContent = 'Press “Send reading” to follow one reading.'; };
+    const meterReset = () => { mSeq.cancel(); setNet(); hop(-1); $('#mLog').innerHTML = ''; $('#mWhere').textContent = '—'; $('#mPayload').textContent = 'Press “Send reading” to follow one reading.'; };
     const runMeter = () => {
       meterReset();
       mSeq.run([
