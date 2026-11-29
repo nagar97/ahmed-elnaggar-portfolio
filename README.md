@@ -69,16 +69,23 @@ The receipt prints once when the page opens, with a cyan "busy" LED. After that,
   - One requestAnimationFrame-throttled scroll handler.
   - Under `prefers-reduced-motion`, everything shows its final static state.
 
-## Hero: identity + full-bleed photographic field
+## Hero: cover composition
 
-- **Composition:** the left side holds the identity (kicker, full name, role, intro, Download CV / LinkedIn). The right ~46% of the hero (`--field`) is a full-bleed photographic field: it runs from under the header to the hero bottom and off the right edge.
-- **Framing:** the portrait fills the field with `object-fit: cover`, which gives a ~4:5 crop at 1440×900. The text column's `max-width` is computed so it never runs under the field.
-- **Edges:**
-  - Dark theme: the photo's left and top edges fade into the page black. The fades are edges only; the face region renders pixel-identically with and without them.
-  - Light theme: the field reads as a crisp light/dark editorial split.
-- **Tablet** (<1024px, or portrait orientation up to 1180px) and **mobile:** the field becomes a full-bleed band above the introduction. In dark mode it has a soft bottom fade that ends below the chin.
-- **Photo:** `assets/portrait/ahmed-elnaggar-full-{480,720,911}` in AVIF / WebP / JPEG are the owner's original, resized only (face ≥39.7 dB PSNR). There is no retouching, no AI and no CSS filter. The source is 911×902, which caps sharpness on high-DPI screens at the largest sizes.
-- **Entrance:** CSS-only, so it never waits for JavaScript and is disabled under reduced motion.
+Two editorial compositions were considered: a **split field** (text column beside a photo field), and a **cover**, in which image and type form one layered composition. The cover was chosen.
+
+- **Desktop (≥1000px, landscape):** the portrait is a 4:5 photographic stage. It runs from under the header to the bottom of the hero and off the right edge, and is sized to `min(0.8 × (100svh − 68px), 56vw)`, about 666×832 at 1440px.
+- **The name:** set at cover scale (`clamp(64px, 8.1vw, 124px)`), with its longest line running into the photograph's dark side. Measured at 16 viewports, it never reaches the face; the closest gap is 58px.
+- **Intro and actions:** anchored low-left, beside the photograph, never over it.
+- **Dark theme:** the photo's inner edges (left and top) dissolve into the page black. The fades stop short of the face, which is verified pixel-identical (≤3 grey levels) with and without them at 11 sizes.
+- **Light theme:** the photograph stays a printed plate with its natural black background. Where the name crosses onto it, the name changes from ink to white.
+  - It uses a two-colour text fill, split at the plate edge (`--split`, measured in JS on load, resize and font load).
+  - The real colours stay readable to assistive tech; forced-colours mode falls back to system text. Without JS the name is plain ink.
+- **Tablet (portrait) and mobile:**
+  - A full-bleed portrait band whose height is tied to its width (0.86×), so the face always sits above the cover line.
+  - The name's first line is set across the photo's lower edge in white; then the kicker, role, intro and actions follow.
+  - On a 390×844 phone the actions are visible without scrolling.
+- **Photograph:** the owner's original, resized only (`full-480/720/911`, AVIF/WebP/JPEG). The 4:5 crop is done by `object-fit: cover`.
+  - The source is 911×902px, so on large high-density screens it is shown slightly larger than its native resolution. A higher-resolution original would sharpen it.
 
 ## Profile receipt (About section)
 
