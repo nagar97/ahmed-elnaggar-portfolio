@@ -69,19 +69,20 @@ The receipt prints once when the page opens, with a cyan "busy" LED. After that,
   - One requestAnimationFrame-throttled scroll handler.
   - Under `prefers-reduced-motion`, everything shows its final static state.
 
-## Hero: portrait-led two-area composition
+## Hero: identity + full-bleed photographic field
 
-- **Left:** kicker, full name, role, intro, Download CV and LinkedIn (one text column).
-- **Right:** the owner's black-and-white portrait as the focal image, about 500×600 at 1440px. It is sized as 44% of the content width (capped at 520px, and also capped by viewport height), so the actions stay above the fold on laptops.
-- **Tablet** (<1024px, or portrait orientation up to 1180px): text full width, then a wide 4:3 plate. **Mobile** (≤600px): name, role, intro, actions, then a full-width 5:6 portrait.
-- **Photo preparation:** crop and downscale only. There is no retouching, no AI, no tonal change and no CSS filter. The browser renders the served file pixel-identically, and in the face region every file is ≥39.5 dB PSNR against the source.
-  - `plate` (5:6, source x 84–836): 300 / 450 / 600 / 752 px.
-  - `wide` (4:3, source y 40–723): 480 / 720 / 911 px.
-  - Formats: AVIF → WebP → JPEG.
-- **Profile receipt strip:** a section directly under the hero.
-  - At ≥900px the terminal stands on its end and the receipt prints sideways (header row, two field columns, barcode footer).
-  - Below 900px it is the original vertical receipt.
-  - It prints once, when scrolled into view. It is complete without JavaScript and under reduced motion.
+- **Composition:** the left side holds the identity (kicker, full name, role, intro, Download CV / LinkedIn). The right ~46% of the hero (`--field`) is a full-bleed photographic field: it runs from under the header to the hero bottom and off the right edge.
+- **Framing:** the portrait fills the field with `object-fit: cover`, which gives a ~4:5 crop at 1440×900. The text column's `max-width` is computed so it never runs under the field.
+- **Edges:**
+  - Dark theme: the photo's left and top edges fade into the page black. The fades are edges only; the face region renders pixel-identically with and without them.
+  - Light theme: the field reads as a crisp light/dark editorial split.
+- **Tablet** (<1024px, or portrait orientation up to 1180px) and **mobile:** the field becomes a full-bleed band above the introduction. In dark mode it has a soft bottom fade that ends below the chin.
+- **Photo:** `assets/portrait/ahmed-elnaggar-full-{480,720,911}` in AVIF / WebP / JPEG are the owner's original, resized only (face ≥39.7 dB PSNR). There is no retouching, no AI and no CSS filter. The source is 911×902, which caps sharpness on high-DPI screens at the largest sizes.
+- **Entrance:** CSS-only, so it never waits for JavaScript and is disabled under reduced motion.
+
+## Profile receipt (About section)
+
+The receipt is a separate identity artifact in About. It sits under the "About" title (sticky on desktop), in its original vertical form, with a caption, and the disciplines are listed beside it. It prints once when scrolled into view, and is complete without JavaScript or with reduced motion.
 
 ## Selected fintech projects: data model
 

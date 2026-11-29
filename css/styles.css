@@ -171,78 +171,43 @@ p{margin:0}
 }
 
 
-/* ---------- Hero: two areas — introduction (left) and portrait (right) ---------- */
-.hero .wrap{grid-template-columns:minmax(0,1fr) var(--pcol);gap:clamp(40px,5vw,72px);
-  --pcol:min(clamp(340px,44%,520px),calc((100svh - 200px) * 5 / 6))}
-.hero .wrap>.hero-text{container-type:inline-size}
-.portrait{margin:0;position:relative;justify-self:end;width:100%}
-.portrait picture{display:block;position:relative;overflow:hidden;border-radius:2px;background:#0E0E0E;box-shadow:0 0 0 1px var(--line2)}
-.portrait picture::before{content:"";position:absolute;z-index:1;left:0;top:0;width:56px;height:2px;background:var(--accent)}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:752/902}
-.portrait figcaption{display:flex;align-items:center;gap:14px;margin-top:14px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
-.portrait figcaption::before{content:"";width:28px;height:1px;background:var(--line2)}
-.portrait figcaption span:last-child{margin-left:auto}
-:root[data-theme=light] .portrait picture{box-shadow:0 0 0 1px rgb(12 14 16/.14),0 30px 60px -30px rgb(16 24 32/.45)}
-/* CSS-only entrance on first paint (not gated on JS, so it never delays LCP) */
-.portrait picture{animation:portrait-in 1s var(--ease-out) .15s both}
-.portrait figcaption{animation:fade-in .8s var(--ease-out) .8s both}
-@keyframes portrait-in{from{clip-path:inset(100% 0 0 0);transform:translateY(18px)}to{clip-path:inset(0);transform:none}}
+/* ---------- Hero: identity on the left, a full-bleed photographic field on the right ----------
+   The portrait is not a card: it fills a dark field that runs from under the header to the
+   bottom of the hero and off the right edge. The field's object-fit does the ~4:5 editorial crop. */
+.hero{--field:clamp(420px,46vw,820px);--fgap:clamp(48px,5vw,88px)}
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.hero-text{position:relative;z-index:2;container-type:inline-size;
+  max-width:calc(100% - var(--field) + (100vw - 100%) / 2 - var(--fgap))}
+.hero .hero-role{margin-top:30px;text-wrap:balance}
+.hero-field{position:absolute;z-index:1;top:68px;right:0;bottom:0;width:var(--field);margin:0;background:#0E0E0E;overflow:hidden}
+.hero-field picture{position:absolute;inset:0;display:block}
+.hero-field img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+/* dark theme: the photo's left edge dissolves into the page black (edges only; the face is never masked) */
+:root:not([data-theme=light]) .hero-field{background:transparent}
+:root:not([data-theme=light]) .hero-field picture{-webkit-mask:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(180deg,transparent 0,#000 6%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(180deg,transparent 0,#000 6%);mask-composite:intersect}
+/* caption set into the shirt's dark tone */
+.hero-field figcaption{position:absolute;z-index:2;left:16%;right:clamp(20px,3vw,48px);bottom:clamp(20px,3vw,36px);display:flex;justify-content:space-between;gap:12px;
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgb(255 255 255/.62)}
+:root[data-theme=light] .hero-field figcaption{left:clamp(20px,3vw,48px)}
+/* entrance: CSS-only, on first paint (never waits for JS): the field opens upward, the photo settles */
+.hero-field picture{animation:field-open 1.2s var(--ease-out) .1s both}
+.hero-field img{animation:field-settle 1.8s var(--ease-out) .1s both}
+.hero-field figcaption{animation:fade-in .8s var(--ease-out) 1s both}
+@keyframes field-open{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes field-settle{from{transform:scale(1.045)}to{transform:none}}
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
-.hero .hero-role{margin-top:30px}
 @media(min-width:1024px) and (max-height:820px){.hero .wrap{padding-block:28px}.hero-kicker{margin-bottom:20px}.hero .hero-role{margin-top:22px}.hero-cta{margin-top:28px}}
-/* tablet (and portrait-orientation tablets up to 1180px): text full width, then a wide editorial plate */
+/* tablet and mobile: a deliberate vertical composition — the field becomes a full-bleed band above the introduction */
 @media(max-width:1023px),(max-width:1180px) and (orientation:portrait){
-  .hero{min-height:0}
-  .hero .wrap{grid-template-columns:1fr;gap:0;padding-top:clamp(40px,8vw,72px)}
-  .portrait{margin-top:clamp(40px,6vw,56px);justify-self:stretch}
-  .portrait img{aspect-ratio:911/683}
+  .hero{min-height:0;flex-direction:column;align-items:stretch;padding-top:68px}
+  .hero-field{position:relative;top:auto;right:auto;bottom:auto;order:-1;width:100%;height:min(64svh,96vw);flex:none}
+  :root:not([data-theme=light]) .hero-field picture{-webkit-mask:linear-gradient(180deg,#000 80%,transparent);mask:linear-gradient(180deg,#000 80%,transparent)}
+  .hero-field figcaption{left:var(--pad);right:var(--pad);bottom:24px}
+  :root:not([data-theme=light]) .hero-field figcaption{bottom:34px}
+  .hero .wrap{padding-top:clamp(28px,5vw,48px)}
+  .hero-text{max-width:none}
 }
-/* mobile: deliberate vertical composition, portrait large after the actions */
-@media(max-width:600px){
-  .portrait{margin-top:36px}
-  .portrait img{aspect-ratio:752/902}
-}
-
-/* ---------- Profile receipt strip (below the hero) ----------
-   ≥900px: the terminal stands on its end and the receipt prints out sideways, fields in columns.
-   <900px: the original vertical receipt. */
-.profile-strip{position:relative;padding-block:clamp(40px,5vw,72px)}
-.profile-strip::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line)}
-.profile-strip .scene{display:block}
-.profile-strip .terminal{margin-inline:auto}
-.r-head,.r-foot{display:block}
-@media(min-width:900px){
-  .profile-strip .terminal{width:100%;display:grid;grid-template-columns:76px minmax(0,1fr);align-items:stretch}
-  .profile-strip .term-head{height:auto;min-height:220px;border-radius:24px 12px 12px 24px}
-  .profile-strip .term-head::after{left:auto;right:15px;top:9%;bottom:9%;width:8px;height:auto}
-  .profile-strip .term-led{top:24px;left:20px;flex-direction:column}
-  .profile-strip .term-nfc{left:12px;top:50%;margin:-13px 0 0}
-  .profile-strip .term-brand{top:auto;right:auto;left:18px;bottom:22px;writing-mode:vertical-rl;transform:rotate(180deg)}
-  .profile-strip .receipt-slot{margin:22px 0 22px -23px;padding:0 28px 0 0}
-  .profile-strip .receipt{display:grid;grid-template-columns:minmax(0,1.15fr) 1px minmax(0,1fr);column-gap:clamp(24px,3.4vw,48px);row-gap:20px;
-    align-items:center;height:100%;padding:28px 48px 28px 52px;
-    -webkit-mask:radial-gradient(7px at 100% 50%,#0000 98%,#000) 100% 50%/100% 14px repeat-y;mask:radial-gradient(7px at 100% 50%,#0000 98%,#000) 100% 50%/100% 14px repeat-y}
-  .profile-strip .receipt>hr:nth-of-type(1),.profile-strip .receipt>hr:nth-of-type(3){display:none}
-  .profile-strip .r-head{grid-column:1/-1;display:flex;align-items:baseline;gap:18px;padding-bottom:14px;border-bottom:1.5px dashed #BCC3C9}
-  .profile-strip .r-head .r-title{margin:0}
-  .profile-strip .r-foot{grid-column:1/-1;display:flex;align-items:center;gap:28px;padding-top:14px;border-top:1.5px dashed #BCC3C9}
-  .profile-strip .r-foot .barcode{flex:1;max-width:420px;margin:0}
-  .profile-strip .receipt hr{margin:0;align-self:stretch;border-top:0;border-left:1.5px dashed #BCC3C9;width:0}
-  .profile-strip .r-head .r-title,.profile-strip .r-head .sub{text-align:left}
-  .profile-strip .r-foot .thanks{text-align:left;margin:0}
-  .profile-strip .play .receipt{animation-name:print-x}
-}
-@keyframes print-x{from{transform:translateX(-101%)}to{transform:none}}
-@media(prefers-reduced-motion:no-preference){
-  /* waits inside the terminal until it prints (JS on); otherwise always shown complete */
-  .js .profile-strip .scene:not(.play) .receipt{transform:translateY(-101%)}
-  .profile-strip .play .receipt{animation-delay:.3s}
-}
-@media(prefers-reduced-motion:no-preference) and (min-width:900px){
-  .js .profile-strip .scene:not(.play) .receipt{transform:translateX(-101%)}
-}
-
-
+@media(max-width:600px){.hero-field{height:min(60svh,118vw)}}
 
 /* ---------- About ---------- */
 .about .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 32px}
@@ -263,6 +228,27 @@ p{margin:0}
   .disciplines{grid-template-columns:1fr}
   .disciplines>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
 }
+
+
+/* Profile receipt in About: a separate identity artifact; disciplines stack beside it */
+.about .id-artifact{grid-column:1/6;margin:0;align-self:start;position:sticky;top:96px}
+.about .id-artifact .terminal{width:min(440px,100%);margin-inline:0}
+.about .id-artifact figcaption{margin-top:6px;font-size:11.5px;letter-spacing:.06em;color:var(--ink3)}
+.about .disciplines{grid-column:6/13;grid-template-columns:1fr}
+.about .disciplines>div{display:grid;grid-template-columns:minmax(110px,.32fr) minmax(0,1fr);column-gap:28px;padding:26px 0 14px;border-left:0}
+.about .disciplines>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+.about .disciplines dt{grid-row:1/span 3;margin:4px 0 0}
+.about .disciplines dd{grid-column:2}
+@media(prefers-reduced-motion:no-preference){
+  .js .about .scene:not(.play) .receipt{transform:translateY(-101%)}
+  .about .play .receipt{animation-delay:.35s}
+}
+@media(max-width:1023px){
+  .about .id-artifact{grid-column:1/-1;position:static;justify-self:center;width:min(440px,100%)}
+  .about .id-artifact figcaption{text-align:center}
+  .about .disciplines{grid-column:1/-1}
+}
+@media(max-width:600px){.about .disciplines>div{grid-template-columns:1fr}.about .disciplines dt{grid-row:auto;margin-bottom:8px}.about .disciplines dd{grid-column:1}}
 
 /* ---------- Experience ---------- */
 .exp-head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;align-items:end;padding-bottom:40px;border-bottom:1px solid var(--line)}
