@@ -69,6 +69,23 @@ The receipt prints once when the page opens, with a cyan "busy" LED. After that,
   - One requestAnimationFrame-throttled scroll handler.
   - Under `prefers-reduced-motion`, everything shows its final static state.
 
+## Layout correction (v9): density and composition
+
+- **Frame:** `--max` was raised from 1280px to 1600px, so content spans about 1,400px at 1920 (it was 1,088px).
+- **Spacing:** section spacing is now `clamp(60px, 6vw, 104px)` (it was up to 136–180px).
+- **Result:** the page is 13% shorter at 1440 (13,654px → 11,827px), with no content removed.
+- **Hero:** the portrait now sits inside the same frame as the text.
+  - It is 4:5, with its width `min(50% of content, 0.8 × (viewport height − 116px))`, vertically centred.
+  - In dark mode all four edges dissolve into the page.
+  - In light mode it is a printed plate aligned to the frame.
+- **About:** the title and Profile Receipt sit on the left; the statement, intro and three discipline columns (Product · Quality · Domains) sit on the right.
+- **Project portfolio:** the nested cards are gone; the layout is category list | large diagram | project text.
+- **Skills:** a matrix with one row per group, the group label on the left and the items flowing across. Tools is the last row. The duplicate check marks are fixed: the API demo's check style is now scoped to `.api`.
+- **Certifications:** compact horizontal cards.
+- **Contact:** the email address as the headline, then one row of Email (with a Copy button), LinkedIn, Based in, and Résumé. Only the existing details are used.
+- **Selected fintech projects:** the detail items run three per row on wide screens.
+- **AzkaPay:** the header title is aligned to the top of its column.
+
 ## Hero: cover composition
 
 Two editorial compositions were considered: a **split field** (text column beside a photo field), and a **cover**, in which image and type form one layered composition. The cover was chosen.

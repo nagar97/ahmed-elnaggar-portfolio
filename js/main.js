@@ -190,6 +190,14 @@
     if (document.fonts) document.fonts.ready.then(setSplit);
   }
 
+  // ----- Contact: copy the email address -----
+  $$('.copy[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
+    const label = $('span', btn), live = $('#copyLive');
+    try { await navigator.clipboard.writeText(btn.dataset.copy); label.textContent = 'Copied'; if (live) live.textContent = 'Email address copied'; }
+    catch (e) { label.textContent = 'Select & copy'; }
+    setTimeout(() => { label.textContent = 'Copy'; }, 2200);
+  }));
+
   // ----- Profile receipt strip: prints once, just before it scrolls into view -----
   // Static and complete without JS or with reduced motion.
   const scene = $('#scene');
