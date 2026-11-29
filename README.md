@@ -69,6 +69,18 @@ The receipt prints once when the page opens, with a cyan "busy" LED. After that,
   - One requestAnimationFrame-throttled scroll handler.
   - Under `prefers-reduced-motion`, everything shows its final static state.
 
+## Hero portrait
+
+- **Source:** the owner's own black-and-white photograph, prepared by **cropping and downscaling only**. There is no retouching, no AI processing, no tonal adjustment and no CSS filter.
+  - `plate` (5:6, source x 84–836): desktop and tablet; 300 / 450 / 600 / 752 px wide.
+  - `wide` (4:3, source y 40–723): mobile (≤600px); 480 / 720 / 911 px wide.
+- **Formats:** AVIF (q78) → WebP (q90) → JPEG (q88) via `<picture>`. In the face region every file stays at ≥39.5 dB PSNR against the source (visually lossless). The browser renders the served file pixel-identically (max difference 0) in both themes.
+- **Placement:** a two-tier lockup in the hero. The full name is the first tier; role, intro and actions sit beside the portrait plate in the second. The receipt column is unchanged.
+- **Layout and loading:**
+  - `width`/`height` plus `aspect-ratio` reserve the space, so CLS is 0.
+  - The entrance is a CSS-only wipe that doesn't wait for JavaScript and is disabled under reduced motion.
+  - Short laptop screens (≤880px tall) use tighter hero spacing so the actions stay above the fold.
+
 ## Selected fintech projects: data model
 
 The section is generated from **`data/fintech-projects.json`**, which holds the only project relationships the UI may show:

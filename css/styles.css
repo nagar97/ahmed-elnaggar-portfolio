@@ -171,6 +171,38 @@ p{margin:0}
   .receipt-slot{margin-inline:5%}
 }
 
+
+/* ---------- Hero portrait: an editorial plate in the name lockup ----------
+   Tier 1: the full name. Tier 2: role / intro / actions beside the portrait plate.
+   The name stays dominant and the receipt column is untouched. */
+.hero-sub{display:grid;grid-template-columns:minmax(0,1fr) var(--pw);gap:0 clamp(20px,3cqi,36px);align-items:start;--pw:clamp(176px,36cqi,252px)}
+.hero-sub .hero-role{margin-top:28px}
+.portrait{margin:28px 0 0;position:relative}
+.portrait picture{display:block;overflow:hidden;border-radius:3px;background:#0E0E0E;box-shadow:0 0 0 1px var(--line2)}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:752/902;object-fit:cover}
+.portrait figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.portrait figcaption::after{content:"";flex:1;align-self:center;height:1px;background:var(--line);order:-1;margin-right:4px;max-width:40px}
+:root[data-theme=light] .portrait picture{box-shadow:0 0 0 1px rgb(12 14 16/.14),0 18px 36px -18px rgb(16 24 32/.35)}
+/* CSS-only entrance on first paint (not gated on JS, so it never delays LCP): a soft wipe-up matching the name lines */
+.portrait picture{animation:portrait-in .9s var(--ease-out) .1s both}
+.portrait figcaption{animation:fade-in .8s var(--ease-out) .7s both}
+@keyframes portrait-in{from{clip-path:inset(100% 0 0 0);transform:translateY(14px)}to{clip-path:inset(0);transform:none}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@media(min-width:961px) and (max-height:880px){
+  /* short laptop screens: keep the actions above the fold with the portrait in place */
+  .hero .wrap{padding-block:20px}
+  .hero-kicker{margin-bottom:18px}
+  .hero-sub .hero-role{margin-top:20px}.portrait{margin-top:20px}
+  .hero-intro{margin-top:12px}
+  .hero-cta{margin-top:24px}
+}
+@media(max-width:960px){.hero-sub{--pw:clamp(170px,34vw,250px)}.hero .scene{margin-top:36px}}
+@media(max-width:600px){
+  .hero-sub{grid-template-columns:1fr}
+  .portrait{margin:32px 0 28px}
+  .portrait img{aspect-ratio:911/683}
+}
+
 /* ---------- About ---------- */
 .about .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 32px}
 .about .title{grid-column:1/5}
