@@ -29,24 +29,31 @@
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css">
+<link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* Self-hosted fonts (SIL OFL, see assets/fonts/OFL-*.txt), inlined to avoid a render-blocking request */
+@font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2-variations");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("assets/fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}</style>
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Ahmed AbdElmaksoud Elnaggar","jobTitle":"Product Owner & Senior Software Testing Engineer","worksFor":{"@type":"Organization","name":"AZKA Technology | El Sewedy Electrometer Group"},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"email":"mailto:elnajjar1997@gmail.com","sameAs":["https://www.linkedin.com/in/nagar97/"],"alumniOf":"Misr University for Science and Technology"}
 </script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-linkedin" viewBox="0 32 448 448"><path fill="#0A66C2" stroke="none" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-linkedin" viewBox="0 32 448 448"><path fill="#0A66C2" stroke="none" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top" id="top-bar"><div class="progress" id="progress" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Ahmed Elnaggar, back to top"><b aria-hidden="true">AE</b><span>Ahmed Elnaggar</span></a>
+    <a class="mark" href="#top"><b aria-hidden="true">AE</b><span>Ahmed Elnaggar</span><span class="sr-only">, back to top</span></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#azkapay">AzkaPay</a>
+      <a href="#demos">Demos</a>
       <a href="#skills">Skills</a>
       <a href="#certifications">Certifications</a>
       <a href="#contact">Contact</a>
@@ -151,9 +158,9 @@
       <p class="exp-when" data-reveal="left" data-parallax="0.04">Current role<b>2022 — Present</b></p>
       <div data-reveal="right" style="--i:1">
         <div class="brands" role="group" aria-label="Employer logos">
-          <span class="slot"><img src="assets/logos/emp-azka.png" alt="AZKA logo – A Sewedy EMG company" width="480" height="171"></span>
+          <span class="slot"><img src="assets/logos/emp-azka.png" alt="AZKA logo – A Sewedy EMG company" width="300" height="107" loading="lazy" decoding="async"></span>
           <i aria-hidden="true"></i>
-          <span class="slot"><img src="assets/logos/emp-sewedy.png" alt="El Sewedy Electrometer logo" width="199" height="56"></span>
+          <span class="slot"><img src="assets/logos/emp-sewedy.png" alt="El Sewedy Electrometer logo" width="199" height="56" loading="lazy" decoding="async"></span>
         </div>
         <h3 class="employer">AZKA Technology<span class="sep" aria-hidden="true">|</span><span class="sr"> and </span>El Sewedy Electrometer Group</h3>
         <p class="exp-role">Product Owner &amp; Senior Software Testing Engineer</p>
@@ -186,20 +193,20 @@
     </div>
     <div class="showcase">
       <ul class="cats" role="tablist" aria-label="Project categories" data-reveal="left"><li class="ind" aria-hidden="true" role="presentation"></li>
-        <li><button role="tab" id="tab-gas" aria-controls="pan-gas" aria-selected="true" tabindex="0"><span class="c">Gas Projects</span><span class="p">Petrotrade – Maya Gas</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
-        <li><button role="tab" id="tab-wfm" aria-controls="pan-wfm" aria-selected="false" tabindex="-1"><span class="c">Workforce Management</span><span class="p">JICA – Spark Meter – Meter Ops – Ghana Stock</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
-        <li><button role="tab" id="tab-elec" aria-controls="pan-elec" aria-selected="false" tabindex="-1"><span class="c">Electricity Projects</span><span class="p">eCollector Ethiopia – Vending App Ghana</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
-        <li><button role="tab" id="tab-fin" aria-controls="pan-fin" aria-selected="false" tabindex="-1"><span class="c">FinTech</span><span class="p">AZKA Pay</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
-        <li><button role="tab" id="tab-pvt" aria-controls="pan-pvt" aria-selected="false" tabindex="-1"><span class="c">Private Sector Projects</span><span class="p">Amer – E-Power – Zed – Samcret</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
-        <li><button role="tab" id="tab-sdk" aria-controls="pan-sdk" aria-selected="false" tabindex="-1"><span class="c">eCollector SDK Support</span><span class="p">Electricity – Water – Gas</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
+        <li role="presentation"><button role="tab" id="tab-gas" aria-controls="pan-gas" aria-selected="true" tabindex="0"><span class="c">Gas Projects</span><span class="p">Petrotrade – Maya Gas</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
+        <li role="presentation"><button role="tab" id="tab-wfm" aria-controls="pan-wfm" aria-selected="false" tabindex="-1"><span class="c">Workforce Management</span><span class="p">JICA – Spark Meter – Meter Ops – Ghana Stock</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
+        <li role="presentation"><button role="tab" id="tab-elec" aria-controls="pan-elec" aria-selected="false" tabindex="-1"><span class="c">Electricity Projects</span><span class="p">eCollector Ethiopia – Vending App Ghana</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
+        <li role="presentation"><button role="tab" id="tab-fin" aria-controls="pan-fin" aria-selected="false" tabindex="-1"><span class="c">FinTech</span><span class="p">AZKA Pay</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
+        <li role="presentation"><button role="tab" id="tab-pvt" aria-controls="pan-pvt" aria-selected="false" tabindex="-1"><span class="c">Private Sector Projects</span><span class="p">Amer – E-Power – Zed – Samcret</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
+        <li role="presentation"><button role="tab" id="tab-sdk" aria-controls="pan-sdk" aria-selected="false" tabindex="-1"><span class="c">eCollector SDK Support</span><span class="p">Electricity – Water – Gas</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
       </ul>
       <div class="panels" data-reveal="right" style="--i:1">
-        <article class="panel" role="tabpanel" id="pan-gas" aria-labelledby="tab-gas"><div><span class="k">Gas Projects</span><h3>Petrotrade&nbsp;– Maya Gas</h3><p>Mobile applications supporting gas meter reading, collection, recharge, and related field operations.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><g class="nd "><rect x="8" y="70" width="100" height="74" rx="9"/><text class="lb" x="18" y="88">Gas meter</text></g><circle class="dl" cx="32" cy="116" r="11"/><path class="nd-a" d="M32 116l6-6"/><text class="st st0 num" x="52" y="112">04827</text><text class="st st1 num" x="52" y="112">04831</text><text class="sm" x="52" y="128">m³</text><g class="nd "><rect x="126" y="56" width="92" height="102" rx="9"/><text class="lb" x="136" y="74">Field app</text></g><rect class="scr" x="136" y="80" width="72" height="46" rx="4"/><text class="st st1 sm" x="144" y="98">Read</text><g class="st st1"><circle class="okc" cx="196" cy="95" r="7"/><path class="okm" d="M193 95l2 2.4 4.2-4.6"/></g><text class="st st2 sm" x="144" y="116">Collected</text><g class="nd "><rect x="236" y="70" width="96" height="74" rx="9"/><text class="lb" x="246" y="88">Backend</text></g><text class="st st3 sm" x="246" y="108">Synced</text><g class="st st3"><circle class="okc" cx="312" cy="104" r="7"/><path class="okm" d="M309 104l2 2.4 4.2-4.6"/></g><path class="wr" d="M108 107H126"/><path class="pk pk1" pathLength="100" d="M108 107H126"/><path class="wr" d="M218 107H236"/><path class="pk pk2" pathLength="100" d="M218 107H236"/><text class="cap" x="8" y="190">read → collect → sync</text></svg></article>
-        <article class="panel" role="tabpanel" id="pan-wfm" aria-labelledby="tab-wfm" hidden><div><span class="k">Workforce Management</span><h3>JICA&nbsp;– Spark Meter&nbsp;– Meter Ops&nbsp;– Ghana Stock</h3><p>Workforce management and field-service applications supporting technicians, collectors, and operational teams.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><g class="nd"><rect x="8" y="22" width="220" height="166" rx="12"/><text class="lb" x="22" y="44">Field route · today</text></g><path class="sep" d="M8 56H228"/><g class="row"><text class="tx" x="22" y="80">Meter reading</text></g><circle class="pend" cx="208" cy="76" r="7"/><g class="st st1"><circle class="okc" cx="208" cy="76" r="7"/><path class="okm" d="M205 76l2 2.4 4.2-4.6"/></g><g class="row"><text class="tx" x="22" y="112">Photo evidence</text></g><circle class="pend" cx="208" cy="108" r="7"/><g class="st st2"><circle class="okc" cx="208" cy="108" r="7"/><path class="okm" d="M205 108l2 2.4 4.2-4.6"/></g><g class="row"><text class="tx" x="22" y="144">Synchronise</text></g><circle class="pend" cx="208" cy="140" r="7"/><g class="spin st st2b"><path class="nd-a" d="M202 140a6 6 0 1 1 6 6"/></g><g class="st st3"><circle class="okc" cx="208" cy="140" r="7"/><path class="okm" d="M205 140l2 2.4 4.2-4.6"/></g><g class="nd "><rect x="246" y="112" width="92" height="56" rx="9"/><text class="lb" x="256" y="130">Backend</text></g><text class="st st3 sm" x="256" y="154">Received</text><path class="wr" d="M228 140H246"/><path class="pk pk3" pathLength="100" d="M228 140H246"/></svg></article>
-        <article class="panel" role="tabpanel" id="pan-elec" aria-labelledby="tab-elec" hidden><div><span class="k">Electricity Projects</span><h3>eCollector Ethiopia&nbsp;– Vending App Ghana</h3><p>Mobile applications supporting electricity meter recharge and electricity bill payment.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><g class="nd "><rect x="8" y="66" width="98" height="84" rx="9"/><text class="lb" x="18" y="84">Vending app</text></g><rect class="scr" x="18" y="92" width="78" height="22" rx="4"/><text class="sm" x="26" y="107">Recharge</text><text class="st st1 sm" x="18" y="136">Paid</text><g class="nd "><rect x="124" y="30" width="104" height="66" rx="9"/><text class="lb" x="134" y="48">Backend</text></g><text class="st st2 sm" x="134" y="76">Token issued</text><g class="nd "><rect x="246" y="66" width="106" height="84" rx="9"/><text class="lb" x="256" y="84">Prepaid meter</text></g><rect class="scr" x="256" y="92" width="86" height="22" rx="4"/><text class="st i3 num" x="264" y="107">kWh 120.0</text><text class="st st3 num" x="264" y="107">kWh 145.0</text><text class="st st3 sm" x="256" y="136">Credited</text><path class="wr" d="M106 100C116 100 114 63 124 63"/><path class="pk pk1" pathLength="100" d="M106 100C116 100 114 63 124 63"/><path class="wr" d="M228 63C238 63 236 100 246 100"/><path class="pk pk2" pathLength="100" d="M228 63C238 63 236 100 246 100"/><text class="cap" x="8" y="190">pay → issue token → credit meter</text></svg></article>
-        <article class="panel" role="tabpanel" id="pan-fin" aria-labelledby="tab-fin" hidden><div><span class="k">FinTech</span><h3>AZKA Pay</h3><p>Digital payment application for bill payments and financial services, with a dynamic service catalogue integrated with Fawry.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><circle class="nd-c" cx="22" cy="92" r="11"/><path class="nd-c" d="M9 126c2-12 24-12 26 0"/><text class="cap" x="0" y="146">Customer</text><g class="nd phone"><rect x="62" y="14" width="106" height="182" rx="14"/><rect class="azk" x="62" y="14" width="106" height="30" rx="14"/><rect class="azk" x="62" y="30" width="106" height="14"/></g><text class="azk-t" x="74" y="34">AZKA Pay</text><text class="sm" x="72" y="64">Utility bill</text><text class="num" x="72" y="82">EGP 250.00</text><rect class="paybtn" x="72" y="94" width="86" height="24" rx="12"/><text class="pbt" x="94" y="110">Pay bill</text><text class="st st3 okt" x="72" y="146">Paid</text><g class="st st3"><circle class="okc" cx="146" cy="142" r="7"/><path class="okm" d="M143 142l2 2.4 4.2-4.6"/></g><g class="nd "><rect x="200" y="28" width="146" height="58" rx="9"/><text class="lb" x="210" y="46">Payment gateway</text></g><text class="st st2 sm" x="210" y="72">Authorised</text><g class="nd "><rect x="200" y="118" width="146" height="58" rx="9"/><text class="lb" x="210" y="136">Biller</text></g><text class="st st3 sm" x="210" y="162">Confirmed</text><path class="wr" d="M168 106C184 106 184 57 200 57"/><path class="pk pk1" pathLength="100" d="M168 106C184 106 184 57 200 57"/><path class="wr" d="M273 86V118"/><path class="pk pk2" pathLength="100" d="M273 86V118"/><path class="wr" d="M200 147C184 147 184 142 168 142"/><path class="pk pk3" pathLength="100" d="M200 147C184 147 184 142 168 142"/><path class="tap st st1" d="M36 92h22"/></svg></article>
-        <article class="panel" role="tabpanel" id="pan-pvt" aria-labelledby="tab-pvt" hidden><div><span class="k">Private Sector Projects</span><h3>Amer&nbsp;– <span class="nw">E-Power</span>&nbsp;– Zed&nbsp;– Samcret</h3><p>Mobile applications supporting meter recharge and bill payment services for private-sector customers.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><g class="nd-c"><rect x="8" y="64" width="54" height="112"/><rect x="70" y="34" width="60" height="142"/><path d="M18 84h12M40 84h12M18 106h12M40 106h12M18 128h12M40 128h12M80 54h12M106 54h12M80 76h12M106 76h12M80 98h12M106 98h12M80 120h12M106 120h12"/></g><g class="nd "><rect x="150" y="20" width="104" height="58" rx="9"/><text class="lb" x="160" y="38">Resident app</text></g><text class="st st1 sm" x="160" y="64">Recharge</text><g class="nd "><rect x="150" y="118" width="104" height="58" rx="9"/><text class="lb" x="160" y="136">Backend</text></g><text class="st st2 sm" x="160" y="162">Approved</text><g class="nd "><rect x="272" y="66" width="82" height="78" rx="9"/><text class="lb" x="282" y="84">Unit meter</text></g><text class="st st3 num" x="282" y="104">+ units</text><g class="st st3"><circle class="okc" cx="338" cy="128" r="7"/><path class="okm" d="M335 128l2 2.4 4.2-4.6"/></g><rect class="nd-a2" x="106" y="146" width="16" height="22" rx="3"/><path class="wr" d="M202 78V118"/><path class="pk pk1" pathLength="100" d="M202 78V118"/><path class="wr" d="M254 147C264 147 262 105 272 105"/><path class="pk pk2" pathLength="100" d="M254 147C264 147 262 105 272 105"/><text class="cap" x="8" y="198">resident pays → meter credited</text></svg></article>
-        <article class="panel" role="tabpanel" id="pan-sdk" aria-labelledby="tab-sdk" hidden><div><span class="k">eCollector SDK Support</span><h3>Electricity&nbsp;– Water&nbsp;– Gas</h3><p>Supporting collection companies by providing the SDK used for electricity, water, and gas meter recharge through their mobile applications.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><g class="nd"><rect x="8" y="30" width="170" height="150" rx="12"/><text class="lb" x="20" y="50">Collector app</text></g><g class="nd sdkbox"><rect x="24" y="74" width="138" height="56" rx="9"/><text class="lb" x="36" y="94">eCollector SDK</text></g><text class="st st1 util" x="36" y="116">Electricity</text><text class="st st2 util" x="36" y="116">Water</text><text class="st st3 util" x="36" y="116">Gas</text><g class="nd "><rect x="240" y="70" width="100" height="74" rx="9"/><text class="lb" x="250" y="88">Meter card</text></g><rect class="scr" x="252" y="96" width="76" height="34" rx="5"/><rect class="chip" x="260" y="104" width="14" height="11" rx="2"/><path class="wr" d="M162 94H240"/><path class="pk pk1" pathLength="100" d="M162 94H240"/><path class="wr" d="M240 112H162"/><path class="pk pk2" pathLength="100" d="M240 112H162"/><path class="wr" d="M162 120H240"/><path class="pk pk3" pathLength="100" d="M162 120H240"/><text class="cap" x="8" y="200">read · write · recharge</text></svg></article>
+        <div class="panel" role="tabpanel" id="pan-gas" aria-labelledby="tab-gas"><div><span class="k">Gas Projects</span><h3>Petrotrade&nbsp;– Maya Gas</h3><p>Mobile applications supporting gas meter reading, collection, recharge, and related field operations.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><g class="nd "><rect x="8" y="70" width="100" height="74" rx="9"/><text class="lb" x="18" y="88">Gas meter</text></g><circle class="dl" cx="32" cy="116" r="11"/><path class="nd-a" d="M32 116l6-6"/><text class="st st0 num" x="52" y="112">04827</text><text class="st st1 num" x="52" y="112">04831</text><text class="sm" x="52" y="128">m³</text><g class="nd "><rect x="126" y="56" width="92" height="102" rx="9"/><text class="lb" x="136" y="74">Field app</text></g><rect class="scr" x="136" y="80" width="72" height="46" rx="4"/><text class="st st1 sm" x="144" y="98">Read</text><g class="st st1"><circle class="okc" cx="196" cy="95" r="7"/><path class="okm" d="M193 95l2 2.4 4.2-4.6"/></g><text class="st st2 sm" x="144" y="116">Collected</text><g class="nd "><rect x="236" y="70" width="96" height="74" rx="9"/><text class="lb" x="246" y="88">Backend</text></g><text class="st st3 sm" x="246" y="108">Synced</text><g class="st st3"><circle class="okc" cx="312" cy="104" r="7"/><path class="okm" d="M309 104l2 2.4 4.2-4.6"/></g><path class="wr" d="M108 107H126"/><path class="pk pk1" pathLength="100" d="M108 107H126"/><path class="wr" d="M218 107H236"/><path class="pk pk2" pathLength="100" d="M218 107H236"/><text class="cap" x="8" y="190">read → collect → sync</text></svg></div>
+        <div class="panel" role="tabpanel" id="pan-wfm" aria-labelledby="tab-wfm" hidden><div><span class="k">Workforce Management</span><h3>JICA&nbsp;– Spark Meter&nbsp;– Meter Ops&nbsp;– Ghana Stock</h3><p>Workforce management and field-service applications supporting technicians, collectors, and operational teams.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><g class="nd"><rect x="8" y="22" width="220" height="166" rx="12"/><text class="lb" x="22" y="44">Field route · today</text></g><path class="sep" d="M8 56H228"/><g class="row"><text class="tx" x="22" y="80">Meter reading</text></g><circle class="pend" cx="208" cy="76" r="7"/><g class="st st1"><circle class="okc" cx="208" cy="76" r="7"/><path class="okm" d="M205 76l2 2.4 4.2-4.6"/></g><g class="row"><text class="tx" x="22" y="112">Photo evidence</text></g><circle class="pend" cx="208" cy="108" r="7"/><g class="st st2"><circle class="okc" cx="208" cy="108" r="7"/><path class="okm" d="M205 108l2 2.4 4.2-4.6"/></g><g class="row"><text class="tx" x="22" y="144">Synchronise</text></g><circle class="pend" cx="208" cy="140" r="7"/><g class="spin st st2b"><path class="nd-a" d="M202 140a6 6 0 1 1 6 6"/></g><g class="st st3"><circle class="okc" cx="208" cy="140" r="7"/><path class="okm" d="M205 140l2 2.4 4.2-4.6"/></g><g class="nd "><rect x="246" y="112" width="92" height="56" rx="9"/><text class="lb" x="256" y="130">Backend</text></g><text class="st st3 sm" x="256" y="154">Received</text><path class="wr" d="M228 140H246"/><path class="pk pk3" pathLength="100" d="M228 140H246"/></svg></div>
+        <div class="panel" role="tabpanel" id="pan-elec" aria-labelledby="tab-elec" hidden><div><span class="k">Electricity Projects</span><h3>eCollector Ethiopia&nbsp;– Vending App Ghana</h3><p>Mobile applications supporting electricity meter recharge and electricity bill payment.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><g class="nd "><rect x="8" y="66" width="98" height="84" rx="9"/><text class="lb" x="18" y="84">Vending app</text></g><rect class="scr" x="18" y="92" width="78" height="22" rx="4"/><text class="sm" x="26" y="107">Recharge</text><text class="st st1 sm" x="18" y="136">Paid</text><g class="nd "><rect x="124" y="30" width="104" height="66" rx="9"/><text class="lb" x="134" y="48">Backend</text></g><text class="st st2 sm" x="134" y="76">Token issued</text><g class="nd "><rect x="246" y="66" width="106" height="84" rx="9"/><text class="lb" x="256" y="84">Prepaid meter</text></g><rect class="scr" x="256" y="92" width="86" height="22" rx="4"/><text class="st i3 num" x="264" y="107">kWh 120.0</text><text class="st st3 num" x="264" y="107">kWh 145.0</text><text class="st st3 sm" x="256" y="136">Credited</text><path class="wr" d="M106 100C116 100 114 63 124 63"/><path class="pk pk1" pathLength="100" d="M106 100C116 100 114 63 124 63"/><path class="wr" d="M228 63C238 63 236 100 246 100"/><path class="pk pk2" pathLength="100" d="M228 63C238 63 236 100 246 100"/><text class="cap" x="8" y="190">pay → issue token → credit meter</text></svg></div>
+        <div class="panel" role="tabpanel" id="pan-fin" aria-labelledby="tab-fin" hidden><div><span class="k">FinTech</span><h3>AZKA Pay</h3><p>Digital payment application for bill payments and financial services, with a dynamic service catalogue integrated with Fawry.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><circle class="nd-c" cx="22" cy="92" r="11"/><path class="nd-c" d="M9 126c2-12 24-12 26 0"/><text class="cap" x="0" y="146">Customer</text><g class="nd phone"><rect x="62" y="14" width="106" height="182" rx="14"/><rect class="azk" x="62" y="14" width="106" height="30" rx="14"/><rect class="azk" x="62" y="30" width="106" height="14"/></g><text class="azk-t" x="74" y="34">AZKA Pay</text><text class="sm" x="72" y="64">Utility bill</text><text class="num" x="72" y="82">EGP 250.00</text><rect class="paybtn" x="72" y="94" width="86" height="24" rx="12"/><text class="pbt" x="94" y="110">Pay bill</text><text class="st st3 okt" x="72" y="146">Paid</text><g class="st st3"><circle class="okc" cx="146" cy="142" r="7"/><path class="okm" d="M143 142l2 2.4 4.2-4.6"/></g><g class="nd "><rect x="200" y="28" width="146" height="58" rx="9"/><text class="lb" x="210" y="46">Payment gateway</text></g><text class="st st2 sm" x="210" y="72">Authorised</text><g class="nd "><rect x="200" y="118" width="146" height="58" rx="9"/><text class="lb" x="210" y="136">Biller</text></g><text class="st st3 sm" x="210" y="162">Confirmed</text><path class="wr" d="M168 106C184 106 184 57 200 57"/><path class="pk pk1" pathLength="100" d="M168 106C184 106 184 57 200 57"/><path class="wr" d="M273 86V118"/><path class="pk pk2" pathLength="100" d="M273 86V118"/><path class="wr" d="M200 147C184 147 184 142 168 142"/><path class="pk pk3" pathLength="100" d="M200 147C184 147 184 142 168 142"/><path class="tap st st1" d="M36 92h22"/></svg></div>
+        <div class="panel" role="tabpanel" id="pan-pvt" aria-labelledby="tab-pvt" hidden><div><span class="k">Private Sector Projects</span><h3>Amer&nbsp;– <span class="nw">E-Power</span>&nbsp;– Zed&nbsp;– Samcret</h3><p>Mobile applications supporting meter recharge and bill payment services for private-sector customers.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><g class="nd-c"><rect x="8" y="64" width="54" height="112"/><rect x="70" y="34" width="60" height="142"/><path d="M18 84h12M40 84h12M18 106h12M40 106h12M18 128h12M40 128h12M80 54h12M106 54h12M80 76h12M106 76h12M80 98h12M106 98h12M80 120h12M106 120h12"/></g><g class="nd "><rect x="150" y="20" width="104" height="58" rx="9"/><text class="lb" x="160" y="38">Resident app</text></g><text class="st st1 sm" x="160" y="64">Recharge</text><g class="nd "><rect x="150" y="118" width="104" height="58" rx="9"/><text class="lb" x="160" y="136">Backend</text></g><text class="st st2 sm" x="160" y="162">Approved</text><g class="nd "><rect x="272" y="66" width="82" height="78" rx="9"/><text class="lb" x="282" y="84">Unit meter</text></g><text class="st st3 num" x="282" y="104">+ units</text><g class="st st3"><circle class="okc" cx="338" cy="128" r="7"/><path class="okm" d="M335 128l2 2.4 4.2-4.6"/></g><rect class="nd-a2" x="106" y="146" width="16" height="22" rx="3"/><path class="wr" d="M202 78V118"/><path class="pk pk1" pathLength="100" d="M202 78V118"/><path class="wr" d="M254 147C264 147 262 105 272 105"/><path class="pk pk2" pathLength="100" d="M254 147C264 147 262 105 272 105"/><text class="cap" x="8" y="198">resident pays → meter credited</text></svg></div>
+        <div class="panel" role="tabpanel" id="pan-sdk" aria-labelledby="tab-sdk" hidden><div><span class="k">eCollector SDK Support</span><h3>Electricity&nbsp;– Water&nbsp;– Gas</h3><p>Supporting collection companies by providing the SDK used for electricity, water, and gas meter recharge through their mobile applications.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><g class="nd"><rect x="8" y="30" width="170" height="150" rx="12"/><text class="lb" x="20" y="50">Collector app</text></g><g class="nd sdkbox"><rect x="24" y="74" width="138" height="56" rx="9"/><text class="lb" x="36" y="94">eCollector SDK</text></g><text class="st st1 util" x="36" y="116">Electricity</text><text class="st st2 util" x="36" y="116">Water</text><text class="st st3 util" x="36" y="116">Gas</text><g class="nd "><rect x="240" y="70" width="100" height="74" rx="9"/><text class="lb" x="250" y="88">Meter card</text></g><rect class="scr" x="252" y="96" width="76" height="34" rx="5"/><rect class="chip" x="260" y="104" width="14" height="11" rx="2"/><path class="wr" d="M162 94H240"/><path class="pk pk1" pathLength="100" d="M162 94H240"/><path class="wr" d="M240 112H162"/><path class="pk pk2" pathLength="100" d="M240 112H162"/><path class="wr" d="M162 120H240"/><path class="pk pk3" pathLength="100" d="M162 120H240"/><text class="cap" x="8" y="200">read · write · recharge</text></svg></div>
       </div>
     </div>
   </div>
@@ -292,6 +299,120 @@
   </div>
 </section>
 
+
+<!-- Under the hood: interactive technical demonstrations (illustrative data only) -->
+<section class="section labs" id="demos" aria-labelledby="lab-h">
+  <div class="wrap">
+    <div class="sel-intro">
+      <h2 class="title" id="lab-h" data-reveal="mask">Under the hood</h2>
+      <p class="lede" data-reveal style="--i:1">Three interactive demonstrations of the systems I test and deliver around: an API call, a contactless card payment, and a meter reading on its way to the backend.</p>
+    </div>
+    <div class="lab" id="lab" data-reveal>
+      <div class="lab-top">
+        <div class="lab-tabs" role="tablist" aria-label="Demonstrations">
+          <button type="button" role="tab" id="lt-api" aria-controls="lab-api" aria-selected="true">API request / response</button>
+          <button type="button" role="tab" id="lt-nfc" aria-controls="lab-nfc" aria-selected="false" tabindex="-1">NFC / POS payment</button>
+          <button type="button" role="tab" id="lt-meter" aria-controls="lab-meter" aria-selected="false" tabindex="-1">Meter communication</button>
+        </div>
+        <span class="demo-tag mono"><i aria-hidden="true"></i>Demonstration · sample data, not a production integration</span>
+      </div>
+      <div class="lab-panel" role="tabpanel" id="lab-api" aria-labelledby="lt-api">
+        <div class="lab-bar">
+          <div class="seg" role="group" aria-label="API scenario">
+            <button type="button" data-sc="ok" aria-pressed="true">Valid</button>
+            <button type="button" data-sc="invalid" aria-pressed="false">Invalid amount</button>
+            <button type="button" data-sc="dup" aria-pressed="false">Duplicate</button>
+          </div>
+          <button type="button" class="btn btn-line run-btn" data-run><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Send request</button>
+        </div>
+        <div class="api" id="api" data-phase="idle">
+          <div class="pane api-req">
+            <div class="pane-h"><span class="mth mono">POST</span><code class="mono">/v1/bill-payments</code></div>
+            <dl class="hdrs mono">
+              <div><dt>Host</dt><dd>api.sandbox.example</dd></div>
+              <div><dt>Content-Type</dt><dd>application/json</dd></div>
+              <div><dt>Authorization</dt><dd>Bearer ••••••••</dd></div>
+              <div><dt>Idempotency-Key</dt><dd>7f3c-41d2-a91e</dd></div>
+            </dl>
+            <pre class="json mono" id="apiReq"></pre>
+          </div>
+          <div class="api-wire" aria-hidden="true">
+            <div class="trk out"><i></i></div>
+            <div class="srv mono"><span class="srv-n">Server</span><span class="srv-s" id="apiStage">Idle</span></div>
+            <div class="trk back"><i></i></div>
+          </div>
+          <div class="pane api-res">
+            <div class="pane-h"><span class="code mono" id="apiCode">—</span><span class="stx" id="apiText">Awaiting request</span><span class="ms mono" id="apiMs"></span></div>
+            <pre class="json mono" id="apiRes"></pre>
+            <ul class="checks" id="apiChecks" aria-label="Response checks"></ul>
+          </div>
+        </div>
+        <p class="sr-only" aria-live="polite" id="apiLive"></p>
+      </div>
+      <div class="lab-panel" role="tabpanel" id="lab-nfc" aria-labelledby="lt-nfc" hidden>
+        <div class="lab-bar">
+          <div class="seg" role="group" aria-label="Issuer response">
+            <button type="button" data-sc="ok" aria-pressed="true">Approved</button>
+            <button type="button" data-sc="decline" aria-pressed="false">Declined</button>
+          </div>
+          <button type="button" class="btn btn-line run-btn" data-run><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Tap card</button>
+        </div>
+        <div class="nfc" id="nfc" data-step="0">
+          <svg class="nfc-stage" viewBox="0 0 420 300" role="img" aria-label="A contactless card is tapped on a POS terminal">
+            <rect class="t-body" x="214" y="18" width="160" height="266" rx="22"/>
+            <rect class="t-scr" x="230" y="64" width="128" height="96" rx="8"/>
+            <g class="leds"><circle cx="262" cy="42" r="4"/><circle cx="282" cy="42" r="4"/><circle cx="302" cy="42" r="4"/><circle cx="322" cy="42" r="4"/></g>
+            <text class="s1" x="294" y="98" id="nfcL1">EGP 250.00</text>
+            <text class="s2" x="294" y="122" id="nfcL2">Tap card</text>
+            <g class="s-ok"><circle cx="294" cy="142" r="8"/><path d="M290 142l3 3 5-6"/></g>
+            <g class="s-no"><circle cx="294" cy="142" r="8"/><path d="M290.5 138.5l7 7M297.5 138.5l-7 7"/></g>
+            <g class="keys"><rect x="240" y="180" width="30" height="18" rx="5"/><rect x="278" y="180" width="30" height="18" rx="5"/><rect x="316" y="180" width="30" height="18" rx="5"/><rect x="240" y="208" width="30" height="18" rx="5"/><rect x="278" y="208" width="30" height="18" rx="5"/><rect x="316" y="208" width="30" height="18" rx="5"/><rect x="240" y="236" width="30" height="18" rx="5"/><rect x="278" y="236" width="30" height="18" rx="5"/><rect x="316" y="236" width="30" height="18" rx="5"/></g>
+            <g class="waves"><path d="M190 140a12 12 0 0 1 0 24"/><path d="M196 133a22 22 0 0 1 0 38"/><path d="M202 126a32 32 0 0 1 0 52"/></g>
+            <g class="card" id="nfcCard"><rect x="8" y="112" width="150" height="94" rx="10"/><rect class="chip" x="24" y="138" width="24" height="18" rx="3"/><path class="cl" d="M60 140a8 8 0 0 1 0 14M66 136a14 14 0 0 1 0 22"/><text x="24" y="190">•••• 1234</text></g>
+          </svg>
+          <div class="nfc-side">
+            <ol class="steps" id="nfcSteps">
+              <li><strong>Card presented</strong><small>The card enters the terminal's field, a few centimetres away.</small></li>
+              <li><strong>NFC exchange</strong><small>ISO/IEC 14443 link; the EMV contactless kernel reads the card and the card returns a cryptogram (ARQC).</small></li>
+              <li><strong>Authorisation request</strong><small>The terminal sends the request to the acquirer, which routes it through the card network to the issuer.</small></li>
+              <li><strong>Payment processing</strong><small>The issuer verifies the cryptogram and the available funds, then returns a response code.</small></li>
+              <li><strong>Result</strong><small id="nfcResult">Approved or declined, shown on screen and printed on the receipt.</small></li>
+            </ol>
+            <pre class="apdu mono" id="nfcLog" aria-hidden="true"></pre>
+          </div>
+        </div>
+        <p class="sr-only" aria-live="polite" id="nfcLive"></p>
+      </div>
+      <div class="lab-panel" role="tabpanel" id="lab-meter" aria-labelledby="lt-meter" hidden>
+        <div class="lab-bar">
+          <div class="seg" role="group" aria-label="Communication example">
+            <button type="button" data-sc="lora" aria-pressed="true">LoRaWAN</button>
+            <button type="button" data-sc="nbiot" aria-pressed="false">NB-IoT</button>
+          </div>
+          <button type="button" class="btn btn-line run-btn" data-run><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Send reading</button>
+        </div>
+        <div class="meter" id="meter" data-hop="-1">
+          <div class="hops-wrap">
+          <ol class="hops">
+            <li><span class="hn mono">Smart meter</span><strong>Reading taken</strong><small>The meter records the reading and encodes it as a compact payload.</small></li>
+            <li><span class="hn mono" id="mNetName">Network · LoRaWAN</span><strong id="mNetTitle">Radio to gateway</strong><small id="mNetText">Low-power, unlicensed sub-GHz radio to a LoRaWAN gateway, then to the network server.</small></li>
+            <li><span class="hn mono">Data collection</span><strong>Head-end system</strong><small>Receives the message, decodes the payload and acknowledges it.</small></li>
+            <li><span class="hn mono">Backend platform</span><strong>Validated &amp; stored</strong><small>The reading is checked and stored, ready for billing and reporting.</small></li>
+          </ol>
+          <span class="pkt mono" aria-hidden="true">04831.6 kWh</span>
+          </div>
+          <div class="inspect">
+            <div class="ins-h mono"><span>Payload at</span><b id="mWhere">—</b></div>
+            <pre class="json mono" id="mPayload">Press “Send reading” to follow one reading.</pre>
+          </div>
+        </div>
+        <p class="lab-foot">LoRaWAN and NB-IoT are shown as two common ways meters communicate. They are examples, not a description of the technology used on any specific project.</p>
+        <p class="sr-only" aria-live="polite" id="meterLive"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Skills -->
 <section class="section" id="skills" aria-labelledby="sk-h">
   <div class="wrap skills-grid">
@@ -358,37 +479,24 @@
 <!-- Selected project experience -->
 <section class="section" id="selected" aria-labelledby="sel-h">
   <div class="wrap">
-    <h2 class="title" id="sel-h" data-reveal="mask">Selected project experience</h2>
-    <div class="cols" data-stagger>
-      <article class="col">
-        <h3>Bab Rezq</h3><p class="r">NTG Clarity · Software Testing &amp; Product Ownership</p>
-        <ul>
-          <li>Performed end-to-end testing of the BabRezq Merchant App, covering service inquiry, payments, commissions and Fawry service-catalogue integration.</li>
-          <li>Tested BabRezq POS (eeazy), enabling merchants to access multiple fintech services through POS devices.</li>
-          <li>Tested the BabRezq Master App for merchant management, balance transfers and reporting workflows.</li>
-          <li>Validated the Terminal Management System (TMS), including user roles, APK management, POS tracking by zones and readiness for future e-banking integrations.</li>
-          <li>Supported requirements gathering, user-story definition, acceptance criteria, backlog prioritisation, UAT and release cycles.</li>
-        </ul>
-      </article>
-      <article class="col">
-        <h3>E-Khales</h3><p class="r">Software Testing &amp; Product Ownership</p>
-        <ul>
-          <li>Tested PSP E-Khales POS (PAX) and kiosk solutions for service inquiries, payments, receipt printing and commission handling.</li>
-          <li>Validated integrations with e-Finance and Mokalamat service catalogues.</li>
-          <li>Tested ENR POS and kiosk workflows for service inquiries, payments and ticket printing.</li>
-          <li>Contributed to requirement validation, edge-case analysis and business-workflow verification for a B2B service platform.</li>
-          <li>Validated transaction reliability and integration flows between enterprise partners and backend services.</li>
-        </ul>
-      </article>
-      <article class="col">
-        <h3>Trust Smart Solutions</h3><p class="r">Jordan · Software Testing Engineer · Remote Project</p>
-        <ul>
-          <li>Tested the eazzy card-acceptance application developed for a leading Bahraini bank.</li>
-          <li>Performed end-to-end testing on Sunmi P3 payment terminals, covering card acceptance and transaction processing.</li>
-          <li>Verified EMV and contactless transactions, payment authorisation, receipt generation and terminal-to-backend connectivity.</li>
-          <li>Executed functional, regression and integration tests; logged defects and collaborated with developers to support stable releases.</li>
-        </ul>
-      </article>
+    <div class="sel-intro">
+      <h2 class="title" id="sel-h" data-reveal="mask">Selected fintech projects</h2>
+      <p class="lede" data-reveal style="--i:1">Three payment projects in more depth: merchant apps and POS, kiosk and service-catalogue integrations, and card acceptance on payment terminals.</p>
+    </div>
+    <div class="fx" id="fx" data-reveal>
+      <div class="fx-list" role="tablist" aria-label="Fintech projects"><button type="button" role="tab" class="fx-card" id="fx-t-babrezq" aria-controls="fx-p-babrezq" aria-selected="true" tabindex="0"><span class="fx-org mono">NTG Clarity</span><strong>Bab Rezq</strong><span class="fx-inv">Software Testing &amp; Product Ownership</span><span class="fx-tags" aria-hidden="true"><i>Merchant App</i><i>POS (eeazy)</i><i>Master App</i><i>TMS</i><i>Fawry</i></span></button><button type="button" role="tab" class="fx-card" id="fx-t-ekhales" aria-controls="fx-p-ekhales" aria-selected="false" tabindex="-1"><span class="fx-org mono">Payment service provider (PSP)</span><strong>E-Khales</strong><span class="fx-inv">Software Testing &amp; Product Ownership</span><span class="fx-tags" aria-hidden="true"><i>PAX POS</i><i>Kiosk</i><i>e-Finance</i><i>Mokalamat</i><i>ENR</i></span></button><button type="button" role="tab" class="fx-card" id="fx-t-trust" aria-controls="fx-p-trust" aria-selected="false" tabindex="-1"><span class="fx-org mono">Jordan · Remote project</span><strong>Trust Smart Solutions</strong><span class="fx-inv">Software Testing Engineer</span><span class="fx-tags" aria-hidden="true"><i>eazzy</i><i>Sunmi P3</i><i>EMV</i><i>Contactless</i></span></button></div>
+      <div class="fx-panels">
+        <div class="fx-panel" role="tabpanel" id="fx-p-babrezq" aria-labelledby="fx-t-babrezq">
+          <header class="fx-head"><span class="k mono">Fintech</span><h3>Bab Rezq</h3><dl class="fx-meta"><div><dt>Organisation</dt><dd>NTG Clarity</dd></div><div><dt>My involvement</dt><dd>Software Testing &amp; Product Ownership</dd></div><div><dt>Platforms &amp; integrations</dt><dd>Merchant App · POS (eeazy) · Master App · TMS · Fawry</dd></div></dl></header>
+          <ul class="fx-items"><li style="--n:0"><span class="fx-lab mono">Merchant App</span><p>Performed end-to-end testing of the BabRezq Merchant App, covering service inquiry, payments, commissions and Fawry service-catalogue integration.</p></li><li style="--n:1"><span class="fx-lab mono">POS · eeazy</span><p>Tested BabRezq POS (eeazy), enabling merchants to access multiple fintech services through POS devices.</p></li><li style="--n:2"><span class="fx-lab mono">Master App</span><p>Tested the BabRezq Master App for merchant management, balance transfers and reporting workflows.</p></li><li style="--n:3"><span class="fx-lab mono">TMS</span><p>Validated the Terminal Management System (TMS), including user roles, APK management, POS tracking by zones and readiness for future e-banking integrations.</p></li><li style="--n:4"><span class="fx-lab mono">Delivery</span><p>Supported requirements gathering, user-story definition, acceptance criteria, backlog prioritisation, UAT and release cycles.</p></li></ul>
+        </div><div class="fx-panel" role="tabpanel" id="fx-p-ekhales" aria-labelledby="fx-t-ekhales" hidden>
+          <header class="fx-head"><span class="k mono">Fintech</span><h3>E-Khales</h3><dl class="fx-meta"><div><dt>Type</dt><dd>Payment service provider (PSP)</dd></div><div><dt>My involvement</dt><dd>Software Testing &amp; Product Ownership</dd></div><div><dt>Platforms &amp; integrations</dt><dd>PAX POS · Kiosk · e-Finance · Mokalamat · ENR</dd></div></dl></header>
+          <ul class="fx-items"><li style="--n:0"><span class="fx-lab mono">POS &amp; kiosk</span><p>Tested PSP E-Khales POS (PAX) and kiosk solutions for service inquiries, payments, receipt printing and commission handling.</p></li><li style="--n:1"><span class="fx-lab mono">Integrations</span><p>Validated integrations with e-Finance and Mokalamat service catalogues.</p></li><li style="--n:2"><span class="fx-lab mono">ENR</span><p>Tested ENR POS and kiosk workflows for service inquiries, payments and ticket printing.</p></li><li style="--n:3"><span class="fx-lab mono">Requirements</span><p>Contributed to requirement validation, edge-case analysis and business-workflow verification for a B2B service platform.</p></li><li style="--n:4"><span class="fx-lab mono">Reliability</span><p>Validated transaction reliability and integration flows between enterprise partners and backend services.</p></li></ul>
+        </div><div class="fx-panel" role="tabpanel" id="fx-p-trust" aria-labelledby="fx-t-trust" hidden>
+          <header class="fx-head"><span class="k mono">Fintech</span><h3>Trust Smart Solutions</h3><dl class="fx-meta"><div><dt>Organisation</dt><dd>Jordan · Remote project</dd></div><div><dt>My involvement</dt><dd>Software Testing Engineer</dd></div><div><dt>Platforms &amp; integrations</dt><dd>eazzy · Sunmi P3 · EMV · Contactless</dd></div></dl></header>
+          <ul class="fx-items"><li style="--n:0"><span class="fx-lab mono">eazzy</span><p>Tested the eazzy card-acceptance application developed for a leading Bahraini bank.</p></li><li style="--n:1"><span class="fx-lab mono">Sunmi P3</span><p>Performed end-to-end testing on Sunmi P3 payment terminals, covering card acceptance and transaction processing.</p></li><li style="--n:2"><span class="fx-lab mono">EMV &amp; contactless</span><p>Verified EMV and contactless transactions, payment authorisation, receipt generation and terminal-to-backend connectivity.</p></li><li style="--n:3"><span class="fx-lab mono">Test execution</span><p>Executed functional, regression and integration tests; logged defects and collaborated with developers to support stable releases.</p></li></ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>

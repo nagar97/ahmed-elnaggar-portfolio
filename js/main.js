@@ -299,6 +299,207 @@
     }
   }
 
+
+  // ----- Selected fintech projects: index cards → detail panel -----
+  const fx = $('#fx');
+  if (fx) {
+    const fxTabs = $$('[role=tab]', fx);
+    const showFx = (tab, focus) => {
+      fxTabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      $$('.fx-panel', fx).forEach(p => {
+        const on = p.id === tab.getAttribute('aria-controls');
+        if (on && p.hidden) { p.hidden = false; p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); }
+        else if (!on) p.hidden = true;
+      });
+      if (focus) { tab.focus(); tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
+    };
+    fxTabs.forEach((t, i) => {
+      t.addEventListener('click', () => showFx(t));
+      t.addEventListener('keydown', e => {
+        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (d) { e.preventDefault(); showFx(fxTabs[(i + d + fxTabs.length) % fxTabs.length], true); }
+        if (e.key === 'Home') { e.preventDefault(); showFx(fxTabs[0], true); }
+        if (e.key === 'End') { e.preventDefault(); showFx(fxTabs[fxTabs.length - 1], true); }
+      });
+    });
+  }
+
+  // ----- Under the hood: interactive demos (illustrative sample data only) -----
+  const lab = $('#lab');
+  if (lab) {
+    // A cancellable sequence of [delayBefore, fn] steps; under reduced motion it runs instantly.
+    const sequence = () => {
+      let timers = [];
+      return {
+        run(steps) {
+          this.cancel();
+          let t = 0;
+          steps.forEach(([d, fn]) => { t += reduce ? 0 : d; if (t === 0) fn(); else timers.push(setTimeout(fn, t)); });
+        },
+        cancel() { timers.forEach(clearTimeout); timers = []; },
+      };
+    };
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const paint = line => esc(line)
+      .replace(/"([^"]*)"(\s*:)?/g, (m, s, c) => c ? `<b class="k">"${s}"</b>${c}` : `<b class="s">"${s}"</b>`)
+      .replace(/(<\/b>:\s*)(-?\d[\d.]*)/g, '$1<b class="n">$2</b>')
+      .replace(/\b(true|false)\b/g, '<b class="bool">$1</b>');
+    const json = (str, bad) => str.split('\n').map((ln, i) =>
+      `<span class="jl${bad && ln.includes(`"${bad}"`) ? ' bad' : ''}" style="--l:${i}">${paint(ln)}</span>`).join('\n');
+
+    // --- API request / response ---
+    const api = $('#api');
+    const BODY = amt => `{\n  "billerId": "ELEC-021",\n  "customerRef": "8810224517",\n  "amount": ${amt},\n  "currency": "EGP",\n  "channel": "POS"\n}`;
+    const API = {
+      ok: { req: BODY('250.00'), code: 201, text: 'Created', ms: '184 ms',
+        stages: ['Authenticating', 'Validating body', 'Processing payment', 'Building response'],
+        res: `{\n  "paymentId": "pay_7Q2K9",\n  "status": "SUCCESS",\n  "amount": 250.00,\n  "currency": "EGP",\n  "receipt": {\n    "number": "R-000184",\n    "issuedAt": "2026-11-29T10:42:07Z"\n  }\n}`,
+        checks: ['Status is 201 Created', 'Body matches the response schema', 'Amount equals the requested 250.00', 'Receipt number is present'] },
+      invalid: { req: BODY('-250.00'), bad: 'amount', code: 422, text: 'Unprocessable Entity', ms: '61 ms',
+        stages: ['Authenticating', 'Validating body', 'Rejected: amount'],
+        res: `{\n  "error": {\n    "code": "VALIDATION_ERROR",\n    "message": "Request validation failed",\n    "details": [\n      { "field": "amount", "issue": "must be greater than 0" }\n    ]\n  },\n  "requestId": "req_5H1TQ"\n}`,
+        checks: ['Status is 422, not a 5xx server error', 'Error names the invalid field (amount)', 'No payment was created'] },
+      dup: { req: BODY('250.00'), code: 409, text: 'Conflict', ms: '48 ms',
+        stages: ['Authenticating', 'Checking Idempotency-Key', 'Key already used'],
+        res: `{\n  "error": {\n    "code": "DUPLICATE_PAYMENT",\n    "message": "This Idempotency-Key was already used",\n    "paymentId": "pay_7Q2K9"\n  }\n}`,
+        checks: ['Status is 409 Conflict', 'Original paymentId is returned', 'Customer is not charged twice'] },
+    };
+    const apiSeq = sequence();
+    const apiReset = () => {
+      const d = API[api.dataset.sc || 'ok'];
+      apiSeq.cancel();
+      $('#apiReq').innerHTML = json(d.req, d.bad);
+      $('#apiRes').innerHTML = ''; $('#apiChecks').innerHTML = '';
+      const code = $('#apiCode'); code.textContent = '—'; code.dataset.s = '';
+      $('#apiText').textContent = 'Awaiting request'; $('#apiMs').textContent = ''; $('#apiStage').textContent = 'Idle';
+      api.dataset.phase = 'idle';
+      return d;
+    };
+    const runApi = () => {
+      const d = apiReset();
+      const stage = $('#apiStage');
+      apiSeq.run([
+        [0, () => { $('#apiText').textContent = 'Sending…'; api.dataset.phase = 'out'; stage.textContent = 'Receiving'; }],
+        [700, () => { api.dataset.phase = 'srv'; stage.textContent = d.stages[0]; }],
+        ...d.stages.slice(1).map(s => [520, () => { stage.textContent = s; }]),
+        [520, () => { api.dataset.phase = 'back'; }],
+        [650, () => {
+          api.dataset.phase = 'res';
+          const code = $('#apiCode'); code.textContent = d.code; code.dataset.s = d.code < 300 ? 'ok' : 'err';
+          $('#apiText').textContent = d.text; $('#apiMs').textContent = `${d.ms} · simulated`;
+          $('#apiRes').innerHTML = json(d.res);
+        }],
+        ...d.checks.map((c, i) => [i ? 260 : 520, () => { const li = document.createElement('li'); li.textContent = c; $('#apiChecks').append(li); }]),
+        [0, () => { api.dataset.phase = 'done'; $('#apiLive').textContent = `Response ${d.code} ${d.text}. ${d.checks.length} of ${d.checks.length} checks passed.`; }],
+      ]);
+    };
+
+    // --- NFC / POS payment ---
+    const nfc = $('#nfc');
+    const nfcSeq = sequence();
+    const leds = $$('.leds circle', nfc), nSteps = $$('#nfcSteps li');
+    const scr = (a, b) => { $('#nfcL1').textContent = a; $('#nfcL2').textContent = b; };
+    const log = html => { $('#nfcLog').innerHTML += (($('#nfcLog').innerHTML ? '\n' : '') + html); };
+    const mark = (i, s) => { nSteps.forEach((li, j) => { if (j < i) li.dataset.s = 'done'; else if (j > i) delete li.dataset.s; }); if (nSteps[i]) nSteps[i].dataset.s = s; };
+    const nfcReset = () => {
+      nfcSeq.cancel(); nfc.dataset.step = '0'; delete nfc.dataset.res;
+      leds.forEach(l => l.classList.remove('on')); nSteps.forEach(li => delete li.dataset.s);
+      $('#nfcLog').innerHTML = ''; scr('EGP 250.00', 'Tap card');
+      $('#nfcResult').textContent = 'Approved or declined, shown on screen and printed on the receipt.';
+    };
+    const runNfc = () => {
+      const ok = (nfc.dataset.sc || 'ok') === 'ok';
+      nfcReset();
+      const apdu = [['→ SELECT PPSE  2PAY.SYS.DDF01', '← 9000  payment application listed'], ['→ SELECT AID', '← 9000'], ['→ GET PROCESSING OPTIONS', '← 9000'], ['→ READ RECORD', '← 9000  card data'], ['→ GENERATE AC', '← 9000  ARQC cryptogram']];
+      nfcSeq.run([
+        [250, () => { nfc.dataset.step = '1'; mark(0, 'active'); scr('EGP 250.00', 'Card detected'); }],
+        [800, () => { nfc.dataset.step = '2'; mark(1, 'active'); scr('EGP 250.00', 'Reading card…'); leds[0].classList.add('on'); }],
+        ...apdu.map(([a, b], i) => [380, () => { log(`${esc(a)}\n${esc(b)}`); if (leds[i + 1]) leds[i + 1].classList.add('on'); }]),
+        [450, () => { nfc.dataset.step = '3'; mark(2, 'active'); scr('Authorising…', 'Card can be removed'); log('<span class="h">host  0100 authorisation request → acquirer → network → issuer</span>'); }],
+        [1000, () => { mark(3, 'active'); scr('Processing…', 'Waiting for issuer'); }],
+        [1000, () => {
+          nfc.dataset.step = '4'; nfc.dataset.res = ok ? 'ok' : 'decline';
+          mark(4, ok ? 'done' : 'fail');
+          scr(ok ? 'APPROVED' : 'DECLINED', ok ? 'Receipt printing' : 'Insufficient funds');
+          log(ok ? '<span class="ok">host  0110 response ← RC 00  approved</span>' : '<span class="no">host  0110 response ← RC 51  insufficient funds</span>');
+          $('#nfcResult').textContent = ok ? 'Approved (response code 00). The receipt is printed.' : 'Declined (response code 51, insufficient funds). No charge is made and the customer is told why.';
+          $('#nfcLive').textContent = ok ? 'Payment approved, response code 00.' : 'Payment declined, response code 51, insufficient funds.';
+        }],
+      ]);
+    };
+
+    // --- Utility meter communication ---
+    const meter = $('#meter');
+    const mSeq = sequence();
+    const hops = $$('.hops li', meter);
+    const NET = {
+      lora: { name: 'Network · LoRaWAN', title: 'Radio to gateway', text: 'Low-power, unlicensed sub-GHz radio to a LoRaWAN gateway, then to the network server.',
+        frame: 'LoRaWAN uplink · FPort 2\nDevEUI   70B3D5••••••0417\nFCnt     1842\nPayload  encrypted (AES-128)\nGateway  RSSI −97 dBm · SNR 7.5 dB' },
+      nbiot: { name: 'Network · NB-IoT', title: 'Cellular uplink', text: 'Licensed-spectrum cellular link to the operator’s base station and core network.',
+        frame: 'NB-IoT uplink · UDP / CoAP\nIMEI     86••••••••0417\nCell     RSRP −92 dBm\nPayload  01 00 BC BC 01\nTransport secured by the operator network' },
+    };
+    const via = () => (meter.dataset.sc || 'lora') === 'lora' ? 'LoRaWAN' : 'NB-IoT';
+    const setNet = () => { const n = NET[meter.dataset.sc || 'lora']; $('#mNetName').textContent = n.name; $('#mNetTitle').textContent = n.title; $('#mNetText').textContent = n.text; };
+    const P = [
+      () => ['Smart meter', 'Meter    MTR-0417\nReading  04831.6 kWh\nPayload  01 00 BC BC 01\n         type · value×10 · unit'],
+      () => ['Network', NET[meter.dataset.sc || 'lora'].frame],
+      () => ['Head-end system', `{\n  "meterId": "MTR-0417",\n  "reading": 4831.6,\n  "unit": "kWh",\n  "readAt": "2026-11-29T10:00:00Z",\n  "via": "${via()}",\n  "ack": true\n}`],
+      () => ['Backend platform', `{\n  "meterId": "MTR-0417",\n  "reading": 4831.6,\n  "previous": 4827.0,\n  "consumption": 4.6,\n  "validation": "PASSED",\n  "status": "STORED"\n}`],
+    ];
+    const hop = i => {
+      meter.dataset.hop = i; meter.style.setProperty('--hop', Math.max(i, 0));
+      hops.forEach((h, j) => { h.classList.toggle('on', j === i); h.classList.toggle('done', j < i); });
+      if (i < 0) return;
+      const [where, body] = P[i]();
+      $('#mWhere').textContent = where;
+      $('#mPayload').innerHTML = body.startsWith('{') ? json(body) : esc(body);
+    };
+    const meterReset = () => { mSeq.cancel(); setNet(); hop(-1); $('#mWhere').textContent = '—'; $('#mPayload').textContent = 'Press “Send reading” to follow one reading.'; };
+    const runMeter = () => {
+      meterReset();
+      mSeq.run([
+        [150, () => hop(0)], [1300, () => hop(1)], [1300, () => hop(2)], [1300, () => hop(3)],
+        [900, () => { hops[3].classList.replace('on', 'done'); $('#meterLive').textContent = `Reading 4831.6 kWh sent over ${via()}, collected by the head-end system, validated and stored.`; }],
+      ]);
+    };
+
+    const RUN = { 'lab-api': runApi, 'lab-nfc': runNfc, 'lab-meter': runMeter };
+    const HOST = { 'lab-api': api, 'lab-nfc': nfc, 'lab-meter': meter };
+    const ran = new Set();
+    const panels = $$('.lab-panel', lab);
+    panels.forEach(p => {
+      $$('.seg button', p).forEach(b => b.addEventListener('click', () => {
+        $$('.seg button', p).forEach(x => x.setAttribute('aria-pressed', x === b));
+        HOST[p.id].dataset.sc = b.dataset.sc; RUN[p.id]();
+      }));
+      $('[data-run]', p).addEventListener('click', () => RUN[p.id]());
+    });
+    apiReset(); setNet();
+
+    const labTabs = $$('[role=tab]', lab);
+    const showLab = (tab, focus) => {
+      labTabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      panels.forEach(p => {
+        const on = p.id === tab.getAttribute('aria-controls');
+        if (on && p.hidden) { p.hidden = false; p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); }
+        else if (!on) p.hidden = true;
+      });
+      if (focus) tab.focus();
+      const id = tab.getAttribute('aria-controls');
+      if (!ran.has(id)) { ran.add(id); RUN[id](); }
+    };
+    labTabs.forEach((t, i) => {
+      t.addEventListener('click', () => showLab(t));
+      t.addEventListener('keydown', e => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); showLab(labTabs[(i + d + labTabs.length) % labTabs.length], true); }
+      });
+    });
+    // Play the visible demo once when the section first comes into view.
+    let seen = false;
+    whileVisible(lab, () => { if (seen) return; seen = true; const t = labTabs.find(x => x.getAttribute('aria-selected') === 'true'); ran.add(t.getAttribute('aria-controls')); RUN[t.getAttribute('aria-controls')](); }, () => {}, '-15% 0px');
+  }
+
   // ----- Footer year -----
   const yr = $('#yr');
   if (yr) yr.textContent = String(new Date().getFullYear());

@@ -69,6 +69,16 @@ The receipt prints once when the page opens, with a cyan "busy" LED. After that,
   - One requestAnimationFrame-throttled scroll handler.
   - Under `prefers-reduced-motion`, everything shows its final static state.
 
+## Selected fintech projects and "Under the hood" demos (v5)
+
+- **Selected fintech projects:** three index cards (Bab Rezq, E-Khales, Trust Smart Solutions) that open a detail panel showing the organisation, the documented involvement and every original point, each with a short label taken from its own text. It's an ARIA tabs pattern, works with the arrow keys and Home/End, and scroll-snaps on mobile.
+- **Under the hood** (`#demos`): three demos, all labelled as using sample data rather than a production integration.
+  - *API request / response:* POST to a sandbox endpoint with headers and a JSON body. Three scenarios: 201 Created, 422 validation error and 409 duplicate (idempotency key), each with response checks.
+  - *NFC / POS payment:* the card tap, the ISO/IEC 14443 / EMV contactless exchange (simplified APDU log), the ISO 8583 0100/0110 authorisation, and an approved (RC 00) or declined (RC 51) result.
+  - *Meter communication:* a reading moves from the meter over LoRaWAN or NB-IoT to the head-end system and the backend, with the payload shown at each hop. Both networks are labelled as examples, not a statement about any specific project.
+- Each demo plays once when it comes into view and can be replayed. Under `prefers-reduced-motion` it jumps straight to the final state. Screen readers hear the result through a polite live region.
+- Fonts are inlined in `<head>` (no separate font stylesheet blocking render), the employer logos are lazy-loaded, and the AZKA logo is resized.
+
 ## Visual thread: the transaction trace (v4)
 
 One motion language links the page: a cyan packet travelling a dashed wire, with a green check when the step completes. It appears in the project flows, the AzkaPay bill-payment journey (catalogue → inquiry → pay → Fawry → receipt), the API test runner and the Cairo → Accra route. All of these animations run only while they are on screen, and are switched off under `prefers-reduced-motion`. The journey is labelled illustrative: it shows the product's flow, not production data.
@@ -80,7 +90,7 @@ v4 also raised muted text to pass WCAG AA in both themes (`--ink3` #8A9099 dark 
 ```
 index.html            All page content, SEO metadata (canonical, Open Graph, Twitter Card, JSON-LD Person), inline icon sprite and SVG illustrations
 css/styles.css        Tokens (dark + light), layout, sections, choreography, responsive rules
-css/fonts.css         Self-hosted @font-face rules
+(fonts)               Self-hosted @font-face rules, inlined in index.html <head>
 js/main.js            Header state, mobile menu, theme toggle, accessible project tabs, scroll entrances, receipt print, Kanban + QA demos
 favicon.svg           Site icon
 assets/og-image.png   1200×630 social preview image
