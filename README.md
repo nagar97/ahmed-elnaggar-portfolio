@@ -95,7 +95,7 @@ Two prototypes were built from the live page and compared: **A, a poster** (name
   - Its left and lower edges dissolve into black through a CSS mask; there is no frame.
   - The name (`clamp(60px, 7.8vw, 132px)`) sits on the dark side of the stage and overlaps the photograph, staying at least 33px from the face at every tested size.
   - The meta line, role, intro and actions sit directly beneath the name.
-- **Light theme:** the stage stays dark (the photograph's own black is its ground), and the transparent header over it uses the dark tokens until it turns solid on scroll.
+- **Light theme:** a cool off-white field with soft cyan/pale-blue diagonal bands. The portrait is the owner's own white-background photo (`assets/portrait/ahmed-elnaggar-light.png`, unmodified; the `.webp` is a lossless, pixel-identical copy). It has no filter, mask or fade; CSS only sizes and positions it so the face matches dark mode's face (same size and position at every viewport). On stacked layouts the photo ends just above the name.
 - **Tablet (portrait) and mobile:** a separate composition, with the full face at the top and the name starting 30–90px below the chin, over the shirt. The meta line, role, intro and actions follow.
 - **Entrance:** the portrait develops (fade and a slight 1.035→1 scale), the name lines rise in sequence, and the details fade in afterwards. Nothing loops, and all of it is off under reduced motion.
 - **Integrity:** no filters. The fades are verified not to reach the face, measured against an opaque mask on the same rendering path at 13 sizes (at most 6 grey levels).

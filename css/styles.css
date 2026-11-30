@@ -166,12 +166,11 @@ p{margin:0}
    The portrait is the stage: a full-height photograph bleeding off the right edge, the face right of
    centre, its left and lower edges dissolving into black. The name is set across the stage's dark
    left side and overlaps the photograph; identity, intro and actions sit directly beneath it.
-   The stage is dark in both themes (the photograph's own black is its ground). */
-.hero{--hh:max(100svh,640px);height:var(--hh);min-height:0;padding-top:68px;display:block;background:#050505;isolation:isolate;
+   Dark theme: the photograph's own black is the stage. Light theme: see the light block below. */
+.hero{--hh:max(100svh,640px);--fw:min(100vw,max(60vw,calc(var(--hh) * 1.01)));height:var(--hh);min-height:0;padding-top:68px;display:block;background:#050505;isolation:isolate;
   --nfs:clamp(60px,7.8vw,132px)}
 .hero::before{content:none}
-:root[data-theme=light] .hero,:root[data-theme=light] .top:not(.solid){--ink:#F2F2F2;--ink2:#A1A6AD;--ink3:#8A9099;--accent-ink:#00D5E8;--line:rgb(255 255 255/.10);--line2:rgb(255 255 255/.18);--bg:#050505;--surface:#111315;color:#F2F2F2}
-.hx-photo{position:absolute;z-index:0;top:0;bottom:0;right:0;width:min(100vw,max(60vw,calc(var(--hh) * 1.01)));
+.hx-photo{position:absolute;z-index:0;top:0;bottom:0;right:0;width:var(--fw);
   -webkit-mask:linear-gradient(90deg,transparent 0,rgb(0 0 0/.5) 13%,#000 26%),linear-gradient(180deg,#000 84%,transparent);-webkit-mask-composite:source-in;
   mask:linear-gradient(90deg,transparent 0,rgb(0 0 0/.5) 13%,#000 26%),linear-gradient(180deg,#000 84%,transparent);mask-composite:intersect}
 .hx-photo picture,.hx-photo img{display:block;width:100%;height:100%}
@@ -195,7 +194,7 @@ p{margin:0}
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.hx-photo,.hero .lines .ln>span,.hx-meta,.hx-info{animation:none}}
 /* narrower landscape screens: the stage keeps to the right 60% and shows the face right of its centre */
-@media(min-width:901px) and (max-width:1180px) and (orientation:landscape){.hx-photo{width:60vw}.hx-photo img{object-position:30% 18%}.hx-info{max-width:min(440px,100%)}}
+@media(min-width:901px) and (max-width:1180px) and (orientation:landscape){.hero{--fw:60vw}.hx-photo img{object-position:30% 18%}.hx-info{max-width:min(440px,100%)}}
 @media(min-width:901px) and (max-height:760px){.hero{--nfs:clamp(56px,min(7.8vw,14svh),132px)}.hx-info{margin-top:20px}.hx-meta{margin-bottom:16px}}
 /* tablet (portrait) and mobile: a separate vertical composition. The full face sits at the top
    below the header; the name begins over the shirt, below the chin; details follow. */
@@ -203,14 +202,55 @@ p{margin:0}
   .hero{--ph:min(99vw,58svh);--nfs:min(calc((100vw - 2 * var(--pad)) / 8),104px);height:auto;min-height:100svh}
   .hx-photo{top:68px;bottom:auto;left:0;right:0;width:auto;height:var(--ph);-webkit-mask:linear-gradient(180deg,transparent 0,#000 6%,#000 84%,transparent);mask:linear-gradient(180deg,transparent 0,#000 6%,#000 84%,transparent)}
   .hx-photo img{object-position:50% 12%}
-  .hero .wrap{height:auto;justify-content:flex-start;padding-top:calc(var(--ph) - var(--nfs) * .6);padding-bottom:40px}
+  .hero{--k:.6}
+  .hero .wrap{height:auto;justify-content:flex-start;padding-top:calc(var(--ph) - var(--nfs) * var(--k));padding-bottom:40px}
   .hero h1{order:1}
   .hx-meta{order:2;margin:12px 0 0;font-size:11px}
   .hx-info{order:3;margin-top:14px}
   .hx-intro{font-size:15px}
   .hx-cta{margin-top:20px}
 }
-@media(max-width:600px){.hero{--ph:99vw;--nfs:calc((100vw - 2 * var(--pad)) / 6.2)}.hero .wrap{padding-top:calc(var(--ph) - var(--nfs) * .98)}}
+@media(max-width:600px){.hero{--ph:99vw;--nfs:calc((100vw - 2 * var(--pad)) / 6.2);--k:.98}}
+
+
+/* ---------- Hero · light theme: the same composition in daylight ----------
+   Cool off-white field with two large, soft diagonal bands (pale cyan / pale blue) behind the portrait.
+   The portrait is the owner's own white-background photograph (assets/portrait/ahmed-elnaggar-light.png,
+   used unmodified; the .webp is a lossless, pixel-identical copy). No filter, mask, fade or shadow.
+   Only its display size and position are set, so the face lands where dark mode's face is: the dark
+   photo's cover geometry is recomputed from the stage box (container units) and the light photo is
+   drawn at 0.742x that scale, offset (-31, 66) source px (the face-to-face alignment of the two files).
+   Dark mode is untouched: every rule here is scoped to [data-theme=light]. */
+:root[data-theme=light] .hero{background:linear-gradient(180deg,#F3F6F9 0,#EDF2F6 100%)}
+:root[data-theme=light] .hero::before{content:"";position:absolute;z-index:0;top:0;bottom:0;height:auto;right:0;left:calc(100% - var(--fw) - 10vw);pointer-events:none;
+  background:
+    linear-gradient(118deg,transparent 0 29%,rgb(0 205 230/.06) 29.2%,rgb(0 200 228/.30) 34%,rgb(110 205 240/.16) 42%,transparent 47%),
+    linear-gradient(118deg,transparent 0 74%,rgb(80 170 235/.08) 74.2%,rgb(80 170 235/.34) 81%,rgb(150 212 245/.18) 89%,transparent 95%),
+    radial-gradient(60% 55% at 62% 40%,rgb(255 255 255/.85),transparent 70%);
+  -webkit-mask:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);mask:linear-gradient(180deg,#000 0,#000 55%,transparent 100%)}
+:root[data-theme=light] .hx-photo{-webkit-mask:none;mask:none;container-type:size;--opx:.5;--opy:.18}
+:root[data-theme=light] .hx-photo picture{visibility:hidden}
+:root[data-theme=light] .hx-photo::after{content:"";position:absolute;pointer-events:none;
+  --s:max(calc(100cqw / 911),calc(100cqh / 902));
+  left:calc((100cqw - 911 * var(--s)) * var(--opx) - 31 * var(--s));
+  top:calc((100cqh - 902 * var(--s)) * var(--opy) + 66 * var(--s));
+  width:calc(1348 * .742 * var(--s));height:calc(1167 * .742 * var(--s));
+  background:url(../assets/portrait/ahmed-elnaggar-light.png) 0 0/100% 100% no-repeat;
+  background-image:image-set(url(../assets/portrait/ahmed-elnaggar-light.webp) type("image/webp"),url(../assets/portrait/ahmed-elnaggar-light.png) type("image/png"))}
+:root[data-theme=light] .hero h1{color:#121518}
+:root[data-theme=light] .hero h1 .thin{color:#5B6168}
+:root[data-theme=light] .hx-meta{color:#5B6168}
+:root[data-theme=light] .hx-role{color:#23272B}
+:root[data-theme=light] .hx-role em{color:#00758D}
+:root[data-theme=light] .hx-intro{color:#40464D}
+:root[data-theme=light] .hero .btn-line{background:rgb(255 255 255/.55);border-color:#BFC8CF;color:#15171A}
+:root[data-theme=light] .hero .btn-line:hover{border-color:var(--accent-ink)}
+@media(min-width:901px) and (max-width:1180px) and (orientation:landscape){:root[data-theme=light] .hx-photo{--opx:.3}}
+@media(max-width:900px),(max-width:1180px) and (orientation:portrait){
+  :root[data-theme=light] .hero::before{left:0;top:68px;bottom:auto;height:var(--ph);-webkit-mask:linear-gradient(180deg,transparent 0,#000 14%,#000 55%,transparent);mask:linear-gradient(180deg,transparent 0,#000 14%,#000 55%,transparent)}
+  /* the name must never sit on the photo: the photo ends just above where the name begins (no fade) */
+  :root[data-theme=light] .hx-photo{--opy:.12;clip-path:inset(0 0 calc(var(--k) * var(--nfs) + 4px) 0)}
+}
 
 /* ---------- About ---------- */
 .about .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 32px}
