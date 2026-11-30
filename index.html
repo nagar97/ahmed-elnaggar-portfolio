@@ -53,6 +53,7 @@
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#azkapay">AzkaPay</a>
+      <a href="#workflow">How I work</a>
       <a href="#demos">Demos</a>
       <a href="#skills">Skills</a>
       <a href="#certifications">Certifications</a>
@@ -132,25 +133,43 @@
       </div>
       <figcaption class="mono">Profile summary · printed as a payment-terminal receipt</figcaption>
     </figure>
-    <dl class="disciplines" data-stagger>
-      <div>
-        <dt>Product</dt>
-        <dd><strong>Product ownership</strong><span>Requirements, user stories, acceptance criteria, backlog prioritisation and UAT.</span></dd>
-        <dd><strong>Product management</strong><span>Product roadmap development, release planning and stakeholder management.</span></dd>
+    <div class="snapshot" data-stagger>
+      <div class="snap snap-do">
+        <span class="mono snap-q">What I do</span>
+        <h3>Product Owner &amp; Senior Software Testing Engineer</h3>
+        <p>Product ownership and hands-on quality engineering on the same products: scope and backlog on one side, test design, API testing and UAT on the other.</p>
       </div>
-      <div>
-        <dt>Quality</dt>
-        <dd><strong>Software quality engineering</strong><span>Hands-on testing across mobile applications, POS terminals, APIs and integrated backend services.</span></dd>
-        <dd><strong>Testing practice</strong><span>Test planning, test case design and execution, functional, integration, regression and smoke testing, and defect lifecycle management.</span></dd>
+      <div class="snap">
+        <span class="mono snap-q">Domains</span>
+        <ul class="snap-tags"><li>Fintech</li><li>Payment systems</li><li>Utilities · electricity, water, gas</li><li>POS &amp; kiosk solutions</li><li>Workforce management</li><li>Mobile applications</li></ul>
       </div>
-      <div>
-        <dt>Domains</dt>
-        <dd><strong>Fintech &amp; payment systems</strong><span>Payment processing, service catalogues, commissions, receipt workflows, EMV and contactless transactions.</span></dd>
-        <dd><strong>POS &amp; kiosk solutions</strong><span>PAX, Telpo and Sunmi terminals, kiosk workflows and terminal management (TMS).</span></dd>
-        <dd><strong>Utility services</strong><span>Electricity, water and gas services.</span></dd>
-        <dd><strong>Workforce management</strong><span>Field-service applications for technicians, collectors and operational teams.</span></dd>
+      <div class="snap snap-chain">
+        <span class="mono snap-q">How the two disciplines complement each other</span>
+        <ol class="chain">
+          <li data-w="po"><span class="mono">PO</span>Understand the business requirement</li>
+          <li data-w="po"><span class="mono">PO</span>Turn it into actionable backlog items</li>
+          <li data-w="po"><span class="mono">PO</span>Prioritise the product work</li>
+          <li data-w="both"><span class="mono">PO + QE</span>Define acceptance criteria</li>
+          <li data-w="both"><span class="mono">PO + QE</span>Work with the development team</li>
+          <li data-w="qe"><span class="mono">QE</span>Validate the functionality</li>
+          <li data-w="qe"><span class="mono">QE</span>Identify risks and defects</li>
+          <li data-w="both"><span class="mono">PO + QE</span>Improve product quality</li>
+          <li data-w="both"><span class="mono">PO + QE</span>Support a successful delivery</li>
+        </ol>
+        <p class="chain-note">The same person who writes the acceptance criteria knows how they will be tested, so gaps show up before development, not after release.</p>
       </div>
-    </dl>
+      <div class="snap">
+        <span class="mono snap-q">Systems I’ve worked on</span>
+        <ul class="snap-sys">
+          <li>Bill-payment and fintech mobile apps</li>
+          <li>POS terminals: PAX, PAX Pro, Telpo, Sunmi</li>
+          <li>Kiosk solutions and terminal management (TMS)</li>
+          <li>Service-catalogue integrations: Fawry, e-Finance, Mokalamat</li>
+          <li>Utility recharge, bill-payment and field-service apps</li>
+          <li>EMV &amp; contactless card acceptance</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -188,119 +207,372 @@
   </div>
 </section>
 
-<!-- Project portfolio -->
+<!-- Project portfolio: four utility sectors (AzkaPay is a separate case study below) -->
 <section class="section" id="projects" aria-labelledby="proj-h">
   <div class="wrap">
-    <div class="work-head">
+    <div class="sx-head">
       <h2 class="title" id="proj-h" data-reveal="mask">Project portfolio</h2>
-      <p class="mono" data-reveal style="--i:1">El Sewedy Electrometer Group · six categories</p>
+      <p class="lede" data-reveal style="--i:1">Utility projects at El Sewedy Electrometer Group, grouped by the business they serve. Choose a sector to see its projects, platforms and the workflows they support.</p>
     </div>
-    <div class="showcase">
-      <ul class="cats" role="tablist" aria-label="Project categories" data-reveal="left"><li class="ind" aria-hidden="true" role="presentation"></li>
-        <li role="presentation"><button role="tab" data-cat="gas" id="tab-gas" aria-controls="pan-gas" aria-selected="true" tabindex="0"><span class="c"><svg class="ic cat-ic" aria-hidden="true"><use href="#i-flame"/></svg>Gas Projects</span><span class="p">Petrotrade – Maya Gas</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
-        <li role="presentation"><button role="tab" data-cat="wfm" id="tab-wfm" aria-controls="pan-wfm" aria-selected="false" tabindex="-1"><span class="c"><svg class="ic cat-ic" aria-hidden="true"><use href="#i-users"/></svg>Workforce Management</span><span class="p">JICA – Spark Meter – Meter Ops – Ghana Stock</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
-        <li role="presentation"><button role="tab" data-cat="elec" id="tab-elec" aria-controls="pan-elec" aria-selected="false" tabindex="-1"><span class="c"><svg class="ic cat-ic" aria-hidden="true"><use href="#i-zap"/></svg>Electricity Projects</span><span class="p">eCollector Ethiopia – Vending App Ghana</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
-        <li role="presentation"><button role="tab" data-cat="fin" id="tab-fin" aria-controls="pan-fin" aria-selected="false" tabindex="-1"><span class="c"><svg class="ic cat-ic" aria-hidden="true"><use href="#i-card"/></svg>FinTech</span><span class="p">AZKA Pay</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
-        <li role="presentation"><button role="tab" data-cat="util" id="tab-pvt" aria-controls="pan-pvt" aria-selected="false" tabindex="-1"><span class="c"><svg class="ic cat-ic" aria-hidden="true"><use href="#i-building"/></svg>Private Sector Projects</span><span class="p">Amer – E-Power – Zed – Samcret</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
-        <li role="presentation"><button role="tab" data-cat="util" id="tab-sdk" aria-controls="pan-sdk" aria-selected="false" tabindex="-1"><span class="c"><svg class="ic cat-ic" aria-hidden="true"><use href="#i-code"/></svg>eCollector SDK Support</span><span class="p">Electricity – Water – Gas</span><svg class="ic arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></li>
-      </ul>
-      <div class="panels" data-reveal="right" style="--i:1">
-        <div class="panel" data-cat="gas" role="tabpanel" id="pan-gas" aria-labelledby="tab-gas"><div><span class="k"><svg class="ic cat-ic" aria-hidden="true"><use href="#i-flame"/></svg>Gas Projects</span><h3>Petrotrade&nbsp;– Maya Gas</h3><p>Mobile applications supporting gas meter reading, collection, recharge, and related field operations.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><text class="ly dv" x="8" y="62">DEVICE</text><text class="ly" x="126" y="48">MOBILE APP</text><text class="ly" x="236" y="62">PLATFORM</text><g class="nd "><rect x="8" y="70" width="100" height="74" rx="9"/><text class="lb" x="18" y="88">Gas meter</text></g><circle class="dl" cx="32" cy="116" r="11"/><path class="nd-a" d="M32 116l6-6"/><text class="st st0 num" x="52" y="112">04827</text><text class="st st1 num" x="52" y="112">04831</text><text class="sm" x="52" y="128">m³</text><g class="nd "><rect x="126" y="56" width="92" height="102" rx="9"/><text class="lb" x="136" y="74">Field app</text></g><rect class="scr" x="136" y="80" width="72" height="46" rx="4"/><text class="st st1 sm" x="144" y="98">Read</text><g class="st st1"><circle class="okc" cx="196" cy="95" r="7"/><path class="okm" d="M193 95l2 2.4 4.2-4.6"/></g><text class="st st2 sm" x="144" y="116">Collected</text><g class="nd "><rect x="236" y="70" width="96" height="74" rx="9"/><text class="lb" x="246" y="88">Backend</text></g><text class="st st3 sm" x="246" y="108">Synced</text><g class="st st3"><circle class="okc" cx="312" cy="104" r="7"/><path class="okm" d="M309 104l2 2.4 4.2-4.6"/></g><path class="wr" d="M108 107H126"/><path class="pk pk1" pathLength="100" d="M108 107H126"/><path class="wr" d="M218 107H236"/><path class="pk pk2" pathLength="100" d="M218 107H236"/><text class="cap" x="8" y="190">read → collect → sync</text></svg></div>
-        <div class="panel" data-cat="wfm" role="tabpanel" id="pan-wfm" aria-labelledby="tab-wfm" hidden><div><span class="k"><svg class="ic cat-ic" aria-hidden="true"><use href="#i-users"/></svg>Workforce Management</span><h3>JICA&nbsp;– Spark Meter&nbsp;– Meter Ops&nbsp;– Ghana Stock</h3><p>Workforce management and field-service applications supporting technicians, collectors, and operational teams.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><text class="ly" x="8" y="14">MOBILE APP · FIELD TEAM</text><text class="ly" x="246" y="104">PLATFORM</text><g class="nd"><rect x="8" y="22" width="220" height="166" rx="12"/><text class="lb" x="22" y="44">Field route · today</text></g><path class="sep" d="M8 56H228"/><g class="row"><text class="tx" x="22" y="80">Meter reading</text></g><circle class="pend" cx="208" cy="76" r="7"/><g class="st st1"><circle class="okc" cx="208" cy="76" r="7"/><path class="okm" d="M205 76l2 2.4 4.2-4.6"/></g><g class="row"><text class="tx" x="22" y="112">Photo evidence</text></g><circle class="pend" cx="208" cy="108" r="7"/><g class="st st2"><circle class="okc" cx="208" cy="108" r="7"/><path class="okm" d="M205 108l2 2.4 4.2-4.6"/></g><g class="row"><text class="tx" x="22" y="144">Synchronise</text></g><circle class="pend" cx="208" cy="140" r="7"/><g class="spin st st2b"><path class="nd-a" d="M202 140a6 6 0 1 1 6 6"/></g><g class="st st3"><circle class="okc" cx="208" cy="140" r="7"/><path class="okm" d="M205 140l2 2.4 4.2-4.6"/></g><g class="nd "><rect x="246" y="112" width="92" height="56" rx="9"/><text class="lb" x="256" y="130">Backend</text></g><text class="st st3 sm" x="256" y="154">Received</text><path class="wr" d="M228 140H246"/><path class="pk pk3" pathLength="100" d="M228 140H246"/></svg></div>
-        <div class="panel" data-cat="elec" role="tabpanel" id="pan-elec" aria-labelledby="tab-elec" hidden><div><span class="k"><svg class="ic cat-ic" aria-hidden="true"><use href="#i-zap"/></svg>Electricity Projects</span><h3>eCollector Ethiopia&nbsp;– Vending App Ghana</h3><p>Mobile applications supporting electricity meter recharge and electricity bill payment.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><text class="ly" x="8" y="58">MOBILE APP</text><text class="ly" x="124" y="22">PLATFORM</text><text class="ly dv" x="246" y="58">DEVICE</text><g class="nd "><rect x="8" y="66" width="98" height="84" rx="9"/><text class="lb" x="18" y="84">Vending app</text></g><rect class="scr" x="18" y="92" width="78" height="22" rx="4"/><text class="sm" x="26" y="107">Recharge</text><text class="st st1 sm" x="18" y="136">Paid</text><g class="nd "><rect x="124" y="30" width="104" height="66" rx="9"/><text class="lb" x="134" y="48">Backend</text></g><text class="st st2 sm" x="134" y="76">Token issued</text><g class="nd "><rect x="246" y="66" width="106" height="84" rx="9"/><text class="lb" x="256" y="84">Prepaid meter</text></g><rect class="scr" x="256" y="92" width="86" height="22" rx="4"/><text class="st i3 num" x="264" y="107">kWh 120.0</text><text class="st st3 num" x="264" y="107">kWh 145.0</text><text class="st st3 sm" x="256" y="136">Credited</text><path class="wr" d="M106 100C116 100 114 63 124 63"/><path class="pk pk1" pathLength="100" d="M106 100C116 100 114 63 124 63"/><path class="wr" d="M228 63C238 63 236 100 246 100"/><path class="pk pk2" pathLength="100" d="M228 63C238 63 236 100 246 100"/><text class="cap" x="8" y="190">pay → issue token → credit meter</text></svg></div>
-        <div class="panel" data-cat="fin" role="tabpanel" id="pan-fin" aria-labelledby="tab-fin" hidden><div><span class="k"><svg class="ic cat-ic" aria-hidden="true"><use href="#i-card"/></svg>FinTech</span><h3>AZKA Pay</h3><p>Digital payment application for bill payments and financial services, with a dynamic service catalogue integrated with Fawry.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><text class="ly" x="62" y="9">MOBILE APP</text><text class="ly" x="200" y="20">INTEGRATION</text><text class="ly" x="200" y="110">BILLER</text><circle class="nd-c" cx="22" cy="92" r="11"/><path class="nd-c" d="M9 126c2-12 24-12 26 0"/><text class="cap" x="0" y="146">Customer</text><g class="nd phone"><rect x="62" y="14" width="106" height="182" rx="14"/><rect class="azk" x="62" y="14" width="106" height="30" rx="14"/><rect class="azk" x="62" y="30" width="106" height="14"/></g><text class="azk-t" x="74" y="34">AZKA Pay</text><text class="sm" x="72" y="64">Utility bill</text><text class="num" x="72" y="82">EGP 250.00</text><rect class="paybtn" x="72" y="94" width="86" height="24" rx="12"/><text class="pbt" x="94" y="110">Pay bill</text><text class="st st3 okt" x="72" y="146">Paid</text><g class="st st3"><circle class="okc" cx="146" cy="142" r="7"/><path class="okm" d="M143 142l2 2.4 4.2-4.6"/></g><g class="nd "><rect x="200" y="28" width="146" height="58" rx="9"/><text class="lb" x="210" y="46">Payment gateway</text></g><text class="st st2 sm" x="210" y="72">Authorised</text><g class="nd "><rect x="200" y="118" width="146" height="58" rx="9"/><text class="lb" x="210" y="136">Biller</text></g><text class="st st3 sm" x="210" y="162">Confirmed</text><path class="wr" d="M168 106C184 106 184 57 200 57"/><path class="pk pk1" pathLength="100" d="M168 106C184 106 184 57 200 57"/><path class="wr" d="M273 86V118"/><path class="pk pk2" pathLength="100" d="M273 86V118"/><path class="wr" d="M200 147C184 147 184 142 168 142"/><path class="pk pk3" pathLength="100" d="M200 147C184 147 184 142 168 142"/><path class="tap st st1" d="M36 92h22"/></svg></div>
-        <div class="panel" data-cat="util" role="tabpanel" id="pan-pvt" aria-labelledby="tab-pvt" hidden><div><span class="k"><svg class="ic cat-ic" aria-hidden="true"><use href="#i-building"/></svg><span class="fam">Utilities</span>Private Sector Projects</span><h3>Amer&nbsp;– <span class="nw">E-Power</span>&nbsp;– Zed&nbsp;– Samcret</h3><p>Mobile applications supporting meter recharge and bill payment services for private-sector customers.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><text class="ly" x="8" y="26">SITE</text><text class="ly" x="150" y="12">MOBILE APP</text><text class="ly" x="150" y="110">PLATFORM</text><text class="ly dv" x="272" y="58">DEVICE</text><g class="nd-c"><rect x="8" y="64" width="54" height="112"/><rect x="70" y="34" width="60" height="142"/><path d="M18 84h12M40 84h12M18 106h12M40 106h12M18 128h12M40 128h12M80 54h12M106 54h12M80 76h12M106 76h12M80 98h12M106 98h12M80 120h12M106 120h12"/></g><g class="nd "><rect x="150" y="20" width="104" height="58" rx="9"/><text class="lb" x="160" y="38">Resident app</text></g><text class="st st1 sm" x="160" y="64">Recharge</text><g class="nd "><rect x="150" y="118" width="104" height="58" rx="9"/><text class="lb" x="160" y="136">Backend</text></g><text class="st st2 sm" x="160" y="162">Approved</text><g class="nd "><rect x="272" y="66" width="82" height="78" rx="9"/><text class="lb" x="282" y="84">Unit meter</text></g><rect class="scr" x="282" y="92" width="62" height="22" rx="4"/><text class="st st3 num" x="288" y="107">+ units</text><g class="st st3"><circle class="okc" cx="290" cy="130" r="7"/><path class="okm" d="M287 130l2 2.4 4.2-4.6"/></g><rect class="nd-a2" x="106" y="146" width="16" height="22" rx="3"/><path class="wr" d="M202 78V118"/><path class="pk pk1" pathLength="100" d="M202 78V118"/><path class="wr" d="M254 147C264 147 262 105 272 105"/><path class="pk pk2" pathLength="100" d="M254 147C264 147 262 105 272 105"/><text class="cap" x="8" y="198">resident pays → meter credited</text></svg></div>
-        <div class="panel" data-cat="util" role="tabpanel" id="pan-sdk" aria-labelledby="tab-sdk" hidden><div><span class="k"><svg class="ic cat-ic" aria-hidden="true"><use href="#i-code"/></svg><span class="fam">Utilities</span>eCollector SDK Support</span><h3>Electricity&nbsp;– Water&nbsp;– Gas</h3><p>Supporting collection companies by providing the SDK used for electricity, water, and gas meter recharge through their mobile applications.</p></div><svg class="ill flow" viewBox="0 0 360 210" aria-hidden="true"><text class="ly" x="8" y="22">PARTNER APP</text><text class="ly dv" x="240" y="62">DEVICE</text><g class="nd"><rect x="8" y="30" width="170" height="150" rx="12"/><text class="lb" x="20" y="50">Collector app</text></g><g class="nd sdkbox"><rect x="24" y="74" width="138" height="56" rx="9"/><text class="lb" x="36" y="94">eCollector SDK</text></g><text class="st st1 util" x="36" y="116">Electricity</text><text class="st st2 util" x="36" y="116">Water</text><text class="st st3 util" x="36" y="116">Gas</text><g class="nd "><rect x="240" y="70" width="100" height="74" rx="9"/><text class="lb" x="250" y="88">Meter card</text></g><rect class="scr" x="252" y="96" width="76" height="34" rx="5"/><rect class="chip" x="260" y="104" width="14" height="11" rx="2"/><path class="wr" d="M162 94H240"/><path class="pk pk1" pathLength="100" d="M162 94H240"/><path class="wr" d="M240 112H162"/><path class="pk pk2" pathLength="100" d="M240 112H162"/><path class="wr" d="M162 120H240"/><path class="pk pk3" pathLength="100" d="M162 120H240"/><text class="cap" x="8" y="200">read · write · recharge</text></svg></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- AzkaPay case study -->
-<section class="section case" id="azkapay" aria-labelledby="azk-h">
-  <div class="wrap">
-    <div class="case-grid">
-      <aside class="case-side" data-stagger>
-        <span class="tag"><i aria-hidden="true"></i>Current key project</span>
-        <h2 class="title" id="azk-h" data-reveal="mask">AzkaPay</h2>
-        <div><h3>Project overview</h3><p>AZKA Pay is the company’s key fintech bill-payment project: a digital payment application for bill payments and financial services, with a dynamic service catalogue integrated with Fawry.</p></div>
-        <div><h3>My role</h3><p class="role">Product Ownership &amp; Quality Engineering</p><p style="margin-top:8px">I deliver product ownership and quality engineering responsibilities on the project, working with development and QA teams and coordinating with stakeholders.</p></div>
-      </aside>
-      <div class="board-wrap">
-        <div class="board-cap"><span>My responsibilities across the delivery flow</span><span>Payment &amp; biller-service journeys</span></div>
-        <div class="board" id="board">
-          <div class="lane"><h4>Discover <span>1</span></h4>
-            <div class="task" style="--i:0"><span class="lbl">Product</span><strong>Requirements analysis</strong><small>Analyse business requirements as the basis for user stories and acceptance criteria.</small></div>
-          </div>
-          <div class="lane"><h4>Define <span>2</span></h4>
-            <div class="task" style="--i:1"><span class="lbl">Product</span><strong>User stories &amp; acceptance criteria</strong><small>Translate requirements into user stories and testable acceptance criteria, aligning development and QA teams on expected behaviour and scope.</small></div>
-            <div class="task" style="--i:2"><span class="lbl">Product</span><strong>Product backlog management</strong><small>Manage the product backlog.</small></div>
-          </div>
-          <div class="lane"><h4>Prioritise &amp; plan <span>2</span></h4>
-            <div class="task" style="--i:3"><span class="lbl">Product</span><strong>Prioritisation</strong><small>Prioritise the product backlog.</small></div>
-            <div class="task" style="--i:4"><span class="lbl">Product</span><strong>Roadmap &amp; release planning</strong><small>Take an active role in roadmap and release planning.</small></div>
-          </div>
-          <div class="lane"><h4>Validate <span>2</span></h4>
-            <div class="task" style="--i:5"><span class="lbl qa">Quality</span><strong>UAT</strong><small>Coordinate UAT and assess release readiness.</small></div>
-            <div class="task" style="--i:6"><span class="lbl qa">Quality</span><strong>Quality engineering</strong><small>Quality engineering responsibilities across payment and biller-service journeys, including post-release improvements.</small></div>
-          </div>
-          <div class="stake" style="--i:7"><strong>Stakeholder coordination</strong><span class="ln" aria-hidden="true"></span><small>Across every stage</small></div>
+    <div class="sx" id="sx" data-reveal="fade">
+      <div class="sx-tabs" role="tablist" aria-label="Project sectors">
+        <button type="button" role="tab" class="sx-tab" id="sxt-gas" aria-controls="sxp-gas" aria-selected="true" data-sec="gas" style="--sc:var(--c-gas)"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><span class="sx-tn">Gas Projects</span><span class="sx-tp">Petrotrade · Maya Gas</span></button>
+        <button type="button" role="tab" class="sx-tab" id="sxt-wfm" aria-controls="sxp-wfm" aria-selected="false" tabindex="-1" data-sec="wfm" style="--sc:var(--c-wfm)"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span class="sx-tn">Workforce Management</span><span class="sx-tp">JICA · Spark Meter · Meter Ops · Ghana Stock · Spark Spain</span></button>
+        <button type="button" role="tab" class="sx-tab" id="sxt-pvt" aria-controls="sxp-pvt" aria-selected="false" tabindex="-1" data-sec="pvt" style="--sc:var(--c-util)"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><span class="sx-tn">Private Sector</span><span class="sx-tp">Amer · E-Power · Zed · Samcret</span></button>
+        <button type="button" role="tab" class="sx-tab" id="sxt-elec" aria-controls="sxp-elec" aria-selected="false" tabindex="-1" data-sec="elec" style="--sc:var(--c-elec)"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg><span class="sx-tn">Electricity Projects</span><span class="sx-tp">eCollector Ethiopia · Vending App Ghana</span></button>
+      </div>
+
+      <!-- GAS -->
+      <div class="sx-panel" role="tabpanel" id="sxp-gas" aria-labelledby="sxt-gas" style="--sc:var(--c-gas)">
+        <div class="sx-info">
+          <span class="sx-k mono">Public gas utilities</span>
+          <h3>Integrated gas utility services</h3>
+          <p>Mobile and POS applications for gas customers, covering postpaid bill payment, meter reading, prepaid card recharge and installment payments.</p>
+          <p class="sx-prob"><span class="mono">The business problem</span>Gas customers pay in different ways: postpaid bills issued from meter readings, prepaid cards, and installments. Each needs a dependable channel, on a phone or at a POS terminal.</p>
+          <dl class="sx-facts">
+            <div><dt>Platforms</dt><dd><span class="chip">Mobile applications</span><span class="chip">POS applications</span></dd></div>
+            <div><dt>Services</dt><dd>Postpaid bill payment · Meter reading · Prepaid card recharge · Installment payments</dd></div>
+            <div><dt>My contribution</dt><dd>Testing of the mobile applications and POS solutions supporting gas services, including Petrotrade and Maya Gas.</dd></div>
+          </dl>
+          <ul class="sx-projects" aria-label="Gas projects">
+            <li><span>Petrotrade</span></li>
+            <li><span>Maya Gas</span></li>
+          </ul>
+          <p class="sx-note">Shown at sector level: not every service is part of every project.</p>
         </div>
-        <p class="case-note">Shared delivery with development and QA teams.</p>
+        <div class="sx-vis gasmap" id="gasmap">
+          <div class="vis-top"><span class="mono">Service journey</span><span class="vis-tag mono">Conceptual</span></div>
+          <div class="gm-pick" role="group" aria-label="Gas service">
+            <button type="button" data-svc="read" aria-pressed="true">Meter reading</button>
+            <button type="button" data-svc="bill" aria-pressed="false">Postpaid bill payment</button>
+            <button type="button" data-svc="card" aria-pressed="false">Prepaid card recharge</button>
+            <button type="button" data-svc="inst" aria-pressed="false">Installment payments</button>
+          </div>
+          <div class="gm-lanes" aria-hidden="true">
+            <div class="gm-lane" data-lane="post"><span class="gm-ln mono">Postpaid</span>
+              <ol><li data-n="read">Meter reading<small>m³ recorded</small></li><li data-n="bill-issued">Bill issued<small>from the reading</small></li><li data-n="pay">Bill payment<small>inquiry · pay</small></li><li data-n="rcpt">Receipt<small>printed or in-app</small></li></ol></div>
+            <div class="gm-lane" data-lane="pre"><span class="gm-ln mono">Prepaid</span>
+              <ol><li data-n="c1">Read card<small>card balance</small></li><li data-n="c2">Pay credit<small>amount chosen</small></li><li data-n="c3">Write card<small>credit loaded</small></li><li data-n="c4">Meter credited<small>card at meter</small></li></ol></div>
+            <div class="gm-lane" data-lane="inst"><span class="gm-ln mono">Installments</span>
+              <ol><li data-n="i1">Installment due<small>account lookup</small></li><li data-n="i2">Inquiry<small>due amount</small></li><li data-n="i3">Payment<small>collected</small></li><li data-n="i4">Balance updated<small>remaining plan</small></li></ol></div>
+          </div>
+          <p class="gm-say" id="gmSay" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- WORKFORCE MANAGEMENT -->
+      <div class="sx-panel" role="tabpanel" id="sxp-wfm" aria-labelledby="sxt-wfm" style="--sc:var(--c-wfm)" hidden>
+        <div class="sx-info">
+          <span class="sx-k mono">Field operations · gas, electricity &amp; water</span>
+          <h3>A field workforce ecosystem</h3>
+          <p>Workforce management and field-service applications for technicians, collectors and operational teams carrying out meter work in the field.</p>
+          <p class="sx-prob"><span class="mono">The business problem</span>Meter installation, replacement and operations happen on site, away from the office. Operations needs work assigned to the right team, recorded where it happens, and reported back while it is still current.</p>
+          <dl class="sx-facts">
+            <div><dt>Utilities</dt><dd><span class="chip">Gas</span><span class="chip">Electricity</span><span class="chip">Water</span></dd></div>
+            <div><dt>Operations</dt><dd>Meter installation · Meter replacement · Meter operations · Field workforce management</dd></div>
+            <div><dt>My contribution</dt><dd>Part of my project portfolio at El Sewedy Electrometer Group; JICA is also among the POS platforms I validated.</dd></div>
+          </dl>
+          <ul class="sx-projects" aria-label="Workforce management projects">
+            <li><span>JICA</span></li>
+            <li><span>Spark Meter</span></li>
+            <li><span>Meter Ops</span></li>
+            <li><span>Ghana Stock</span></li>
+            <li><span>Spark Spain</span></li>
+          </ul>
+        </div>
+        <div class="sx-vis wfm" id="wfm">
+          <div class="vis-top"><span class="mono">Field app · work order flow</span><span class="vis-tag mono">Conceptual · sample data</span></div>
+          <ol class="wf-steps" role="list" aria-label="Work order stages">
+            <li><button type="button" data-st="0">Work order</button></li>
+            <li><button type="button" data-st="1">Field assignment</button></li>
+            <li><button type="button" data-st="2">On-site execution</button></li>
+            <li><button type="button" data-st="3">Operation update</button></li>
+            <li><button type="button" data-st="4">Completion</button></li>
+          </ol>
+          <div class="wf-body">
+            <ul class="wf-orders" aria-label="Sample work orders">
+              <li><button type="button" data-wo="0" aria-pressed="true"><span class="mono">WO-2481</span><strong>Meter installation</strong><span class="u" style="--u:var(--c-elec)">Electricity</span><i class="wf-st mono"></i></button></li>
+              <li><button type="button" data-wo="1" aria-pressed="false"><span class="mono">WO-2482</span><strong>Meter replacement</strong><span class="u" style="--u:var(--c-gas)">Gas</span><i class="wf-st mono"></i></button></li>
+              <li><button type="button" data-wo="2" aria-pressed="false"><span class="mono">WO-2483</span><strong>Meter operation</strong><span class="u" style="--u:var(--c-fin)">Water</span><i class="wf-st mono"></i></button></li>
+            </ul>
+            <div class="wf-card" aria-live="polite">
+              <div class="wf-card-h"><span class="mono" id="wfId">WO-2481</span><span class="wf-badge mono" id="wfBadge">Created</span></div>
+              <strong id="wfTitle">Meter installation</strong>
+              <dl class="wf-meta mono"><div><dt>Meter</dt><dd id="wfMeter">—</dd></div><div><dt>Site</dt><dd id="wfSite">—</dd></div><div><dt>Assigned</dt><dd id="wfWho">—</dd></div></dl>
+              <ul class="wf-check" id="wfCheck"></ul>
+              <div class="wf-act"><button type="button" class="btn btn-line" id="wfNext"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Advance stage</span></button><button type="button" class="link mono" id="wfReset">Reset</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIVATE SECTOR -->
+      <div class="sx-panel" role="tabpanel" id="sxp-pvt" aria-labelledby="sxt-pvt" style="--sc:var(--c-util)" hidden>
+        <div class="sx-info">
+          <span class="sx-k mono">Residential compounds &amp; private communities</span>
+          <h3>Utility services inside the compound</h3>
+          <p>Mobile applications supporting meter recharge and bill-payment services for residents of private compounds and communities.</p>
+          <p class="sx-prob"><span class="mono">The business problem</span>Private compounds and communities supply electricity and water to their residents through prepaid and smart cards. Residents need a simple way to recharge those cards without relying on a public utility’s channels.</p>
+          <dl class="sx-facts">
+            <div><dt>Services</dt><dd>Prepaid electricity card recharge · Smart electricity card recharge · Water card recharge · Private compound utility services</dd></div>
+            <div><dt>Who it serves</dt><dd>Residents of private communities, not customers of a public utility company (see Gas and Electricity).</dd></div>
+            <div><dt>My contribution</dt><dd>Part of my project portfolio at El Sewedy Electrometer Group; Samcret is also among the POS platforms I validated.</dd></div>
+          </dl>
+          <ul class="sx-projects" aria-label="Private sector projects">
+            <li><span>Amer</span></li>
+            <li><span>E-Power</span></li>
+            <li><span>Zed</span></li>
+            <li><span>Samcret</span></li>
+          </ul>
+        </div>
+        <div class="sx-vis compound" id="compound">
+          <div class="vis-top"><span class="mono">Compound utility services</span><span class="vis-tag mono">Conceptual</span></div>
+          <div class="cp-pick">
+            <div class="seg" role="group" aria-label="Card type"><button type="button" data-o="pcard" aria-pressed="true">Prepaid electricity card</button><button type="button" data-o="scard" aria-pressed="false">Smart electricity card</button><button type="button" data-o="wcard" aria-pressed="false">Water card</button></div>
+          </div>
+          <div class="cp-stage">
+            <svg class="cp-plan" viewBox="0 0 320 210" aria-hidden="true">
+              <rect class="cp-wall" x="6" y="6" width="308" height="198" rx="18"/>
+              <text class="cp-lbl" x="20" y="28">PRIVATE COMPOUND</text>
+              <path class="cp-road" d="M6 120H314M160 40V204"/>
+              <g class="cp-blocks">
+                <rect x="28" y="44" width="56" height="58" rx="6"/><rect x="94" y="44" width="50" height="58" rx="6"/>
+                <rect x="178" y="44" width="56" height="58" rx="6"/><rect x="244" y="44" width="52" height="58" rx="6"/>
+                <rect x="28" y="136" width="56" height="54" rx="6"/><rect x="94" y="136" width="50" height="54" rx="6"/>
+                <rect x="178" y="136" width="56" height="54" rx="6"/><rect x="244" y="136" width="52" height="54" rx="6"/>
+              </g>
+              <g class="cp-meters">
+                <circle cx="56" cy="73" r="7"/><circle cx="119" cy="73" r="7"/><circle cx="206" cy="73" r="7"/><circle cx="270" cy="73" r="7"/>
+                <circle cx="56" cy="163" r="7"/><circle cx="119" cy="163" r="7"/><circle cx="206" cy="163" r="7"/><circle cx="270" cy="163" r="7"/>
+              </g>
+              <circle class="cp-ping" cx="206" cy="73" r="7"/>
+            </svg>
+            <ol class="cp-flow" id="cpFlow" aria-live="polite"></ol>
+          </div>
+          <p class="gm-say" id="cpSay"></p>
+        </div>
+      </div>
+
+      <!-- ELECTRICITY -->
+      <div class="sx-panel" role="tabpanel" id="sxp-elec" aria-labelledby="sxt-elec" style="--sc:var(--c-elec)" hidden>
+        <div class="sx-info">
+          <span class="sx-k mono">Electricity service</span>
+          <h3>Recharge and bill payment, on two channels</h3>
+          <p>Mobile and POS applications supporting electricity meter recharge and electricity bill payment.</p>
+          <p class="sx-prob"><span class="mono">The business problem</span>Electricity customers need to recharge prepaid meters and pay bills through channels they can reach, their own phone or a POS agent, with the result reflected on the meter or the account.</p>
+          <dl class="sx-facts">
+            <div><dt>Platforms</dt><dd><span class="chip">Mobile applications</span><span class="chip">POS applications</span></dd></div>
+            <div><dt>Services</dt><dd>Electricity meter recharge · Electricity bill payment</dd></div>
+            <div><dt>My contribution</dt><dd>Testing of mobile applications and POS solutions supporting electricity services.</dd></div>
+          </dl>
+          <ul class="sx-projects" aria-label="Electricity projects">
+            <li><span>eCollector Ethiopia</span></li>
+            <li><span>Vending App Ghana</span></li>
+          </ul>
+          <p class="sx-note">Shown at sector level: channels and services are not mapped to individual projects.</p>
+        </div>
+        <div class="sx-vis elecx" id="elecx">
+          <div class="vis-top"><span class="mono">Channel × service</span><span class="vis-tag mono">Conceptual · sample values</span></div>
+          <div class="cp-pick">
+            <div class="seg" role="group" aria-label="Channel"><button type="button" data-ch="mobile" aria-pressed="true">Mobile app</button><button type="button" data-ch="pos" aria-pressed="false">POS app</button></div>
+            <div class="seg" role="group" aria-label="Service"><button type="button" data-sv="recharge" aria-pressed="true">Meter recharge</button><button type="button" data-sv="bill" aria-pressed="false">Bill payment</button></div>
+          </div>
+          <div class="ex-row" aria-live="polite">
+            <div class="ex-dev" data-ch="mobile"><div class="ex-screen"><span class="mono ex-ttl" id="exTtl">Meter recharge</span><span class="ex-big num" id="exBig">EGP 200.00</span><span class="ex-sub mono" id="exSub">Meter 0418 •••• 27</span><span class="ex-ok mono" id="exOk">Paid</span></div><span class="ex-cap mono" id="exDev">Mobile app</span></div>
+            <i class="ex-wire" aria-hidden="true"><b></b></i>
+            <div class="ex-node"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg><span>Platform</span><small class="mono" id="exPlat">Token issued</small></div>
+            <i class="ex-wire" aria-hidden="true"><b></b></i>
+            <div class="ex-node ex-end"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg><span id="exEnd">Prepaid meter</span><small class="mono" id="exRes">+ credit</small></div>
+          </div>
+          <p class="gm-say" id="exSay"></p>
+        </div>
       </div>
     </div>
-    <div class="journey-wrap" data-reveal="left">
-      <div class="board-cap"><span>The product: a bill-payment journey</span><span>Illustrative · not production data</span></div>
-      <ol class="journey" id="journey" aria-label="AzkaPay bill-payment journey"><span class="rail" aria-hidden="true"><i></i></span><li style="--n:0"><span class="jd" aria-hidden="true"></span><span class="jk">Catalogue</span><strong>Choose a service</strong><small>Billers and services come from the dynamic service catalogue.</small></li><li style="--n:1"><span class="jd" aria-hidden="true"></span><span class="jk">Inquiry</span><strong>Bill inquiry</strong><small>The bill amount is fetched for the customer’s reference.</small></li><li style="--n:2"><span class="jd" aria-hidden="true"></span><span class="jk">Payment</span><strong>Confirm &amp; pay</strong><small>The customer reviews the amount and pays.</small></li><li style="--n:3"><span class="jd" aria-hidden="true"></span><span class="jk">Fawry</span><strong>Process via Fawry</strong><small>The payment is processed through the Fawry integration.</small></li><li style="--n:4"><span class="jd" aria-hidden="true"></span><span class="jk">Receipt</span><strong>Receipt issued</strong><small>A receipt is generated and the transaction is complete.</small></li></ol>
+
+    <aside class="sx-also" data-reveal>
+      <span class="mono">Across all three utilities</span>
+      <p><strong>eCollector SDK support</strong> · Supporting collection companies by providing the SDK used for electricity, water and gas meter recharge through their mobile applications.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- Selected project experience -->
+<section class="section" id="selected" aria-labelledby="sel-h">
+  <div class="wrap">
+    <div class="sel-intro">
+      <h2 class="title" id="sel-h" data-reveal="mask">Selected fintech projects</h2>
+      <p class="lede" data-reveal style="--i:1">Three payment projects in more depth: merchant apps and POS, kiosk and service-catalogue integrations, and card acceptance on payment terminals.</p>
+    </div>
+    <div class="fx" id="fx" data-reveal="scale">
+      <!-- fintech:start (generated from data/fintech-projects.json by tools/build_fintech.py; edit the JSON, not this block) -->
+      <div class="fx-list" role="tablist" aria-label="Fintech projects"><button type="button" role="tab" class="fx-card" data-proj="babrezq" data-org="NTG Clarity" id="fx-t-babrezq" aria-controls="fx-p-babrezq" aria-selected="true" tabindex="0"><svg class="ic fx-glyph" aria-hidden="true"><use href="#i-store"/></svg><span class="fx-k mono">Organization</span><strong>NTG Clarity</strong><span class="fx-sub"><span class="fx-k mono">Project</span>Bab Rezq</span><span class="fx-inv">Software Testing &amp; Product Ownership</span><span class="fx-k mono fx-apps-k">Applications / platforms</span><span class="fx-tags"><i data-app>Merchant App</i><i data-app>POS (eeazy)</i><i data-app>Master App</i><i data-app>TMS</i><i data-app>Fawry</i></span></button><button type="button" role="tab" class="fx-card" data-proj="ekhales" data-org="E-Khales" id="fx-t-ekhales" aria-controls="fx-p-ekhales" aria-selected="false" tabindex="-1"><svg class="ic fx-glyph" aria-hidden="true"><use href="#i-receipt"/></svg><span class="fx-k mono">Organization</span><strong>E-Khales</strong><span class="fx-inv">Software Testing &amp; Product Ownership</span><span class="fx-k mono fx-apps-k">Applications / platforms</span><span class="fx-tags"><i data-app>PSP</i><i data-app>ENR</i></span></button><button type="button" role="tab" class="fx-card" data-proj="trust" data-org="Trust Smart Solutions" id="fx-t-trust" aria-controls="fx-p-trust" aria-selected="false" tabindex="-1"><svg class="ic fx-glyph" aria-hidden="true"><use href="#i-nfc"/></svg><span class="fx-k mono">Organization</span><strong>Trust Smart Solutions</strong><span class="fx-sub"><span class="fx-k mono">Location</span>Jordan · Remote project</span><span class="fx-inv">Software Testing Engineer</span><span class="fx-k mono fx-apps-k">Applications / platforms</span><span class="fx-tags"><i data-app>eazzy card-acceptance</i></span></button></div>
+      <div class="fx-panels">
+        <div class="fx-panel" data-proj="babrezq" data-org="NTG Clarity" role="tabpanel" id="fx-p-babrezq" aria-labelledby="fx-t-babrezq">
+          <header class="fx-head"><svg class="fx-mark" aria-hidden="true"><use href="#i-store"/></svg><span class="k mono">Fintech · Organization</span><h3>NTG Clarity<span class="fx-h3-sub">Bab Rezq</span></h3><dl class="fx-meta"><div><dt>My involvement</dt><dd>Software Testing &amp; Product Ownership</dd></div><div><dt>Applications / platforms</dt><dd><ul class="fx-apps" aria-label="Applications and platforms of NTG Clarity"><li data-app>Merchant App</li><li data-app>POS (eeazy)</li><li data-app>Master App</li><li data-app>TMS</li><li data-app>Fawry</li></ul></dd></div></dl></header>
+          <ul class="fx-items"><li style="--n:0"><span class="fx-lab mono">Merchant App</span><p>Performed end-to-end testing of the BabRezq Merchant App, covering service inquiry, payments, commissions and Fawry service-catalogue integration.</p></li><li style="--n:1"><span class="fx-lab mono">POS · eeazy</span><p>Tested BabRezq POS (eeazy), enabling merchants to access multiple fintech services through POS devices.</p></li><li style="--n:2"><span class="fx-lab mono">Master App</span><p>Tested the BabRezq Master App for merchant management, balance transfers and reporting workflows.</p></li><li style="--n:3"><span class="fx-lab mono">TMS</span><p>Validated the Terminal Management System (TMS), including user roles, APK management, POS tracking by zones and readiness for future e-banking integrations.</p></li><li style="--n:4"><span class="fx-lab mono">Delivery</span><p>Supported requirements gathering, user-story definition, acceptance criteria, backlog prioritisation, UAT and release cycles.</p></li></ul>
+        </div><div class="fx-panel" data-proj="ekhales" data-org="E-Khales" role="tabpanel" id="fx-p-ekhales" aria-labelledby="fx-t-ekhales" hidden>
+          <header class="fx-head"><svg class="fx-mark" aria-hidden="true"><use href="#i-receipt"/></svg><span class="k mono">Fintech · Organization</span><h3>E-Khales</h3><dl class="fx-meta"><div><dt>My involvement</dt><dd>Software Testing &amp; Product Ownership</dd></div><div><dt>Applications / platforms</dt><dd><ul class="fx-apps" aria-label="Applications and platforms of E-Khales"><li data-app>PSP</li><li data-app>ENR</li></ul></dd></div></dl></header>
+          <ul class="fx-items"><li style="--n:0"><span class="fx-lab mono">POS &amp; kiosk</span><p>Tested PSP E-Khales POS (PAX) and kiosk solutions for service inquiries, payments, receipt printing and commission handling.</p></li><li style="--n:1"><span class="fx-lab mono">Integrations</span><p>Validated integrations with e-Finance and Mokalamat service catalogues.</p></li><li style="--n:2"><span class="fx-lab mono">ENR</span><p>Tested ENR POS and kiosk workflows for service inquiries, payments and ticket printing.</p></li><li style="--n:3"><span class="fx-lab mono">Requirements</span><p>Contributed to requirement validation, edge-case analysis and business-workflow verification for a B2B service platform.</p></li><li style="--n:4"><span class="fx-lab mono">Reliability</span><p>Validated transaction reliability and integration flows between enterprise partners and backend services.</p></li></ul>
+        </div><div class="fx-panel" data-proj="trust" data-org="Trust Smart Solutions" role="tabpanel" id="fx-p-trust" aria-labelledby="fx-t-trust" hidden>
+          <header class="fx-head"><svg class="fx-mark" aria-hidden="true"><use href="#i-nfc"/></svg><span class="k mono">Fintech · Organization</span><h3>Trust Smart Solutions</h3><dl class="fx-meta"><div><dt>Location</dt><dd>Jordan · Remote project</dd></div><div><dt>My involvement</dt><dd>Software Testing Engineer</dd></div><div><dt>Applications / platforms</dt><dd><ul class="fx-apps" aria-label="Applications and platforms of Trust Smart Solutions"><li data-app>eazzy card-acceptance</li></ul></dd></div></dl></header>
+          <ul class="fx-items"><li style="--n:0"><span class="fx-lab mono">eazzy</span><p>Tested the eazzy card-acceptance application developed for a leading Bahraini bank.</p></li><li style="--n:1"><span class="fx-lab mono">Sunmi P3</span><p>Performed end-to-end testing on Sunmi P3 payment terminals, covering card acceptance and transaction processing.</p></li><li style="--n:2"><span class="fx-lab mono">EMV &amp; contactless</span><p>Verified EMV and contactless transactions, payment authorisation, receipt generation and terminal-to-backend connectivity.</p></li><li style="--n:3"><span class="fx-lab mono">Test execution</span><p>Executed functional, regression and integration tests; logged defects and collaborated with developers to support stable releases.</p></li></ul>
+        </div>
+      </div>
+      <!-- fintech:end -->
     </div>
   </div>
 </section>
 
-<!-- How I work: illustrative product + QA demos -->
+<!-- AzkaPay: product case study (verified project information; simulation clearly separated) -->
+<section class="section case az" id="azkapay" aria-labelledby="azk-h">
+  <div class="wrap">
+    <div class="az-head">
+      <div>
+        <span class="tag"><i aria-hidden="true"></i>Current key project · Fintech</span>
+        <h2 class="title" id="azk-h" data-reveal="mask">AzkaPay</h2>
+      </div>
+      <div class="az-intro" data-stagger>
+        <p>AZKA Pay is the company’s key fintech bill-payment project: a digital payment application for bill payments and financial services, with a dynamic service catalogue integrated with Fawry.</p>
+        <p><span class="mono az-role">My role · Product Ownership &amp; Quality Engineering</span>I deliver product ownership and quality engineering responsibilities on the project, working with development and QA teams and coordinating with stakeholders.</p>
+      </div>
+    </div>
+
+    <!-- A · the product -->
+    <div class="az-facts" data-stagger>
+      <div><span class="mono az-k">Concept</span><p>One consumer app for paying bills and recharging services, with a service catalogue that reaches the app dynamically through the Fawry integration instead of being hard-coded.</p></div>
+      <div><span class="mono az-k">What customers need</span><p>Pay electricity, water, gas, telecom and internet services in one place; recharge prepaid utility cards from the phone; keep a receipt and a history of what was paid.</p></div>
+      <div><span class="mono az-k">Capabilities</span><ul class="az-caps"><li>Dynamic service catalogue, integrated with Fawry</li><li>Bill payment: inquiry, payment, receipt</li><li>NFC prepaid-card recharge: one journey for electricity, water and gas</li><li>Telecom &amp; internet services</li><li>Transaction history and receipts</li><li>Arabic and English</li></ul></div>
+    </div>
+
+    <!-- B · catalogue architecture -->
+    <div class="az-block az-arch" data-reveal="fade">
+      <div class="az-cap"><h3>How the catalogue reaches the app</h3><span class="mono">Service discovery</span></div>
+      <ol class="arch">
+        <li><span class="mono">Source</span><b>Fawry service catalogue</b><small>Billers and services; Fawry processes the payments</small></li>
+        <li><span class="mono">Backend</span><b>AzkaPay backend</b><small>Serves the catalogue to the app through dynamic APIs</small></li>
+        <li><span class="mono">Customer</span><b>AzkaPay mobile app</b><small>Service → operation → provider, built from what the backend returns</small></li>
+      </ol>
+    </div>
+
+    <!-- C · interactive journey (portfolio simulation) -->
+    <div class="az-block" data-reveal="fade">
+      <div class="az-cap"><h3>Interactive payment &amp; recharge journey</h3><span class="mono">Tap through it: bills, card recharge, errors and retries</span></div>
+      <div class="sim-note" role="note" aria-label="About this demo">
+        <span class="sim-badge mono">Portfolio simulation</span>
+        <ul>
+          <li>No real payments are processed</li>
+          <li>No live Fawry connection</li>
+          <li>Providers, transactions, references, API requests and responses are sample data</li>
+          <li>A demonstration built for this portfolio, not the real app interface</li>
+        </ul>
+      </div>
+      <div class="az-sim">
+        <div class="phone" id="phone">
+          <div class="ph-notch" aria-hidden="true"></div>
+          <div class="ph-bar"><button type="button" class="ph-back" id="phBack" aria-label="Back" hidden><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button><span class="ph-plate"><img src="assets/azkapay/app-icon-192.png" alt="AzkaPay app icon" width="192" height="192" loading="lazy" decoding="async"></span><span class="ph-app">AzkaPay</span><span class="ph-sim mono">SIMULATION</span></div>
+          <div class="ph-view" id="phView"></div>
+        </div>
+        <div class="az-side">
+          <div class="cat-model">
+            <span class="mono az-k">Where you are in the catalogue</span>
+            <p>Utility services open on a choice of operation, card recharge or bill payment, as in the real app. Providers and services here are samples.</p>
+            <ol class="cm-path" id="cmPath">
+              <li data-l="a"><span class="mono">Category</span><b>—</b></li>
+              <li data-l="b"><span class="mono">Operation</span><b>—</b></li>
+              <li data-l="c"><span class="mono">Provider</span><b>—</b></li>
+            </ol>
+          </div>
+          <div class="ev-log">
+            <div class="ev-h"><span class="mono az-k">Simulated API calls</span><span class="mono">sample data</span></div>
+            <ol class="mono" id="evLog"></ol>
+          </div>
+          <div class="az-refs">
+            <span class="mono az-k">Sample references for bill payment</span>
+            <ul class="mono">
+              <li><b>30418277</b> bill found, payment succeeds</li>
+              <li><b>30415555</b> bill found, payment declined</li>
+              <li><b>30410000</b> no outstanding bill</li>
+              <li><b>30419999</b> provider timeout, then retry</li>
+              <li>Fewer than 8 digits · invalid input</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D · product & quality considerations -->
+    <div class="az-block az-pq" data-reveal="fade">
+      <div class="az-cap"><h3>Product &amp; quality considerations</h3><span class="mono">What the work has to get right</span></div>
+      <div class="pq">
+        <div><span class="mono az-k pq-k">Product ownership</span><ul>
+          <li><b>A catalogue that can change without an app release.</b> Categories, services and providers come from the backend, so the catalogue is managed as product scope, not as code.</li>
+          <li><b>Two journeys behind one service.</b> Electricity, water and gas each offer card recharge and bill payment, and the card-recharge journey stays the same across all three.</li>
+          <li><b>Clear boundaries with Fawry.</b> Fawry processes the payments; the app presents the service, the amount and the result.</li>
+          <li><b>Delivery.</b> Requirements into user stories and acceptance criteria; backlog prioritisation, roadmap and release planning; UAT and post-release improvements across payment and biller-service journeys.</li>
+        </ul></div>
+        <div><span class="mono az-k pq-k qa">Quality engineering</span><ul>
+          <li><b>Catalogue changes, end to end.</b> A service that is added or switched off has to appear, or disappear, correctly in the app.</li>
+          <li><b>Amounts that agree.</b> Inquiry, payment, fees and receipt must show the same values.</li>
+          <li><b>Card recharge that completes, or fails safely.</b> Reading the card, paying and writing the credit belong to one operation.</li>
+          <li><b>Failure paths.</b> No bill found, provider timeout, declined payment and duplicate submission, covered alongside the happy path.</li>
+          <li><b>UAT before live.</b> A separate UAT build is used for testing before changes reach the live app.</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <!-- E · quality engineering scenarios -->
+    <div class="az-block az-qa" data-reveal="fade">
+      <div class="az-cap"><h3>Quality engineering scenarios</h3><span class="demo-tag mono"><i aria-hidden="true"></i>Illustrative test cases &amp; sample payloads · not production logs or API contracts</span></div>
+      <div class="qx">
+        <div class="qx-list" role="tablist" aria-label="Test scenarios"></div>
+        <div class="qx-main">
+          <div class="qx-case" id="qxCase" role="tabpanel" tabindex="0"></div>
+          <div class="qx-io">
+            <div class="qx-pane"><div class="qx-ph mono"><span>Request</span><code id="qxEp"></code></div><pre class="json mono" id="qxReq"></pre></div>
+            <div class="qx-pane"><div class="qx-ph mono"><span>Response</span><span class="qx-code" id="qxCode">—</span></div><pre class="json mono" id="qxRes"></pre></div>
+          </div>
+          <div class="qx-run"><button type="button" class="btn btn-solid" id="qxRun"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Run test</button><span class="mono" id="qxStatus">Not run</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How I work: two connected workflows across one lifecycle -->
 <section class="section work" id="workflow" aria-labelledby="wf-h">
   <div class="wrap">
-    <div class="work-intro">
+    <div class="hw-head">
       <h2 class="title" id="wf-h" data-reveal="mask">How I work</h2>
-      <p class="lede" data-reveal style="--i:1">Two short illustrations of the day-to-day: moving work through delivery, and validating it before release.</p>
+      <p class="lede" data-reveal style="--i:1">Two workflows that run side by side. Product ownership decides what gets built and why; quality engineering proves that what was built does what it should. Select any step to see what it involves and which step it works with on the other side.</p>
     </div>
-    <div class="demo" data-reveal>
-      <div class="demo-side">
-        <h3>Product ownership</h3>
-        <p>Stories are prioritised from the backlog, built, tested and completed, with a bug found in testing flowing back through the same board.</p>
-        <p class="demo-now mono" id="kbNow" aria-hidden="true">Backlog refinement</p>
-        <button type="button" class="btn btn-line replay" id="kbReplay"><svg class="ic" aria-hidden="true"><use href="#i-rotate"/></svg>Replay</button>
-      </div>
-      <div class="kanban" id="kanban" aria-label="Illustrative Kanban board">
-        <div class="kb-cols"><div class="kb-col"><h4>Backlog<span class="n">0</span></h4></div><div class="kb-col"><h4>Prioritised<span class="n">0</span></h4></div><div class="kb-col"><h4>In progress<span class="n">0</span></h4></div><div class="kb-col"><h4>Testing<span class="n">0</span></h4></div><div class="kb-col"><h4>Completed<span class="n">0</span></h4></div></div>
-        <div class="kb-cards"><div class="kb-card" data-k="0"><span class="id">US-101</span><strong>Pay a bill</strong><span class="who"></span><svg class="done" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg></div><div class="kb-card" data-k="1"><span class="id">US-102</span><strong>Download receipt</strong><span class="who"></span><svg class="done" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg></div><div class="kb-card" data-k="2"><span class="id">US-103</span><strong>Save a biller</strong><span class="who"></span><svg class="done" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg></div><div class="kb-card" data-k="3"><span class="id">BUG-27</span><strong>Receipt total mismatch</strong><span class="who"></span><svg class="done" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg></div></div>
-      </div>
-    </div>
-    <div class="demo" data-reveal>
-      <div class="demo-side">
-        <h3>Quality engineering</h3>
-        <p>Test cases run against an API, the response is validated, a failure becomes a bug, and a regression run confirms the fix.</p>
-        <p class="demo-now mono" id="qaNow" aria-hidden="true">Test execution</p>
-        <button type="button" class="btn btn-line replay" id="qaReplay"><svg class="ic" aria-hidden="true"><use href="#i-rotate"/></svg>Replay</button>
-      </div>
-      <div class="runner" id="runner" aria-label="Illustrative test run">
-        <div class="rn-head"><span class="mono">payment-api.tests</span><span class="rn-stage mono" id="rnStage">Ready</span><span class="rn-count mono"><b class="p">0</b> passed · <b class="f">0</b> failed</span></div>
-        <div class="rn-body">
-          <ol class="rn-tests"><li data-s="pending"><i aria-hidden="true"></i><span>Bill inquiry returns 200 OK</span></li><li data-s="pending"><i aria-hidden="true"></i><span>Amount matches the biller</span></li><li data-s="pending"><i aria-hidden="true"></i><span>Receipt fields are complete</span></li><li data-s="pending"><i aria-hidden="true"></i><span>Duplicate payment is blocked</span></li><li data-s="pending"><i aria-hidden="true"></i><span>Commission is calculated</span></li></ol>
-          <div class="rn-io">
-            <div class="rn-req mono"><span class="verb">GET</span> /bills/inquiry?ref=••••</div>
-            <pre class="rn-res mono" aria-hidden="true"><span class="ln0">{</span>
-<span class="ln1">  "status": <b>"OK"</b>,</span>
-<span class="ln2">  "amount": <b class="amt">205.00</b>,</span>
-<span class="ln3">  "currency": "EGP",</span>
-<span class="ln4">  "receipt": <b>true</b></span>
-<span class="ln0">}</span></pre>
-            <div class="rn-assert mono"><span class="exp">expected amount 250.00</span><span class="res"></span></div>
-            <div class="bug" id="bug"><span class="mono">BUG-27</span><strong>Receipt total mismatch</strong><span class="bst mono">Open</span></div>
-          </div>
+    <div class="dw" id="dw" data-reveal="fade">
+      <div class="dw-phases mono" aria-hidden="true"><span>Discover</span><span>Define</span><span>Plan</span><span>Build &amp; test</span><span>Validate &amp; release</span></div>
+      <div class="dw-track" data-t="po">
+        <h3 class="dw-name"><span class="mono">Track A</span>Product ownership</h3>
+        <div class="dw-row" role="tablist" aria-label="Product ownership workflow">
+          <div class="dw-cell" data-ph="1"><button type="button" role="tab" id="po-1" aria-controls="dwPanel" aria-selected="true" data-k="po-1"><span class="mono">01</span>Business understanding</button></div>
+          <div class="dw-cell" data-ph="2"><button type="button" role="tab" id="po-2" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="po-2"><span class="mono">02</span>Requirements analysis</button><button type="button" role="tab" id="po-3" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="po-3"><span class="mono">03</span>Backlog management</button></div>
+          <div class="dw-cell" data-ph="3"><button type="button" role="tab" id="po-4" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="po-4"><span class="mono">04</span>Prioritisation</button><button type="button" role="tab" id="po-5" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="po-5"><span class="mono">05</span>User stories</button><button type="button" role="tab" id="po-6" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="po-6"><span class="mono">06</span>Acceptance criteria</button></div>
+          <div class="dw-cell" data-ph="4"><button type="button" role="tab" id="po-7" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="po-7"><span class="mono">07</span>Sprint collaboration</button></div>
+          <div class="dw-cell" data-ph="5"><button type="button" role="tab" id="po-8" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="po-8"><span class="mono">08</span>Product validation</button></div>
         </div>
       </div>
+      <div class="dw-track" data-t="qe">
+        <h3 class="dw-name"><span class="mono">Track B</span>Quality engineering</h3>
+        <div class="dw-row" role="tablist" aria-label="Quality engineering workflow">
+          <div class="dw-cell dw-empty" data-ph="1"><span class="mono">Risks noted early</span></div>
+          <div class="dw-cell" data-ph="2"><button type="button" role="tab" id="qe-1" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="qe-1"><span class="mono">01</span>Requirement review</button></div>
+          <div class="dw-cell" data-ph="3"><button type="button" role="tab" id="qe-2" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="qe-2"><span class="mono">02</span>Test planning</button><button type="button" role="tab" id="qe-3" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="qe-3"><span class="mono">03</span>Test scenario design</button></div>
+          <div class="dw-cell" data-ph="4"><button type="button" role="tab" id="qe-4" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="qe-4"><span class="mono">04</span>Functional testing</button><button type="button" role="tab" id="qe-5" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="qe-5"><span class="mono">05</span>API testing</button><button type="button" role="tab" id="qe-6" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="qe-6"><span class="mono">06</span>Integration testing</button><button type="button" role="tab" id="qe-7" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="qe-7"><span class="mono">07</span>Defect reporting</button><button type="button" role="tab" id="qe-8" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="qe-8"><span class="mono">08</span>Regression testing</button></div>
+          <div class="dw-cell" data-ph="5"><button type="button" role="tab" id="qe-9" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="qe-9"><span class="mono">09</span>UAT support</button><button type="button" role="tab" id="qe-10" aria-controls="dwPanel" aria-selected="false" tabindex="-1" data-k="qe-10"><span class="mono">10</span>Release validation</button></div>
+        </div>
+      </div>
+      <div class="dw-panel" id="dwPanel" role="tabpanel" aria-labelledby="po-1" tabindex="0">
+        <div class="dw-main"><span class="mono dw-tk" id="dwTk"></span><h3 id="dwTitle"></h3><p id="dwWhat"></p><ul id="dwActs"></ul></div>
+        <div class="dw-pair"><span class="mono" id="dwPairK">Works with</span><ul id="dwPair"></ul><p class="dw-why" id="dwWhy"></p></div>
+      </div>
     </div>
-    <p class="case-note" data-reveal>Illustrative examples of the workflow — not project data or real metrics.</p>
   </div>
 </section>
 
@@ -309,54 +581,17 @@
   <div class="wrap">
     <div class="sel-intro">
       <h2 class="title" id="lab-h" data-reveal="mask">Under the hood</h2>
-      <p class="lede" data-reveal style="--i:1">Three interactive demonstrations of the systems I test and deliver around: an API call, a contactless card payment, and a meter reading on its way to the backend.</p>
+      <p class="lede" data-reveal style="--i:1">Two interactive demonstrations of the systems I test and deliver around: a contactless card payment at a POS terminal, and a meter reading on its way to the backend. API scenarios live in the AzkaPay case study above.</p>
     </div>
     <div class="lab" id="lab" data-reveal="fade">
       <div class="lab-top">
         <div class="lab-tabs" role="tablist" aria-label="Demonstrations">
-          <button type="button" role="tab" id="lt-api" aria-controls="lab-api" aria-selected="true">API request / response</button>
-          <button type="button" role="tab" id="lt-nfc" aria-controls="lab-nfc" aria-selected="false" tabindex="-1">NFC / POS payment</button>
+          <button type="button" role="tab" id="lt-nfc" aria-controls="lab-nfc" aria-selected="true">NFC / POS payment</button>
           <button type="button" role="tab" id="lt-meter" aria-controls="lab-meter" aria-selected="false" tabindex="-1">Meter communication</button>
         </div>
         <span class="demo-tag mono"><i aria-hidden="true"></i>Demonstration · sample data, not a production integration</span>
       </div>
-      <div class="lab-panel" role="tabpanel" id="lab-api" aria-labelledby="lt-api">
-        <div class="lab-bar">
-          <div class="seg" role="group" aria-label="API scenario">
-            <button type="button" data-sc="ok" aria-pressed="true">Valid</button>
-            <button type="button" data-sc="invalid" aria-pressed="false">Invalid amount</button>
-            <button type="button" data-sc="dup" aria-pressed="false">Duplicate</button>
-          </div>
-          <button type="button" class="btn btn-line run-btn" data-run><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Send request</button>
-        </div>
-        <ol class="tracker" id="apiTrack" aria-hidden="true"><li>Send</li><li>Authenticate</li><li>Validate</li><li>Process</li><li>Respond</li></ol>
-        <div class="api" id="api" data-phase="idle">
-          <div class="pane api-req">
-            <span class="pane-k mono">Request</span>
-            <div class="pane-h"><span class="mth mono">POST</span><code class="mono">/v1/bill-payments</code></div>
-            <dl class="hdrs mono">
-              <div><dt>Host</dt><dd>api.sandbox.example</dd></div>
-              <div><dt>Content-Type</dt><dd>application/json</dd></div>
-              <div><dt>Authorization</dt><dd>Bearer ••••••••</dd></div>
-              <div><dt>Idempotency-Key</dt><dd>7f3c-41d2-a91e</dd></div>
-            </dl>
-            <pre class="json mono" id="apiReq"></pre>
-          </div>
-          <div class="api-wire" aria-hidden="true">
-            <div class="trk out"><i></i></div>
-            <div class="srv mono"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg><span class="srv-n">API server</span><span class="srv-s" id="apiStage">Idle</span></div>
-            <div class="trk back"><i></i></div>
-          </div>
-          <div class="pane api-res">
-            <span class="pane-k mono">Response</span>
-            <div class="pane-h"><span class="code mono" id="apiCode">—</span><span class="stx" id="apiText">Awaiting request</span><span class="ms mono" id="apiMs"></span></div>
-            <pre class="json mono" id="apiRes"></pre>
-            <ul class="checks" id="apiChecks" aria-label="Response checks"></ul>
-          </div>
-        </div>
-        <p class="sr-only" aria-live="polite" id="apiLive"></p>
-      </div>
-      <div class="lab-panel" role="tabpanel" id="lab-nfc" aria-labelledby="lt-nfc" hidden>
+      <div class="lab-panel" role="tabpanel" id="lab-nfc" aria-labelledby="lt-nfc">
         <div class="lab-bar">
           <div class="seg" role="group" aria-label="Issuer response">
             <button type="button" data-sc="ok" aria-pressed="true">Approved</button>
@@ -492,33 +727,6 @@
   </div>
 </section>
 
-<!-- Selected project experience -->
-<section class="section" id="selected" aria-labelledby="sel-h">
-  <div class="wrap">
-    <div class="sel-intro">
-      <h2 class="title" id="sel-h" data-reveal="mask">Selected fintech projects</h2>
-      <p class="lede" data-reveal style="--i:1">Three payment projects in more depth: merchant apps and POS, kiosk and service-catalogue integrations, and card acceptance on payment terminals.</p>
-    </div>
-    <div class="fx" id="fx" data-reveal="scale">
-      <!-- fintech:start (generated from data/fintech-projects.json by tools/build_fintech.py; edit the JSON, not this block) -->
-      <div class="fx-list" role="tablist" aria-label="Fintech projects"><button type="button" role="tab" class="fx-card" data-proj="babrezq" data-org="NTG Clarity" id="fx-t-babrezq" aria-controls="fx-p-babrezq" aria-selected="true" tabindex="0"><svg class="ic fx-glyph" aria-hidden="true"><use href="#i-store"/></svg><span class="fx-k mono">Organization</span><strong>NTG Clarity</strong><span class="fx-sub"><span class="fx-k mono">Project</span>Bab Rezq</span><span class="fx-inv">Software Testing &amp; Product Ownership</span><span class="fx-k mono fx-apps-k">Applications / platforms</span><span class="fx-tags"><i data-app>Merchant App</i><i data-app>POS (eeazy)</i><i data-app>Master App</i><i data-app>TMS</i><i data-app>Fawry</i></span></button><button type="button" role="tab" class="fx-card" data-proj="ekhales" data-org="E-Khales" id="fx-t-ekhales" aria-controls="fx-p-ekhales" aria-selected="false" tabindex="-1"><svg class="ic fx-glyph" aria-hidden="true"><use href="#i-receipt"/></svg><span class="fx-k mono">Organization</span><strong>E-Khales</strong><span class="fx-inv">Software Testing &amp; Product Ownership</span><span class="fx-k mono fx-apps-k">Applications / platforms</span><span class="fx-tags"><i data-app>PSP</i><i data-app>ENR</i></span></button><button type="button" role="tab" class="fx-card" data-proj="trust" data-org="Trust Smart Solutions" id="fx-t-trust" aria-controls="fx-p-trust" aria-selected="false" tabindex="-1"><svg class="ic fx-glyph" aria-hidden="true"><use href="#i-nfc"/></svg><span class="fx-k mono">Organization</span><strong>Trust Smart Solutions</strong><span class="fx-sub"><span class="fx-k mono">Location</span>Jordan · Remote project</span><span class="fx-inv">Software Testing Engineer</span><span class="fx-k mono fx-apps-k">Applications / platforms</span><span class="fx-tags"><i data-app>eazzy card-acceptance</i></span></button></div>
-      <div class="fx-panels">
-        <div class="fx-panel" data-proj="babrezq" data-org="NTG Clarity" role="tabpanel" id="fx-p-babrezq" aria-labelledby="fx-t-babrezq">
-          <header class="fx-head"><svg class="fx-mark" aria-hidden="true"><use href="#i-store"/></svg><span class="k mono">Fintech · Organization</span><h3>NTG Clarity<span class="fx-h3-sub">Bab Rezq</span></h3><dl class="fx-meta"><div><dt>My involvement</dt><dd>Software Testing &amp; Product Ownership</dd></div><div><dt>Applications / platforms</dt><dd><ul class="fx-apps" aria-label="Applications and platforms of NTG Clarity"><li data-app>Merchant App</li><li data-app>POS (eeazy)</li><li data-app>Master App</li><li data-app>TMS</li><li data-app>Fawry</li></ul></dd></div></dl></header>
-          <ul class="fx-items"><li style="--n:0"><span class="fx-lab mono">Merchant App</span><p>Performed end-to-end testing of the BabRezq Merchant App, covering service inquiry, payments, commissions and Fawry service-catalogue integration.</p></li><li style="--n:1"><span class="fx-lab mono">POS · eeazy</span><p>Tested BabRezq POS (eeazy), enabling merchants to access multiple fintech services through POS devices.</p></li><li style="--n:2"><span class="fx-lab mono">Master App</span><p>Tested the BabRezq Master App for merchant management, balance transfers and reporting workflows.</p></li><li style="--n:3"><span class="fx-lab mono">TMS</span><p>Validated the Terminal Management System (TMS), including user roles, APK management, POS tracking by zones and readiness for future e-banking integrations.</p></li><li style="--n:4"><span class="fx-lab mono">Delivery</span><p>Supported requirements gathering, user-story definition, acceptance criteria, backlog prioritisation, UAT and release cycles.</p></li></ul>
-        </div><div class="fx-panel" data-proj="ekhales" data-org="E-Khales" role="tabpanel" id="fx-p-ekhales" aria-labelledby="fx-t-ekhales" hidden>
-          <header class="fx-head"><svg class="fx-mark" aria-hidden="true"><use href="#i-receipt"/></svg><span class="k mono">Fintech · Organization</span><h3>E-Khales</h3><dl class="fx-meta"><div><dt>My involvement</dt><dd>Software Testing &amp; Product Ownership</dd></div><div><dt>Applications / platforms</dt><dd><ul class="fx-apps" aria-label="Applications and platforms of E-Khales"><li data-app>PSP</li><li data-app>ENR</li></ul></dd></div></dl></header>
-          <ul class="fx-items"><li style="--n:0"><span class="fx-lab mono">POS &amp; kiosk</span><p>Tested PSP E-Khales POS (PAX) and kiosk solutions for service inquiries, payments, receipt printing and commission handling.</p></li><li style="--n:1"><span class="fx-lab mono">Integrations</span><p>Validated integrations with e-Finance and Mokalamat service catalogues.</p></li><li style="--n:2"><span class="fx-lab mono">ENR</span><p>Tested ENR POS and kiosk workflows for service inquiries, payments and ticket printing.</p></li><li style="--n:3"><span class="fx-lab mono">Requirements</span><p>Contributed to requirement validation, edge-case analysis and business-workflow verification for a B2B service platform.</p></li><li style="--n:4"><span class="fx-lab mono">Reliability</span><p>Validated transaction reliability and integration flows between enterprise partners and backend services.</p></li></ul>
-        </div><div class="fx-panel" data-proj="trust" data-org="Trust Smart Solutions" role="tabpanel" id="fx-p-trust" aria-labelledby="fx-t-trust" hidden>
-          <header class="fx-head"><svg class="fx-mark" aria-hidden="true"><use href="#i-nfc"/></svg><span class="k mono">Fintech · Organization</span><h3>Trust Smart Solutions</h3><dl class="fx-meta"><div><dt>Location</dt><dd>Jordan · Remote project</dd></div><div><dt>My involvement</dt><dd>Software Testing Engineer</dd></div><div><dt>Applications / platforms</dt><dd><ul class="fx-apps" aria-label="Applications and platforms of Trust Smart Solutions"><li data-app>eazzy card-acceptance</li></ul></dd></div></dl></header>
-          <ul class="fx-items"><li style="--n:0"><span class="fx-lab mono">eazzy</span><p>Tested the eazzy card-acceptance application developed for a leading Bahraini bank.</p></li><li style="--n:1"><span class="fx-lab mono">Sunmi P3</span><p>Performed end-to-end testing on Sunmi P3 payment terminals, covering card acceptance and transaction processing.</p></li><li style="--n:2"><span class="fx-lab mono">EMV &amp; contactless</span><p>Verified EMV and contactless transactions, payment authorisation, receipt generation and terminal-to-backend connectivity.</p></li><li style="--n:3"><span class="fx-lab mono">Test execution</span><p>Executed functional, regression and integration tests; logged defects and collaborated with developers to support stable releases.</p></li></ul>
-        </div>
-      </div>
-      <!-- fintech:end -->
-    </div>
-  </div>
-</section>
-
 <!-- Education, leadership & professional development -->
 <section class="section" id="education" aria-labelledby="ed-h">
   <div class="wrap">
@@ -546,20 +754,23 @@
   </div>
 </section>
 
-<!-- Contact -->
+<!-- Contact: closing -->
 <section class="section contact" id="contact" aria-labelledby="ct-h">
   <div class="wrap">
-    <div class="contact-head">
-      <h2 class="mono" id="ct-h" data-reveal>Contact</h2>
-      <a class="mail" href="mailto:elnajjar1997@gmail.com" data-reveal="mask" style="--i:1">elnajjar1997@gmail.com</a>
+    <div class="close">
+      <div class="close-l">
+        <span class="mono close-k" data-reveal>Contact</span>
+        <h2 class="close-h" id="ct-h" data-reveal="mask">Clear scope.<br>Tested releases.</h2>
+        <p class="close-p" data-reveal style="--i:1">I work where product ownership and quality engineering meet: payment, POS and utility-service products that need well-defined requirements and properly tested releases. If that’s the kind of product you’re building, I’d be glad to talk.</p>
+      </div>
+      <ul class="close-acts" data-stagger>
+        <li class="ca-mail"><span class="k mono">Email</span><a class="ca-link" href="mailto:elnajjar1997@gmail.com">elnajjar1997@gmail.com</a>
+          <button type="button" class="copy mono" data-copy="elnajjar1997@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></li>
+        <li><span class="k mono">LinkedIn</span><a class="ca-link" href="https://www.linkedin.com/in/nagar97/" target="_blank" rel="noopener"><svg class="ic li" aria-hidden="true"><use href="#i-linkedin"/></svg>linkedin.com/in/nagar97<svg class="ic ext" aria-hidden="true"><use href="#i-external-link"/></svg></a></li>
+        <li><span class="k mono">Résumé</span><a class="btn btn-solid" href="assets/cv/Ahmed_Elnaggar_CV.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download CV (PDF)</a></li>
+        <li><span class="k mono">Based in</span><span class="loc"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg>Cairo, Egypt</span></li>
+      </ul>
     </div>
-    <ul class="contact-cells" data-stagger>
-      <li><span class="k mono">Email</span><a href="mailto:elnajjar1997@gmail.com">elnajjar1997@gmail.com</a>
-        <button type="button" class="copy mono" data-copy="elnajjar1997@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></li>
-      <li><span class="k mono">LinkedIn</span><a href="https://www.linkedin.com/in/nagar97/" target="_blank" rel="noopener"><svg class="ic li" aria-hidden="true"><use href="#i-linkedin"/></svg>linkedin.com/in/nagar97</a></li>
-      <li><span class="k mono">Based in</span><span class="loc"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg>Cairo, Egypt</span></li>
-      <li><span class="k mono">Résumé</span><a class="btn btn-solid" href="assets/cv/Ahmed_Elnaggar_CV.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download CV (PDF)</a></li>
-    </ul>
     <p class="sr-only" aria-live="polite" id="copyLive"></p>
   </div>
 </section>
@@ -574,5 +785,6 @@
 
 <a class="to-top" id="toTop" href="#top" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 <script src="js/main.js" defer></script>
+<script src="js/experience.js" defer></script>
 </body>
 </html>

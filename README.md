@@ -7,6 +7,25 @@ A single-page portfolio for **Ahmed AbdElmaksoud Elnaggar**, Product Owner & Sen
 
 It is plain HTML, CSS and JavaScript, with no framework, no build step and no third-party requests. Fonts are self-hosted.
 
+## Current page structure (v12)
+
+Hero → About → Experience → Project portfolio → Selected fintech projects → AzkaPay → How I work → Under the hood → Skills → Certifications → Ghana → Education → Contact.
+
+- **About:** the profile receipt, plus a professional snapshot: what I do, domains, systems worked on, and a nine-step chain showing how product ownership (PO) and quality engineering (QE) complement each other.
+- **Project portfolio:** four sector tabs (Gas, Workforce Management, Private Sector, Electricity). Each has the business problem, platforms, services, a CV-backed "My contribution" line, its projects, and its own interactive conceptual visual: a gas service journey, a field work-order app, compound card recharge, and channel × service for electricity. eCollector SDK support is a note under the explorer. AzkaPay is deliberately not a sector.
+- **Selected fintech projects:** NTG Clarity / Bab Rezq, E-Khales (PSP, ENR) and Trust Smart Solutions (eazzy card-acceptance), generated from `data/fintech-projects.json`.
+- **AzkaPay case study,** on the official AZKA palette (#2873B9, #1A4D80, #6CAFE1, #F2EAE2, #FFD43B, #6D9E58, #D32F2F):
+  - Introduction; concept, customer needs and capabilities; how the catalogue reaches the app (Fawry → AzkaPay backend → app).
+  - The **interactive payment & recharge journey**, a portfolio simulation with a visible notice: no real payments, no live Fawry connection, and all providers, transactions, references, API requests and responses are sample data. It covers:
+    - Utility services open on Card recharge (NFC: tap, read, amount, pay, write credit) or Bill payment.
+    - Bill payment with inquiry, bill, summary with fee, pay and receipt.
+    - Invalid input, no bill, provider timeout with retry, declined payment and back navigation.
+  - Product & quality considerations, and quality-engineering test scenarios with sample request and response payloads.
+  - No app screenshots are used.
+- **How I work:** two connected tracks, Product ownership (8 steps) and Quality engineering (10 steps), aligned across Discover, Define, Plan, Build & test, and Validate & release. Selecting a step shows its detail and highlights the step it pairs with on the other track.
+- **Contact:** a closing statement with email (copy), LinkedIn, CV download and location.
+- **Light mode (v12):** darker, neutral secondary and muted text; stronger borders, dividers and card edges; and recessed wells separated from cards. Dark mode is unchanged.
+
 ## Design system (v2 — understated futuristic, editorial)
 
 | | Dark (primary) | Light |
@@ -160,11 +179,14 @@ v4 also raised muted text to pass WCAG AA in both themes (`--ink3` #8A9099 dark 
 index.html            All page content, SEO metadata (canonical, Open Graph, Twitter Card, JSON-LD Person), inline icon sprite and SVG illustrations
 css/styles.css        Tokens (dark + light), layout, sections, choreography, responsive rules
 (fonts)               Self-hosted @font-face rules, inlined in index.html <head>
-js/main.js            Header state, mobile menu, theme toggle, accessible project tabs, scroll entrances, receipt print, Kanban + QA demos
+js/main.js            Header state, mobile menu, theme toggle, scroll entrances, receipt print, fintech project cards, NFC + meter demos
+js/experience.js      Sector explorer, AzkaPay simulation and QA scenarios, two-track How I work (no dependencies)
 favicon.svg           Site icon
 assets/og-image.png   1200×630 social preview image
 assets/cv/            Downloadable CV used by every "Download CV" button
 assets/logos/         Official logos: AZKA, El Sewedy Electrometer, ISTQB CTFL, ISTQB CT-MAT, Microsoft AZ-900
+assets/azkapay/       Official AzkaPay app icon (resized only), used in the simulation header
+assets/portrait/      Hero portrait: dark-mode crops (full-*) and the owner's white-background photo for light mode
 assets/fonts/         Archivo, Public Sans, JetBrains Mono (woff2) + OFL licences
 ```
 
@@ -206,4 +228,4 @@ sed -i 's#https://nagar97.github.io/ahmed-elnaggar-portfolio#https://your-domain
 
 ## Content rules
 
-All text comes from the CV. There are no invented metrics, testimonials, clients or achievements, and no Languages section. The amount and API lines in the hero scene are part of the illustration, not claims.
+All text comes from the CV (and, for AzkaPay, verified project information). Demo data is labelled as sample data. There are no invented metrics, testimonials, clients or achievements, and no Languages section. The amount and API lines in the hero scene are part of the illustration, not claims.
